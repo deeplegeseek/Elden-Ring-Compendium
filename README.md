@@ -6,8 +6,8 @@
 
 ## 怎么用
 
-- **玩家**　在发布页选择名称以 Windows-x64-安装包.exe 结尾的文件。安装版包含高清地图和运行环境，无需另下地图包。未做发行者数字签名，下载后请核对发布页的 SHA-256。
-- **开发者**　克隆本仓库的 main 分支。项目代码和数据在 `project/src`，地图程序、存档解析器与标记在 `runtime`。仅打包完整安装版需要额外下载 `atlas.pack`。原 v1.0.0 标签记录了早期演示，发布页自动生成的 Source code 链接只含当时的文件。
+- **玩家**　[直接下载完整安装包](https://github.com/deeplegeseek/Elden-Ring-Compendium/releases/download/v1.0.0/Elden-Ring-Compendium-1.0.0-Windows-x64-Setup.exe)。安装版包含高清地图和运行环境，无需另下地图包。未做发行者数字签名，下载后请核对发布页的 SHA-256。
+- **开发者**　克隆本仓库的 main 分支或[下载完整源码](https://github.com/deeplegeseek/Elden-Ring-Compendium/archive/refs/heads/main.zip)。项目代码和数据在 `project/src`，地图程序、存档解析器与标记在 `runtime`。仅打包完整安装版需要额外下载 `atlas.pack`。原 v1.0.0 标签记录了早期演示，发布页自动生成的 Source code 链接只含当时的文件。
 - **只想快速试算**　根目录的 `index.html` 是独立的单次直伤演示。解压后用浏览器打开，示例使用虚构数据。它与完整桌面版是两个入口。
 
 ## 选武器，选动作，再看伤害
