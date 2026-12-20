@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>法环研习录 · 单次直伤试算</title>
+<style>
+*{box-sizing:border-box}body{color:#eae7db;background:radial-gradient(ellipse at top right,#264338,#0e1714 65%);min-height:100vh;margin:auto;padding:7vh 5vw;font:16px/1.7 system-ui;max-width:900px}header,output{color:#ebca87}h1{font:normal 2em Georgia,serif}p{color:#b4c4bb}form{padding:4%;background:#182520;border-radius:16px;border:1px solid #37483d}label,.row{display:grid;grid-template-columns:1fr repeat(3,1.4fr);gap:2%;align-items:center;margin-bottom:12px}input,button{color:inherit;background:#0e1916;border:1px solid #4b5e54;font:inherit;padding:8px;border-radius:6px;min-width:0;width:100%}button{width:auto;padding:7px 15px;cursor:pointer}footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}output{font-size:1.45em}@media(max-width:480px){body{font-size:14px;padding:4vh 3vw}input{padding:5px}}
+</style>
+<header>◇ 法环研习录　1.0　/　公开演示</header>
+<h1>单次直伤试算</h1>
+<p>输入单次命中各属性的防御前伤害、对应防御力和减伤率。示例使用虚构数据，可修改任意数字查看结果。</p>
+<form id="calc">
+<div class="row"><span>属性</span><span>伤害</span><span>防御力</span><span>减伤 %</span></div>
+<div id="fields"></div>
+<footer><output id="result" aria-live="polite"></output><button type="reset">重置示例</button></footer>
+</form>
+<p>各属性分别计算后相加，保留两位小数。此演示不读取游戏文件或存档，不含动作倍率、增益、异常爆发与游戏内取整。</p>
+<script src="damage.js"></script>
+<script>
+const names=['物理','魔力','火','雷','圣'];
+const form=document.querySelector('form');
+names.forEach((name,i)=>{
+ const group=document.createElement('div');group.className='row';group.textContent=name;
+ [i===0?300:i===2?120:0,100,10].forEach((v,j)=>{
+ const input=document.createElement('input');input.type='number';input.step='any';input.required=true;
+ input.defaultValue=v;input.min=j===2?-100:0;input.max=j===2?100:1000000;
+ input.setAttribute('aria-label',name+['伤害','防御力','减伤率'][j]);group.append(input);
+ });document.querySelector('#fields').append(group)
+});
+function render(){
+ const out=document.querySelector('output');
+ if(!form.checkValidity()){out.value='请检查输入范围';return}
+ const e={d:[],cut:[],bless:1},vec=[];
+ document.querySelectorAll('#fields .row').forEach((r,i)=>{
+ const [a,d,c]=Array.from(r.querySelectorAll('input'),n=>n.valueAsNumber),k=i?i+3:0;
+ vec.push(a);e.d[k]=d;e.cut[k]=c;
+ });
+ out.value='预计直伤　'+damage(e,vec,0).reduce((a,b)=>a+b,0).toFixed(2);
+}
+form.oninput=render;form.onreset=()=>setTimeout(render);form.onsubmit=ev=>ev.preventDefault();render();
+</script></html>
