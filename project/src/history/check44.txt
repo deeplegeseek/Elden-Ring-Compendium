@@ -1,0 +1,36 @@
+ print(ev("""()=>{
+  const check=(v,k)=>{if(!v)throw Error(k)}
+  b=init();b.spares=Array(5).fill('');b.stats.fill(60)
+  Object.assign(F,{target:targets.findIndex(t=>+t.id===21300014),cycle:1,steps31:[],mode:'goods',goods44:'G300',proc43:true,whole44:false,leftSkill41:false,buff41:false})
+  go('fight');const e=target()
+  const select=app.querySelector('select[onchange*="F.mode=this.value"]')
+  check([...select.options].map(x=>x.value).join()==='weapon,skill,spell,goods','four options')
+  advanced44('a858_040000');check(dlg.innerText.includes('600000130')&&draft31.goods44==='G300','advanced');dlg.close()
+  const all=Object.keys(B.goods44)
+  for(const id of all){
+   F.goods44=id;fight()
+   const a=calculate31([draft31],e),g=B.goods44[id]
+   check(Number.isFinite(a.hp)&&a.st===g.sa&&a.built43.every((x,i)=>x===g.source[0][i]),'throw '+id)
+  }
+  const val=id=>throw44(b,e,id),fire=val('G300'),knife=val('G1710')
+  b.tal[0]='A2210'
+  check(val('G300').jar===1.2&&val('G300').hp>fire.hp&&val('G2000300').jar===1.1&&val('G1710').hp===knife.hp,'jar')
+  const item=id=>({...draft31,goods44:id,gap:1})
+  const ice=item('G360'),hot=item('G300'),cold=item('G1710')
+  const a=calculate31([ice,cold,hot,cold],e)
+  check(a.proc43.burst===322&&a.frostBonus===Math.floor(knife.hp*.2),'frost '+JSON.stringify([a.proc43,a.frostBonus,knife.hp]))
+  F.whole44=true
+  check(calculate31([ice],e).proc43.burst===313&&assignProc43(e,2,105050,4174,0).unit===578,'flat')
+  F.whole44=false;F.steps31=[ice,hot,cold];fight();saveFight();validate32(snapshot32())
+  const s=snapshot32(),f=JSON.parse(s.state['desk.combat2']);f.proc43='false';s.state['desk.combat2']=JSON.stringify(f)
+  let rejected=false;try{validate32(s)}catch{rejected=true}check(rejected,'bool')
+  const noNG=targets.filter(x=>!x.ng),missing=targets.filter(x=>x.ng&&!x.res43)
+  F.cycle=8;check(noNG.length===8&&noNG.every(x=>stance43(10,x)===10)&&missing.length===163&&missing.every(x=>limit33(x,3,0)==null),'no ng')
+  check(calculate31([ice],missing[0]).built43[3]===380,'missing raw')
+  F.mode='weapon';F.steps31=[];setWeapon('W22500000');b.two=true;F.move='R2 1';fight()
+  check(app.innerText.includes('2.64'),'NG total')
+  F.cycle=1;const test={...e,hp:10000,res:['100','60','100','100','Immune','Immune','Immune']}
+  chooseSpell('G7030');fight();const rot=calculate31([{...draft31,gap:1}],test)
+  check(rot.proc43.dot===46&&summary43(rot).includes('1 / 90'),'tick cap')
+  return ['3.12 items PASS',all.length,fire.hp,val('G300').hp,a.frostBonus]
+ }"""))

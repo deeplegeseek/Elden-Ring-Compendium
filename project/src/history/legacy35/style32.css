@@ -1,0 +1,11 @@
+header{flex-wrap:wrap;height:auto;gap:6px}header nav{display:flex;overflow-x:auto;min-width:0}header button{white-space:nowrap}
+.range32{padding:6px 0}.range32 input[type=number]{width:46%}.range32 label{font-size:13px}
+.notice32{padding:6px 4%;color:#ddc994;background:#2c3029}
+.track32{display:flex;gap:2px;height:30px;margin:12px 0;overflow:auto}
+.track32 span{display:grid;place-content:center;background:#896f3d;color:#fff;min-width:18px}
+.track32 span:nth-child(even){background:#3e675f}
+#chain31 h3{margin-top:20px}.add31 label{width:100%}.add31 input{width:78px}
+.why31{min-height:30px}#snap32 p{display:flex;justify-content:space-between;gap:12px}
+dialog article{max-width:min(1060px,85vw);overflow:auto}
+#target32 + .picker31{width:70%}
+@media(max-width:850px){header{position:static}header nav{order:5;width:100%;flex:auto}.library{height:auto}.catalog{max-height:65vh}#snap32 p{flex-wrap:wrap}}

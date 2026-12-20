@@ -1,0 +1,546 @@
+"""Regression suite. Run python tests/run.py with Playwright and Edge or Chromium."""
+import os,threading,http.server
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+root=Path(__file__).resolve().parents[1]
+class Handler(http.server.SimpleHTTPRequestHandler):
+ def __init__(self,*args,**kwargs):super().__init__(*args,directory=str(root/'site'),**kwargs)
+ def translate_path(self,path):return super().translate_path(path.replace('/book/','/'))
+ def log_message(self,*a):pass
+server=http.server.ThreadingHTTPServer(('127.0.0.1',0),Handler)
+threading.Thread(target=server.serve_forever,daemon=True).start()
+with sync_playwright() as pw:
+ br=pw.chromium.launch(channel=os.getenv('RING_BROWSER','msedge' if os.name=='nt' else 'chromium'),headless=True)
+ p=br.new_page();errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
+ p.goto(f'http://127.0.0.1:{server.server_port}/book/index.html');p.wait_for_selector('#lang30')
+ ev=p.evaluate
+ print(ev("""()=>{
+  const check=(v,k)=>{if(!v)throw Error(k)},pick=id=>{F.target=targets.findIndex(t=>+t.id===id);return target()}
+  check(b.weapon==='W11010000','default')
+  b.stats.fill(60);setWeapon('W110000');b.two=true;F.mode='weapon';F.move='R1 1';b.tal[0]='A2080';go('fight')
+  const s={...draft31,gap:.2,reps:4},e=pick(21200056)
+  const a=calculate31([s],e)
+  check(a.log[3][3]===2&&a.log[2][8].includes('36'),'12+12+12')
+  let timers=[0,0,0]
+  track35(timers,0,30,0);track35(timers,30,45,.4)
+  check(track35(timers,45,60,.8)&&timers.join()==='0,1.5,1.9','nonpersistent 60')
+  check(track35(timers,60,60,1)&&timers.join()==='0,1.5,1.9','retrigger')
+  const skip=[0,0,0];track35(skip,10,30,.1);check(skip.join()==='0,1.6,0','skip')
+  F.multi36=true
+  const multi=calculate31([{...s,reps:6}],e)
+  check(multi.log[4][8].includes('1.30862')&&multi.log[5][8].includes('1.30862')&&multi.hp>calculate31([{...s,reps:6,stack32:0}],e).hp,'stack '+multi.log[4][8])
+  check(calculate31([{...s,reps:2},{...s,gap:1.5,reps:2}],e).log[3][3]===0,'expiry')
+  F.multi36=false
+  check(targets.filter(x=>x.auto34).length===2943&&Object.values(B.point36).filter(x=>x!==100).length===209,'coverage')
+  check(!bars34(pick(20300124))&&!bars34(pick(21900078)),'manual bars')
+  check(points35([0,0,0,0,0,0,[0,[[1,0,0,0,0,3,7],[1,0,0,0,0,3,7]]],[6,6],[]])===6,'duplicate')
+  check(sp33({parts:B.skills[100][2].map(z=>[z,1])})===45,'lion')
+  check(sp33({parts:B.skills[114][2].map(z=>[z,1])})===null,'mixed')
+  check(!pick(33501920).auto34,'crystal')
+  check(limit33(e,2,6)===limit33(e,2,5)&&limit33({...e,chara:1},2,1)===null,'status')
+  check(threshold34(pick(47100038))===304&&boundary34(pick(47200070),targets.find(o=>+o.id===47200070),1)===10073,'events')
+  check(pick(47210070).part32===2,'second phase')
+  check(!bars34(pick(20300024))&&!bars34(pick(52300096)),'manual')
+  const shield=calculate31([{...s,reps:99}],pick(20300024));check(shield.hp===0&&shield.remaining===3493,'shield')
+  setWeapon('W4000000');b.up=25;fight();const h={...draft31,reps:99,gap:.5}
+  for(const [first,second] of B.rules34.shared){
+   const t=pick(first),r=calculate31([h],t)
+   check(+r.active.id===second&&r.active.hp===r.remaining&&+r.active.record35===second,'active '+first)
+   check(r.active.res===targets.find(t=>+t.id===second).res,'threshold '+first)
+  }
+  for(const g of B.rules34.bars){
+   const r=calculate31([h,h],pick(g[0]))
+   check(+r.active.id===g[1],'real hit transition '+g[0])
+  }
+  check(mitigate(100,100)===40&&mitigate(250,100)===175,'defense')
+  check(sumHits([[1.7],[1.7]])===2&&damage({cut:[0],d:[100],bless:2},[50],0)[0]===40,'rounding')
+  const seen=new Set()
+  for(const t of targets){F.target=t.i;seen.add(t.key35);const x=target();check(Number.isFinite(calculate31([s],x).hp),'enemy '+t.id)}
+  check(seen.size===3222,'identity')
+  pick(21100072);fight();const f={...F,target:0};check(resolve35(f)&&+targets[f.target].id===21100072,'migration')
+  const row=targets[f.target],name=row.n;row.n='renamed';targets.reverse()
+  try{check(resolve35(f)&&targets[f.target]===row,'stable key')}finally{targets.reverse();row.n=name}
+  const backup=snapshot32();validate32(backup);check(csv35(' =1')[0]==="'",'csv')
+  const legacy=structuredClone(backup),old={...F};delete old.targetKey35;delete old.targetKey36
+  legacy.schemaVersion=32;legacy.appVersion='3.2.0';legacy.state['desk.combat2']=JSON.stringify(old);validate32(legacy)
+  check(JSON.parse(legacy.state['desk.combat2']).targetKey36===targets[old.target].key36,'old index')
+  return [a.log.map(x=>x[3]),seen.size,'PASS']
+ }"""))
+ ev("setWeapon('W9000000');F.mode='skill';go('fight');scenario[0]=1;fight()")
+ select=p.locator('select[onchange*="cost37"]')
+ assert select.count()==0
+ ev('scenario[2]=1;fight()')
+ select.select_option('300000565')
+ assert ev('sp33(draft31)===40')
+ ev('F.steps31=[];add31();saveFight()')
+ assert ev("""()=>{
+  const snap=snapshot32(),state=validate32(snap)['desk.combat2']
+  if(state.steps31[0].cost37!==300000565||calculate31(state.steps31,target()).sp!==40)return false
+  state.steps31[0].cost37=300000000;snap.state['desk.combat2']=JSON.stringify(state)
+  try{validate32(snap);return false}catch{return true}
+ }""")
+ # Exercise equipment via the same searchable selectors used in the editor.
+ ev("b=init();b.stats.fill(60);F.steps31=[];go('build')")
+ def pick39(side,query):
+  box=p.locator('#'+side+'39 [role=combobox]').first
+  box.click();box.fill(query);box.press('Enter')
+ pick39('right','山贼弯刀')
+ assert ev("!app.innerText.match(/双持跳劈|预览动作|持盾反击|瞬防层数|动作削韧|配对/) && document.querySelector('#right39 select').length+1===document.querySelector('#left39 select').length")
+ ev("F.move='R1 1';F.mode='weapon';b.two=false")
+ pick39('left','剥尸曲剑')
+ assert ev("F.move==='R1 1'&&!b.jump39&&b.weapon==='W7040000'&&b.left39.weapon==='W7080000'")
+ ev("edit39('L','aff',11);edit39('L','up',25)")
+ assert ev("b.up===0&&b.aff===0&&b.left39.aff===11&&b.left39.up===25")
+ p.locator('.title .primary').click()
+ assert ev("F.move==='R1 1'")
+ p.locator('select[onchange*="F.move=this.value"]').first.select_option('Jumping L1',force=True)
+ print(ev("""()=>{
+  const check=(v,k)=>{if(!v)throw Error(k)}
+  check(draft31.move===jump39&&draft31.left39.up===25,'draft')
+  const dmg=(c)=>calcWeapon(c,target(),available(c).find(m=>m[0]===jump39))
+  const a=dmg(b),c=dmg({...b,left39:{...b.left39,up:0}})
+  check(a.hits.length===4&&a.hits[0][0]===c.hits[0][0]&&a.hits[1][0]>c.hits[1][0],'independent hands')
+  add31();saveFight()
+  const victim={...target(),res:Array(7).fill(99999)},q=calculate31(steps31(),victim)
+  check(q.hp===sumHits(a.hits)&&q.st===a.st&&q.stat[2].v>0,'timeline')
+  const build=structuredClone(b)
+  const doc=snapshot32();validate32(doc)
+  check(JSON.parse(doc.state['desk.b']).left39.up===25,'backup')
+  go('build');reserve39(3,'W31130000');reserve39(3)
+  check(shield39(left39(b).weapon)&&F.move===jump39&&b.reserve39[3].up===25,'swap left')
+  check(calculate31(steps31(),victim).hp===q.hp,'frozen left hand')
+  reserve39(3);check(b.left39.up===25&&b.left39.aff===11,'restore left')
+  b.two=true;check(!pairMoves39(b).length&&!b.jump39,'grip')
+  b.two=false;swap39();check(b.weapon==='W7080000'&&b.up===25&&b.spares[2]==='W7040000','swap')
+  const legacy={...init(),spares:['','','W31130000','','']}
+  check(left39(legacy).weapon==='W31130000'&&left39(legacy).up===0,'legacy')
+  const weapons=all.filter(o=>o.w)
+  let pairs=0,shields=0
+  for(const o of weapons){
+   if(shield39(o.id)){shields++;check(B.items[o.id].guards39[bare39(o.id).aff]?.length>0,'shield '+o.id)}
+   if(!partner39(o.id,o.id))continue
+   const cfg={...init(),...bare39(o.id),spares:['','',o.id,'','']}
+   const m=pairMoves39(cfg).find(m=>m[0]===jump39)
+   check(m&&m.hands39.includes('L')&&m.hands39.includes('R')&&Number.isFinite(sumHits(dmg(cfg).hits)),'dual '+o.id)
+   pairs++
+  }
+  check(pairs===327&&shields===81,'coverage '+pairs+'/'+shields)
+  b=init();go('build')
+  return [pairs,shields,'Hands PASS']
+ }"""))
+ ev("F.move='R1 1'")
+ pick39('left','巨剑')
+ assert ev("b.spares[2]==='W4000000'&&b.weapon==='W11010000'&&!app.innerText.includes('配对')")
+ pick39('left','黄铜盾')
+ assert ev("b.spares[2]==='W31130000'&&F.move==='R1 1'&&app.innerText.includes('防御强度 61')")
+ ev("edit39('L','up',25)")
+ assert ev("app.innerText.includes('防御强度 75')&&compute(b).weight===10.5")
+ p.locator('.title .primary').click()
+ assert ev("F.move==='R1 1'")
+ p.locator('select[onchange*="F.move=this.value"]').first.select_option('Guard Counter',force=True)
+ assert ev("draft31.move==='Guard Counter'&&draft31.weapon==='W11010000'&&draft31.left39.up===25")
+ ev("go('build')")
+ p.click('#lang30');p.wait_for_selector('#left39')
+ assert ev("app.innerText.includes('Guard boost 75')&&b.left39.up===25")
+ ev("go('fight');audit28();rows28('全部')")
+ assert ev("document.querySelectorAll('#reviewRows28>details').length===36")
+ with p.expect_download(timeout=5000) as pending:ev('audit32();export32()')
+ assert pending.value.suggested_filename=='Poise-3.16.csv' and pending.value.path().stat().st_size>100
+ print(ev("""()=>{
+  const check=(v,m)=>{if(!v)throw Error(m)},old=structuredClone(b),oldF=structuredClone(F)
+  b=init();b.spares=Array(5).fill('');b.stats.fill(60);b.two=false;F.mode='weapon';F.steps31=[];F.cycle=1
+  const e=target(),step=k=>{F.mode='weapon';F.move=k;fight();check(draft31?.move===k,k);return structuredClone(draft31)}
+  assign39('L',bare39('W30000000'))
+  const a=step('Left · Parry'),g=step('Guard Counter'),c=step('1h Crouch R1'),r=step('Riposte')
+  check(calculate31([a,g,c,r],e).rows[0].hit===0,'parry')
+  const hit=s=>calculate31([s],e).hp,j=step('Jumping R2'),h=step('Charged R2 1'),base=[hit(j),hit(h),hit(r)]
+  b.tal[0]='A2180';check(hit(j)>base[0]&&hit(h)===base[1],'claw')
+  b.tal[0]='A2130';check(hit(j)===base[0]&&hit(h)>base[1],'axe')
+  b.tal[0]='A2090';check(hit(r)>base[2]&&hit(j)===base[0],'critical')
+  b.tal[0]='';check(hit({...j,state41:'stagger',factor41:2})>=base[0]*2,'stagger')
+  b.ash='J60700';pick41('@0');F.buff41=true;fight()
+  check(draft31?.buff41,'cragblade')
+  const u=structuredClone(draft31),v=step('R1 1'),z=calculate31([u,v],e),y=calculate31([v],e)
+  check(z.rows[1].hit>y.hp&&z.st>y.st&&calculate31([{...u,gap:60},v],e).rows[1].hit===y.hp,'duration '+JSON.stringify(z.rows))
+  assign39('L',{...bare39('W1030000'),ash:'J20100'})
+  pick41('@1');F.buff41=true;fight()
+  check(draft31?.side41==='L'&&draft31.weapon==='W1030000'&&b.weapon==='W11010000','left skill')
+  const w=structuredClone(draft31),l=step('Left · Offhand L1 1'),q=step('R1 1'),mix=calculate31([w,q,l],e)
+  check(mix.rows[1].hit===hit(q)&&mix.rows[2].hit>hit(l),'hand isolation')
+  pick41('@1');check(skill31?.rows.length,'skill rows');scenario[0]=1;fight()
+  check(draft31.parts.length===1&&calculate31([draft31],e).hp>0,'projectile')
+  changeAsh41('R','J60100');pick41('@0');F.buff41=true;fight()
+  const next=structuredClone(draft31),normal=step('R1 1'),once=calculate31([next,normal,normal],e)
+  check(next.art33===601&&once.rows[1].hit>once.rows[2].hit&&once.rows[2].hit===hit(normal),'one hit')
+  let n=0
+  for(const o of all.filter(o=>o.w&&B.items[o.id].extra41)){
+   const ctx={...b,...bare39(o.id),left39:bare39(''),spares:Array(5).fill('')}
+   for(const m of available(ctx)){
+    const val=calcWeapon(ctx,e,m)
+    check(Number.isFinite(sumHits(val.hits))&&Number.isFinite(val.st),o.id+m[0]);n++
+   }
+  }
+  const arts=new Set(),damaging=new Set(),allRows=new Set(),unrated=new Set(),issues=[]
+  F.mode='skill';F.leftSkill41=false;F.buff41=false;F.lack25=null
+  for(const o of all.filter(o=>o.w)){
+   for(const ash of ['',...ashes(o).map(x=>x.id)]){
+    const g={...bare39(o.id),ash},id=art41(g)
+    if(!B.skills[id]||arts.has(id))continue
+    g.aff=aff39(g)[0].affinityId;assign39('R',g);skill31=null
+    try{
+     skillView(e)
+     if(!skill31){if(B.profiles[id]||B.buffs41[id])arts.add(id);continue}
+     arts.add(id)
+     const r=compute({...b,action:-1})
+     for(const z of skill31.rows){
+      const k=id+'/'+z[0]+'/'+z[1],v=skillAttack(b,r,z,e)
+      allRows.add(k)
+      if(v.hit==null)unrated.add(k)
+      else check(Number.isFinite(v.hit)&&Number.isFinite(v.stance),k)
+      if(v.hit>0||v.stance>0)damaging.add(id)
+     }
+    }catch(err){issues.push([id,String(err)])}
+   }
+  }
+  check(!issues.length,JSON.stringify(issues.slice(0,4)))
+  check(arts.size===267&&!arts.has(1181)&&unrated.size===0,'skill coverage')
+  b=old;Object.assign(F,oldF);F.buff41=false;F.leftSkill41=false;go('fight')
+  return [n,arts.size,damaging.size,allRows.size,unrated.size,Object.keys(B.skills).filter(k=>!arts.has(+k)),'3.16 combat PASS']
+ }"""))
+
+
+ print(ev("""()=>{
+  const check=(v,k)=>{if(!v)throw Error(k)}
+  b=init();b.spares=Array(5).fill('');b.stats.fill(60);F.steps31=[];F.mode='weapon';F.target=0;F.cycle=1;F.buff41=false;F.leftSkill41=false
+  setWeapon('W4000000');b.up=25;assign39('L',bare39('W9000000'));go('fight');setGrip42(1)
+  check(!available(b).some(m=>m.left41||m.hands39)&&!skillOptions41().includes('@1'),'right locked')
+  const ar=compute(b).ar;check(ar===compute(panel40(b)).ar&&ar>compute({...b,two:false}).ar,'grip panel')
+  plans=[];b.stack=2;b.guard=1;savePlan();saveNow();setGrip42(0);go('plans')
+  check(app.innerText.includes(String(ar)),'compare value')
+  load42(0);check(b.two&&b.stack===2&&b.guard===1&&compute(b).ar===ar,'load')
+  go('fight');setGrip42(2)
+  check(available(b).every(m=>m.left41)&&!skillOptions41().includes('@0'),'left locked')
+  pick41('@1');scenario[0]=1;fight()
+  check(draft31?.side41==='L'&&draft31.two&&draft31.weapon==='W9000000'&&b.weapon==='W4000000','left snapshot')
+  check(calculate31([draft31],target()).stat[2].v>0,'skill status')
+  setGrip42(0);F.mode='weapon';setWeapon('W9000000');assign39('L',bare39('W1100000'));F.move=jump39;fight()
+  const pair=motion33(draft31)
+  check(pair[6][1][0][0]===110895&&pair[6][1][0][1][0]===127,'wakizashi')
+  const both=calculate31([draft31],target());toggle42(0,false)
+  check(motion33(draft31).hands39==='R'&&calculate31([draft31],target()).st<both.st,'partial pair')
+  toggle42(0,true)
+  check(!partner39('W1030000','W1100000'),'not dagger')
+  setWeapon('W9010000');check(art41(b)===102,'piercing fang')
+  setWeapon('W4000000');changeAsh41('R','J10000');pick41('@0')
+  check(draft31?.parts?.length===1&&draft31.parts[0][0][1]===300300820,'lion normal')
+  b.tal[0]='A6020';check(fp33(draft31)===15,'crest')
+  const d0=structuredClone(draft31);F.steps31=[d0];saveFight();store();validate32(snapshot32())
+  skillIndex42();findArt42('狮子斩');check(document.getElementById('arts42').textContent.includes('#100'),'index');dlg.close()
+  setWeapon('W3090000');b.two=true;b.stack=0;b.tal.fill('')
+  const z=B.skills[1008][2].find(x=>[100,120].every(tag=>B.tags41[x[1]].includes(tag)))
+  const skill=()=>skillAttack(b,compute({...b,segment41:true}),z,target()).hit
+  const h=skill();b.tal[0]='A2130';const axe=skill();b.tal[1]='A8040';check(h>0&&axe>h&&skill()>axe,'skill talismans')
+  const v=bonus41({...b,tal:['A2060']},{state41:'counter'},{},[0,null,null,'pierce'])
+  check(v.pre===1&&v.physicalOnly===1.15,'spear')
+  check(apply41(Array(12).fill(0),B.buffs41[227],{})[8]===30,'frost')
+  check(B.arrows41[402].W50550000[1][0][1]===5037810,'arrow')
+  const frost={kind:'spell',spell:'G4431',part:0,count:1,cast:'W33000000',level:0,reps:1,gap:1,...copy39(b)}
+  check(skillMotion42(frost).tracking42[0][0]===44310&&B.fixed42[44310][3]===120,'spell fixed')
+  const bow={...b,...bare39('W40000000'),two:false,tal:['A2150']},arrow=shot31(bow,'W50000000')
+  check(sumHits(calcWeapon(bow,target(),arrow).hits)>sumHits(calcWeapon({...bow,tal:[]},target(),arrow).hits),'arrow talisman')
+  F.mode='weapon';F.move='R1 1';fight();go('plans')
+  return [ar,h,axe,skill(),'grip, compare, skills, buffs PASS']
+ }"""))
+
+ print(ev("""()=>{
+  const check=(v,k)=>{if(!v)throw Error(k)}
+  b=init();b.spares=Array(5).fill('');b.stats.fill(60)
+  Object.assign(F,{target:targets.findIndex(t=>+t.id===21300014),cycle:1,steps31:[],mode:'weapon',ammo:'W50000000',proc43:false,move:'Shot',gap:1,leftSkill41:false,buff41:false})
+  setWeapon('W40000000');go('fight');const bow=structuredClone(b)
+  setWeapon('W42000000');fight();const e=target()
+  check(F.ammo==='W51000000'&&draft31.ammo===F.ammo&&compareResult42(b,e)[0]===roll31(draft31,e,0)[0]&&!compareResult42(bow,e),'resolved ammo')
+  const snap=snapshot32(),f=JSON.parse(snap.state['desk.combat2']);f.ammo='bad';snap.state['desk.combat2']=JSON.stringify(f)
+  let invalid=false;try{validate32(snap)}catch{invalid=true}check(invalid,'reject bad ammo')
+  setWeapon('W4000000');b.up=25;b.ash='J10000';pick41('@0')
+  const one=compareResult42(b,e),two=compareResult42({...b,two:true},e)
+  const great={...b,...bare39('W3180000'),ash:'J10000',up:25}
+  check(one[0]===roll31(draft31,e,0)[0]&&two[0]>0&&two[1]===36&&compareResult42(great,e)[0]>0,'skill compare')
+  F.full32=false;F.stat=1;recommend43();check(ranked.length>0,'skill candidates');dlg.close();optimize();dlg.close()
+  F.lack25=100;fight();check(draft31.parts.length===1&&draft31.parts[0][0][1]===300300821,'low branch')
+  F.lack25=null;fight()
+  const left={...b,leftTwo42:true,left39:copy39(great),spares:['','','W3180000','','']}
+  check(compareResult42(left,e)[0]>0,'left skill compare')
+  F.mode='weapon';F.move='R1 1';fight()
+  check(compareResult42(left,e)[0]===sumHits(calcWeapon(left,e,available(left).find(m=>m[0]==='Left 2H · R1 1')).hits),'left hit')
+  for(const [id,part,k,n] of [['G4361',0,3,270],['G4431',2,3,35],['G4400',0,3,100],['G7030',0,1,65],['G7210',1,2,40],['G7020',0,3,110]]){
+   chooseSpell(id);F.part=part;fight()
+   const val=calculate31([draft31],e)
+   check(val.built43[k]===n&&app.innerText.includes(String(n)),id+' '+val.built43)
+  }
+  const ice=structuredClone(draft31)
+  const no=roll31(ice,e,0);b.tal[0]='A2190';const yes=roll31(ice,e,0)
+  check(yes[0]>no[0]&&yes[0]>=Math.floor(no[0]*1.1),'breath '+yes[0]+'/'+no[0])
+  b.tal[0]='';check(!B.skills[103][2].some(z=>z[0]===301811901)&&B.skills[1166][2].length===7,'dragon')
+  changeAsh41('R','J50100');pick41('@0')
+  for(const [aid,amt]of [[30300863,70],[30300862,110]]){
+   scenario={[skill31.rows.findIndex(z=>z[1]===aid)]:1};fight()
+   check(calculate31([draft31],e).built43[3]===amt,'stomp '+aid)
+  }
+  F.cycle=3;check(cycle43()[0]===.95&&limit33(target(),2,0)===Math.floor(316*1.091*1.015),'journey 3')
+  F.cycle=8;check(stance43(10)===6&&cycle43()[3]===1.09&&calculate31([ice],target()).stat[3].v===110,'journey 8')
+  F.cycle=1;F.proc43=true
+  const demo={...e,hp:10000,res:['100','60','100','100','Immune','Immune','Immune']}
+  const hit=calculate31([{...ice,reps:2,gap:1}],demo)
+  check(hit.proc43.burst===730&&hit.stat[3].n===1&&hit.hp===2*roll31(ice,demo,0)[0],'frost lock')
+  chooseSpell('G7030');fight();const rot=calculate31([{...draft31,gap:5}],demo)
+  check(rot.proc43.dot===230,'rot ticks '+rot.proc43.dot)
+  F.steps31=[{...draft31,gap:5}];fight();check(app.innerText.includes('230'),'rot summary')
+  b.mix[0]='G11025';b.time=9;const fp=calculate31([{...ice,reps:2,gap:1}],e)
+  check(fp.log[0][4]===0&&fp.log[1][4]>0&&fp.fp===fp.log[1][4],'fp timing')
+  b.mix[0]='';b.time=0;F.mode='weapon';F.move='L1 1';setWeapon('W9000000');b.up=25;b.aff=11;assign39('L',{...copy39(b)});fight()
+  const combo={...draft31,reps:5,gap:1},bleed=calculate31([combo],e)
+  check(bleed.proc43.burst>0&&bleed.proc43.events.every(ev=>ev.id===105050),'bleed')
+  F.proc43=false;check(calculate31([combo],e).hp===bleed.hp,'direct isolation')
+  recommend43(true);check(ranked.length>0&&ranked[0].hand.weapon==='W9000000','paired candidates');dlg.close()
+  setWeapon('W4000000');b.ash='J60100';pick41('@0');F.buff41=true;fight();const once=structuredClone(draft31)
+  changeAsh41('R','J10000');const lion=structuredClone(draft31)
+  check(calculate31([once,lion],e).rows[1].hit===calculate31([lion],e).hp,'no coating transfer across ashes')
+  return [one[0],two[0],bleed.hp,bleed.proc43.burst,bleed.stat[2].n,'3.16 regression PASS']
+ }"""))
+
+ print(ev("""()=>{
+  const check=(v,k)=>{if(!v)throw Error(k)}
+  b=init();b.spares=Array(5).fill('');b.stats.fill(60)
+  Object.assign(F,{target:targets.findIndex(t=>+t.id===21300014),cycle:1,steps31:[],mode:'goods',goods44:'G300',proc43:true,whole44:false,leftSkill41:false,buff41:false})
+  go('fight');const e=target()
+  const select=app.querySelector('select[onchange*="F.mode=this.value"]')
+  check([...select.options].map(x=>x.value).join()==='weapon,skill,spell,goods','four options')
+  advanced44('a858_040000');check(dlg.innerText.includes('600000130')&&draft31.goods44==='G300','advanced');dlg.close()
+  const all=Object.keys(B.goods44)
+  for(const id of all){
+   F.goods44=id;fight()
+   const a=calculate31([draft31],e),g=B.goods44[id]
+   check(Number.isFinite(a.hp)&&a.st===g.sa&&a.built43.every((x,i)=>x===g.source[0][i]),'throw '+id)
+  }
+  const val=id=>throw44(b,e,id),fire=val('G300'),knife=val('G1710')
+  b.tal[0]='A2210'
+  check(val('G300').jar===1.2&&val('G300').hp>fire.hp&&val('G2000300').jar===1.1&&val('G1710').hp===knife.hp,'jar')
+  const item=id=>({...draft31,goods44:id,bullet45:B.goods44[id].bullet,gap:1})
+  const ice=item('G360'),hot=item('G300'),cold=item('G1710')
+  const a=calculate31([ice,cold,hot,cold],e)
+  check(a.proc43.burst===322&&a.frostBonus===Math.floor(knife.hp*.2),'frost '+JSON.stringify([a.proc43,a.frostBonus,knife.hp]))
+  F.whole44=true
+  check(calculate31([ice],e).proc43.burst===313&&assignProc43(e,2,105050,4174,0).unit===578,'flat')
+  F.whole44=false;F.steps31=[ice,hot,cold];fight();saveFight();validate32(snapshot32())
+  const s=snapshot32(),f=JSON.parse(s.state['desk.combat2']);f.proc43='false';s.state['desk.combat2']=JSON.stringify(f)
+  let rejected=false;try{validate32(s)}catch{rejected=true}check(rejected,'bool')
+  const noNG=targets.filter(x=>!x.ng),missing=targets.filter(x=>x.ng&&!x.res43)
+  F.cycle=8;check(noNG.length===8&&noNG.every(x=>stance43(10,x)===10)&&missing.length===163&&missing.every(x=>limit33(x,3,0)==null),'no ng')
+  check(calculate31([ice],missing[0]).built43[3]===380,'missing raw')
+  F.mode='weapon';F.steps31=[];setWeapon('W22500000');b.two=true;F.move='R2 1';fight()
+  check(app.innerText.includes('2.64'),'NG total')
+  F.cycle=1;const test={...e,hp:10000,res:['100','60','100','100','Immune','Immune','Immune']}
+  chooseSpell('G7030');fight();const rot=calculate31([{...draft31,gap:1}],test)
+  check(rot.proc43.dot===46&&summary43(rot).includes('1 / 90'),'tick cap')
+  return ['3.16 items PASS',all.length,fire.hp,val('G300').hp,a.frostBonus]
+ }"""))
+
+ print(ev("""()=>{
+  const check=(v,k)=>{if(!v)throw Error(k)}
+  b=init();b.spares=Array(5).fill('');b.stats.fill(60)
+  Object.assign(F,{target:targets.findIndex(t=>+t.id===21300014),cycle:1,steps31:[],mode:'goods',goods44:'G360',contacts45:1,proc43:false,whole44:false,leftSkill41:false,buff41:false})
+  delete F.bullet45;go('fight');const e=target()
+  const use=(id,n=1)=>({...draft31,kind:'goods',goods44:'G'+id,bullet45:B.goods44['G'+id].bullet,contacts45:n,gap:1})
+  const ice=use(360),fire=use(300),bone=use(1710)
+  const frost=()=>calculate31([{...ice,reps:3}],e)
+  const off=frost();F.proc43=true;const on=frost()
+  check(on.stat[3].n===1&&off.stat[3].n===1&&off.stat[3].v===0&&on.hp===off.hp,'lock')
+  check(summary43(on).includes('322 / 313'),'side by side')
+  const a=calculate31([ice,fire,bone],e),d=calculate31([ice,bone,fire,bone],e)
+  check(!a.frostBonus&&d.frostBonus===Math.floor(roll31(bone,e,0)[0]*.2),'thaw')
+  check(calculate31([use(380),fire,fire],e).oilBonus===Math.floor(roll31(fire,e,0)[0]/2),'oil')
+  const first=[316,344,349,354,359,364,369,374]
+  for(let i=1;i<=8;i++){F.cycle=i;for(const [k,extra]of [0,98,388,845].entries())check(limit33(target(),2,k)===first[i-1]+extra,'threshold '+i+' '+k)}
+  F.cycle=1
+  for(const id of [2000660,2000670,2000680,2000690,2000700,2000710,2000760,2000740,380,450,2000380,3030,3050,3051,3060,3070])check(B.goods44['G'+id],'missing '+id)
+  for(const id of [340,470,2000340])check(calculate31([use(id,2)],e).built43[2]===140,'flies')
+  for(const [id,n]of [[650,4],[2000650,8],[1750,5],[1831,5],[320,16]]){
+   check(Math.max(...Object.values(B.goods44['G'+id].graph).map(x=>x.numShoot))===n,'graph '+id)
+   const one=calculate31([use(id)],e),multi=calculate31([use(id,n)],e)
+   check(multi.hp===one.hp*n&&one.fp===multi.fp,'per throw '+id)
+  }
+  const legacy=use(340);delete legacy.bullet45;delete legacy.contacts45
+  check(calculate31([legacy],e).built43[2]===0,'preserve initial legacy hit')
+  for(const [id,g]of Object.entries(B.goods44))for(const h of [g,...g.alts]){
+   const z={...use(id.slice(1)),bullet45:h.bullet},a=calculate31([z],e)
+   check(a.built43.every((v,k)=>h.source[0][k]===v)&&Number.isFinite(a.hp)&&a.st===h.sa,'branch '+id+' '+h.bullet)
+  }
+  const alt=B.goods44.G320.alts[0];F.goods44='G320';F.bullet45=alt.bullet;F.contacts45=3;fight();add31()
+  check(draft31.bullet45===10032013&&roll31(draft31,e,0)[1]===9,'branch')
+  validate32(snapshot32());go('plans');check(app.innerText.includes(item31('G320'))&&app.innerText.includes('FP'),'plan '+app.innerText.slice(0,220))
+  go('fight')
+  const snap=snapshot32()
+  for(const [k,v]of [['whole44','false'],['contacts45',201],['bullet45',123]]){
+   const copy=structuredClone(snap),data=JSON.parse(copy.state['desk.combat2']);data[k]=v;copy.state['desk.combat2']=JSON.stringify(data)
+   let rejected=false;try{validate32(copy)}catch{rejected=true}check(rejected,'reject '+k)
+  }
+  const base=throw44(b,e,'G1700').hp,baseFire=throw44(b,e,'G300').hp
+  b.tal[0]='A2081';b.stack=3
+  check(throw44(b,e,'G1700').hp===base&&throw44(b,e,'G300').hp===baseFire,'no stack')
+  b.tal[1]='A8110'
+  check(throw44(b,e,'G1700').smith===1.1&&throw44(b,e,'G1700').hp>base&&throw44(b,e,'G300').hp===baseFire,'smith')
+  b.tal=['A2190','','',''];b.stack=0
+  check(B.skills[1039][2].length===8&&B.skills[1039][2].every(z=>bonus41(b,e,{},[z[1]]).pre===1)&&bonus41(b,e,{},[300405900]).pre===1.15&&bonus41(b,e,{},[300405910]).pre===1&&bonus41(b,e,{},[70200]).post===1.1,'roar')
+  b.tal[0]='A6020';check(fpModel45(14,'skill',0).raw===10.5&&discount43(14,'skill',0)===11,'round')
+  b.tal[0]='';b.armor[0]='P1900000';check(fpModel45(15,'skill',0).raw===12.75&&discount43(15,'skill',0)===13,'scarab')
+  b.armor[0]='';b.mix[0]='G11025';check(discount43(15,'skill',9)===0&&discount43(15,'skill',10)===15,'free boundary');b.mix[0]=''
+  F.mode='weapon';F.steps31=[];setWeapon('W1100000');assign39('L',bare39('W1100000'));F.move='L1 1';fight()
+  const pair=motion33(draft31)
+  check(pair[6][0]==='a029_034000'&&pair[6][1].map(z=>z[0]).join()==='110805,110800','dual wak')
+  setWeapon('W2240000');b.ash='J60000';pick41('@0');F.buff41=true;fight()
+  const buff=structuredClone(draft31)
+  F.mode='weapon';F.move='R2 1';F.buff41=false;fight()
+  const move=structuredClone(draft31),calc=()=>calculate31([buff,move,move],e)
+  F.last45=false;const all=calc();F.last45=true;const last=calc()
+  check(last.rows[1].hit<all.rows[1].hit&&last.rows[1].hit>last.rows[2].hit&&last.rows[2].hit===all.rows[2].hit,'last vs all '+JSON.stringify(last.rows))
+  const led=ledger45(100,[[0,40,0],[4,60,0]],[{at:0,period:1,unit:20,k:1,count:4}],5)
+  check(led.baseKill===4&&led.withKill===3,'ledger')
+  return ['3.16 checks',base,first,last.rows[1].hit,all.rows[1].hit]
+ }"""))
+
+
+
+
+ print(ev("""()=>{
+  const check=(v,k)=>{if(!v)throw Error(k)}
+  b=init();b.spares=Array(5).fill('');b.stats.fill(60)
+  Object.assign(F,{target:targets.findIndex(t=>+t.id===21300014),cycle:1,steps31:[],mode:'goods',goods44:'G300',contacts45:1,proc43:false,whole44:false,last45:false,carry46:false})
+  delete F.bullet45;delete F.more46;go('fight')
+  const e=target(),row=(id,n=1)=>({...draft31,goods44:'G'+id,bullet45:B.goods44['G'+id].bullet,contacts45:n,more46:{}})
+  for(const id of [300,301,302,2000300]){const g=B.goods44['G'+id];check(volley46(g,g)===1,'spawn '+id)}
+  check(volley46(B.goods44.G650,B.goods44.G650)===4,'ancestor')
+  check(volley46(B.goods44.G320,B.goods44.G320)===1&&volley46(B.goods44.G320,B.goods44.G320.alts[0])===16,'lightning count')
+  for(const id of [1760,3000,3010,3011,3080,3510,3580,2001700,2001710,2002030,2003001,2003130,2003140,2003150,2003160,2003180,2003190,2003200,2020027])check(B.goods44['G'+id],'coverage '+id)
+  const x=row(3011),z=B.goods44.G3011.alts[0],y={...x,bullet45:z.bullet},both={...x,more46:{[z.bullet]:3}}
+  const combined=calculate31([both],e)
+  check(combined.fp===50&&combined.hp===roll31(x,e,0)[0]+3*roll31(y,e,0)[0],'one cost')
+  check(!valid45({...x,more46:{123:3}})&&!valid45({...x,more46:{[x.bullet]:1}}),'reject extra')
+  const swarm=calculate31([{...row(340),more46:{10034002:1}}],e)
+  check(swarm.st===1&&swarm.built43[2]===70,'swarm initial and subsequent')
+  for(const id of [640,2000740])check(calculate31([row(id,15)],e).built43[4]===435,'cloud')
+  b.tal[0]='A8110'
+  for(const id of [1830,1831,1840,1841])check(throw44(b,e,'G'+id).smith===1,'stone')
+  check(throw44(b,e,'G2001710').smith===1.1,'harpoon')
+  const wheel=B.skills[1039][2],make=(idx,low33)=>({kind:'skill',art33:1039,branch33:0,low33,parts:idx.map(j=>[wheel[j],1])})
+  check(!staleWheel45(make([0]))&&fp33(make([0]))===3&&staleWheel45(make([4]))&&fp33(make([4]))==null&&!staleWheel45(make([4],true))&&staleWheel45(make([0,4],true))&&staleWheel45(make([0,4],false)),'legacy wheel')
+  b.tal[0]='A6020';check([3,15,20].map(x=>discount43(x,'skill',0)).join()==='3,12,15','ceiling')
+  b.armor[0]='P1900000';check(discount43(15,'skill',0)===10,'combined')
+  b.tal[0]='';b.armor[0]='';b.mix[0]='G11025'
+  check(fp33({kind:'skill',art33:1002,branch33:0},9)===5&&fp33(make([0]),9)===0&&fp33(make([0]),10)===3,'tongues')
+  b.mix[0]=''
+  const boss={...targets.find(x=>+x.id===21200056),hp:2,bless:1,res:e.res}
+  const seq=[row(360),row(300)]
+  const reset=calculate31(seq,boss);F.carry46=true;const carry=calculate31(seq,boss)
+  check(reset.bars45===2&&carry.bars45===2&&reset.stat[3].n===0&&carry.stat[3].n===1,'carry')
+  const led=ledger45(100,[[0,50,0,1,1,1],[2,55,0,2,1,2]],[],3)
+  check(led.baseAt.join()==='2,1,2','origin')
+  F.steps31=[both];F.last45=true;F.whole44=true;fight();saveFight();validate32(snapshot32())
+  setWeapon('W1100000');assign39('L',bare39('W1100000'))
+  const paired=pairMoves39(b)
+  for(const [k,id,hits,hands,cost]of TWIN_FIXTURE){
+   const m=paired.find(x=>x[0]===k)
+   check(m&&m[6][0]===id&&m.hands39===hands&&m[5]===cost&&JSON.stringify(m[6][1])===JSON.stringify(hits),'pair '+k)
+  }
+  return ['3.16 mixed hits, cost, migration, carry PASS',combined.hp,paired.length]
+ }""".replace("TWIN_FIXTURE",(root/'history/twins46.json').read_text('utf8'))))
+
+
+ print(ev("""()=>{
+  const check=(v,k)=>{if(!v)throw Error(k)}
+  b=init();b.spares=Array(5).fill('');b.stats.fill(60)
+  Object.assign(F,{target:targets.findIndex(t=>+t.id===21300014),cycle:1,steps31:[],mode:'goods',goods44:'G300',contacts45:1,proc43:false,whole44:false,last45:false,carry46:false,resetShared47:false,autoBars34:true})
+  delete F.bullet45;delete F.more46;go('fight')
+  const e=target(),row=id=>({...draft31,goods44:'G'+id,bullet45:B.goods44['G'+id].bullet,contacts45:1,more46:{}})
+  for(const [id,j,total] of [[300,0,1],[3010,1,7],[3011,1,14],[320,1,48],[3510,0,20],[2003180,0,13],[2003200,0,5]]){
+   const g=B.goods44['G'+id],counts=[g,...g.alts].map(x=>branches47(g,x).reduce((n,r)=>n+r.count,0))
+   check(counts[j]===total,id+' '+counts)
+  }
+  for(const [id,n] of [[3580,15],[3580,35],[490,10],[600,10],[2003140,2]]){
+   F.goods44='G'+id;delete F.bullet45;fight()
+   check(app.textContent.includes('×'+n),'window '+id+' '+n)
+  }
+  F.goods44='G300';delete F.bullet45;fight()
+  for(const [id,k] of [[45000010,1.5],[45102030,1.2]]){
+   F.target=targets.findIndex(y=>+y.id===id);fight();const x=target(),hit=t=>throw44(b,t,'G2001710').hp
+   check(x.harpoon47===k&&Math.abs(hit(x)-k*hit({...x,harpoon47:1}))<2,'dragon '+[id,x.harpoon47,hit(x),hit({...x,harpoon47:1})])
+  }
+  const seq=[row(2000380),row(300)],boss={...targets.find(x=>+x.id===21200056),hp:2,bless:1,res:e.res}
+  const oil=x=>calculate31(seq,x).oilBonus
+  check(!oil(boss),'new bar reset');F.carry46=true;check(oil(boss)>0,'new bar carry')
+  for(const [id,next] of B.rules34.shared){
+   const x={...e,id,maximum:500,hp:500,boundary34:.998}
+   F.resetShared47=false;check(oil(x)>0,'shared carry '+id)
+   F.resetShared47=true;check(!oil(x),'shared reset '+id+' '+calculate31(seq,x).active.id)
+  }
+  F.mode='weapon';setWeapon('W23100000');pick41('@0');F.lack25=1039;fight();scenario[0]=1;fight()
+  check(draft31.low33&&fp33(draft31)==null&&!app.textContent.includes('FP L2 3'),'low fp')
+  setWeapon('W2240000');b.ash='J60000';pick41('@0');F.buff41=true;fight();F.steps31=[structuredClone(draft31)];fight()
+  check(app.querySelectorAll('input[onchange*="F.last45="]').length===1,'duplicate control')
+  return ['3.16 branches, contacts, dragon, phase oil, FP, UI PASS']
+ }"""))
+
+
+
+
+
+ print(ev("""()=>{
+ const check=(v,k)=>{if(!v)throw Error(k)}
+ b=init();b.stats.fill(60);Object.assign(F,{mode:'goods',goods44:'G300',steps31:[],contacts45:1,target:targets.findIndex(t=>+t.id===21300014)});delete F.more46;delete F.bullet45;go('fight')
+ for(const [id,n] of [[3050,6],[3051,14],[2003160,12],[3060,106]]){
+  const g=B.goods44['G'+id];check(branches47(g,g).reduce((a,r)=>a+r.count,0)===n,'paths '+id)
+ }
+ for(const id of [3000,2000600]){
+  F.goods44='G'+id;fight();check(!app.textContent.includes(tx30('按窗口试算','Estimate window')),'no repeat '+id)
+ }
+ F.goods44='G3060';fight();check(draft31.contacts45===1,'one hit default')
+ const fields=[...app.querySelectorAll('[data-contact47]')]
+ check(fields.length===22,'fan');fields.forEach((x,i)=>x.value=i?5:1)
+ app.querySelector('button[onclick*=sum47]').click()
+ check(draft31.contacts45===106&&valid45(draft31)&&calculate31([draft31],target()).hp===106*throw44(b,target(),'G3060').hp,'manual 106')
+ F.goods44='G2000740';cloud48(true)
+ check(draft31.bullet45===210074000&&calculate31([draft31],target()).built43[4]===29,'sleep preset')
+ cloud48(false);F.contacts45=15;fight()
+ const sleepy=targets.findIndex(t=>t.res[4]>0&&t.res[4]<=400)
+ F.target=sleepy;fight()
+ const zz=calculate31([draft31],target())
+ check(zz.log[0][8].includes(tx30('永眠 #','Eternal sleep #'))&&zz.built43[4]===435,'eternal '+zz.log[0][8].slice(0,90))
+ F.cycle=1;F.proc43=true;F.autoBars34=true
+ const row=(id,n=1)=>({...draft31,goods44:'G'+id,bullet45:B.goods44['G'+id].bullet,contacts45:n,more46:{},gap:2})
+ const runs=[],edges=[5841,29987,19490,20365,10073]
+ for(const [id]of B.rules34.shared){
+ F.target=targets.findIndex(t=>+t.id===id)
+ const e=target(),edge=boundary34(e,targets[F.target],1)
+ check(edge===edges.shift()&&phase32(e,edge).part32===2&&phase32(e,edge+1).part32===1,'boundary '+id)
+ for(const flag of [false,true]){
+ F.resetShared47=flag
+ const run=z=>calculate31([z,row(300),row(300)],{...e,hp:edge+1})
+ const a=run(row(2000370,12)),o=run(row(2000380))
+ check(a.stat[0].n===+!flag&&!!a.stat[0].lock43===!flag&&a.proc43.events[0].count===(flag?2:6),'dot '+id)
+ check((o.oilBonus>0)===!flag&&o.log[0][6]===5&&o.log[1][6]===3,'oil stance '+id)
+  }}
+ 
+ const boss={...targets.find(x=>+x.id===21200056),hp:2,bless:1,res:target().res,res43:target().res43}
+ for(const flag of [false,true]){
+  F.carry46=flag
+  const a=calculate31([row(2000370,12),row(300),row(300)],boss)
+  check(a.bars45===2&&a.stat[0].n===+flag&&!!a.stat[0].lock43===flag&&a.proc43.events[0].count===(flag?6:2),'new bar poison')
+ }
+ return '3.16 shared paths, manual 106, repeat flags, eternal sleep, phase boundaries and locks PASS'
+ }"""))
+
+
+
+ assert not errors,errors
+ br.close()
+server.shutdown()
+

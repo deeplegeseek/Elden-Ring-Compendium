@@ -1,0 +1,27 @@
+def receipt47(stage,m):
+ folder=stage.with_name(stage.name+'-smoke')
+ try:
+  logs=logs46(stage)
+  for filename,token in [('desktop.log','3.15 installed site PASS'),('installed.log','Clean profile smoke tests passed'),('remove.log','Uninstall verified')]:
+   content=(folder/filename).read_text('utf8')
+   if token not in content or 'Traceback (most recent call last)' in content:raise ValueError('Failed run '+filename)
+  if any(not (folder/name).stat().st_size for name in logs):raise ValueError('Empty log')
+  record=json.loads((folder/'acceptance.json').read_bytes())
+ except OSError as exc:raise ValueError('Missing smoke evidence') from exc
+ if record!=dict(installer=m['installer'],site=m['site'],suite=sha(root/'tests/installed.py'),result='PASS'):raise ValueError('Acceptance mismatch')
+ return dict(record=record,logs=logs,inputs=m['inputs']['tests/accept47.py'],desktopTest=m['inputs']['history/desktop315.py'])
+def attach47(stage,out,source=None):
+ # Refresh ignores superseded smoke hashes only. Everything else must still match.
+ verify(stage,out,source,refresh=True)
+ m=read_manifest(stage)
+ ev=receipt47(stage,m)
+ if json.loads((stage.with_name(stage.name+'-smoke')/'acceptance47.json').read_bytes())!=ev:raise ValueError('Changed logs or unrecorded run')
+ old=m.copy()
+ m.update(acceptance=ev['record'],acceptanceLogs=ev['logs'])
+ try:
+  seal(stage,m)
+  verify(stage,out,source)
+ except Exception:
+  seal(stage,old)
+  raise
+

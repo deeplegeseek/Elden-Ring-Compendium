@@ -1,0 +1,941 @@
+﻿'use strict'
+let B,F,targets
+const physical=['普通','打击','斩击','突刺'],channels=[...physical,'魔力','火','雷','圣']
+const combo={A2080:'3 / 5 / 10%',A2081:'6 / 8 / 13%',A1250:'4 / 6 / 11%',G11013:'9 / 13 / 20%'}
+const specials={
+ A8160:'周围触发睡眠或永眠时，PvE 攻击提高 20%，PvP 提高 12%，持续 30 秒。仅累积量表不触发，沉睡中不会因为时间经过而自动刷新。',
+ W2510000:'永眠基础累积 42。共用睡眠抗性，部分敌人会一直沉睡，部分只短暂失衡或免疫。不能把永眠当作对每个 Boss 生效的永久控制。',
+ W21500000:'基础永眠累积 42。触发后能激活托莉娜的微笑。',G2001450:'永眠累积 +28，持续 60 秒（本机效果 102311）。',G2001550:'永眠累积 +37，持续 25 秒。',
+ P680000:'附近发生出血时 PvE 攻击提高 10%，持续 20 秒。',
+ G2011050:'攻击提高 20%，持续 180 秒。每秒扣除最大生命的 0.2% 加 20 点。',G2011070:'瞬防后的防御反击每层提高 20%，上限 80%。层数需手动设置。',
+ G11008:'减伤只对保护期间的首次受击生效。',G11002:'立即恢复最大生命的 50%。',G11003:'立即恢复最大生命的 50%。',G11004:'立即恢复最大专注的 50%。',G11005:'立即恢复最大专注的 50%。',
+ G6320:'火攻击附加信仰补正的 40%，命中后 2 秒累积 40 出血。持续 60 秒。',G6250:'附加信仰补正的 65% 火攻击，持续 7 秒。黑焰后续灼烧另计。',
+ G4710:'每颗岩石的物理倍率为 102%，削韧 9.5。三颗全中为 28.5，官网约写 29。',
+ G4620:'普通与蓄满的魔力倍率分别为 230% 与 276%。',W33250000:'重力魔法伤害提高 30%。',W33280000:'黑夜彗星与黑夜魔砾等隐形魔法提高 30%。',
+ A2160:'附近出血后 20 秒，PvE 攻击提高 20%。',A2170:'附近中毒或腐败后 20 秒，PvE 攻击提高 20%。',
+ A2040:'生命低于 20% 时提高攻击。',A4080:'生命低于 20% 时提高减伤。'
+}
+const eternal=id=>['W2510000','W21500000','G2001450','G2001550','G2000740'].includes(id)
+const amount=(v,id)=>v.map((x,j)=>x?(j===9&&eternal(id)?'永眠':elements[j])+' '+round(x):'').filter(Boolean).join('　')
+const bodyIds=['G6050','G820','G1210','G6060','G6260','G6330','G6340','G6450','G6460','G6470','G6480','G6490','G7903']
+function prepare(){
+ for(const id of bodyIds.slice(3)){
+  const e=Object.values(B.items[id].effects||{}).find(e=>Object.keys(e).some(k=>k.endsWith('承伤')))
+  if(!e)continue
+  book[id].effect={effectEndurance:e['时长（秒）']}
+  Array.from('物魔火雷圣').forEach((x,j)=>{if(e[x+'承伤'])book[id].effect['def'+j]=1+parseFloat(e[x+'承伤'])/100})
+ }
+ F=load('combat2',{target:2179,cycle:1,bless:0,spell:'G4000',cast:'W33000000',up:0,mode:'weapon',part:0,count:1,move:'',gap:1,stat:10})
+ targets=B.enemies.map((e,i)=>({...e,i,place:tx30(e.place30,e.place),search:fmt(e.n+e.z+e.place+e.place30+e.id+' '+(e.chara||''))}))
+ for(const o of all){
+  const x=B.items[o.id]||{}
+  if(['G11006','G11013','G11016','G11017'].includes(o.id))o.effect={effectEndurance:o.id==='G11016'?2.7:o.id==='G11017'?2.9:180}
+  if(o.id==='A8160')o.effect={effectEndurance:30,atk0:1.2,atk1:1.2,atk2:1.2,atk3:1.2,atk4:1.2}
+  if(x.status&&o.w)o.search+=fmt(amount([0,0,0,0,0,...x.status],o.id))
+ }
+}
+function infoValues(v){
+ return Object.entries(v||{}).filter(([k])=>!k.includes('反向值')&&!k.includes('间隔')).map(([k,n])=>esc(k)+' '+esc(n)).join('　')
+}
+function details(o){
+ const id=o.id,x=B.items[id]||{},v=x.status?[0,0,0,0,0,...x.status]:x.values||[]
+ let h=[o.alias29,o.detail29].filter(Boolean).map(t=>'<p class="gold">'+esc(t)+'</p>').join('')+Object.entries(x.check29||{}).map(([a,t])=>'<p>'+esc(friendly(a)+' · '+t)+'</p>').join('')
+ if(x.types){
+   const ok=ashes(book[b.weapon]).some(y=>y.id===id)
+   h+='<p>质变范围　'+x.affs.map(i=>affinities[i]).filter(Boolean).join(' / ')+'</p>'+(ok?btn('为当前右手武器装入战灰','b.ash=selected;b.aff=affList(book[b.weapon])[0].affinityId;b.coat=null;go("build")'):'<small>当前主手不匹配该战灰。</small>')
+  }
+ if(x.localMax)h+='<p>满强化基础攻击　'+amount(x.localMax,id)+'</p>'
+ if(x.procs)h+='<p class="gold">命中效果包（每段）　'+x.procs.map(v=>amount(v,id)).join(' / ')+'</p>'
+ if(healing(o).length)h+='<p>恢复系数　'+healing(o).join('% / ')+'% × 信仰部分补正</p>'
+ if(v.some(Boolean))h+='<p class="gold">基础数值　'+amount(v,id)+'</p>'
+ h+=note28(x.audit28)+Object.values(x.moves28||{}).map(note28).join('')
+ if(x.guard25)h+='<p class="gold">'+esc(x.guard25)+'</p>'
+ if(id==='G11016'||id==='G11017')h+='<p>两份合用时延迟 2.9 秒，圣基础攻击 1750。单用为 800。弹道寿命均为 0.3 秒，不计入触发延迟。</p>'
+ if(specials[id])h+='<p class="gold">'+specials[id]+'</p>'
+ if(combo[id])h+='<p>连续攻击一至三档　+'+combo[id]+'，停止攻击约 1.5 秒后开始衰减。</p>'
+ if(o.w){
+  h+='<p>'+btn('用这件武器模拟',"setWeapon(selected);F.mode='weapon';F.move='';go('fight')")+'</p>'
+  h+='<h3>动作特征　·　'+esc(EN30?x.class||'Local move group':(classes30[x.class]||'本机动作组'))+'</h3><p>'+esc(x.special||'未确认专属动作')+'</p>'
+  h+='<small>动作组 / 单手 / 双手　'+x.motion.join(' / ')+'</small>'
+  if(x.animDiff?.length)h+='<p>与同类多数武器的动画编号不同　'+x.animDiff.map(v=>esc(friendly(v))).join('、')+'</p><small>按同动作有记录的武器比较，超过半数使用同一编号才设为参照。编号差异不代表该武器独占。</small>'
+  if(x.diff?.length)h+='<p>与同类常见序列不同的段落　'+x.diff.map(v=>esc(friendly(v))).join('、')+'</p><small>比较段数、倍率和物理属性。差异不一定代表独有动画。</small>'
+  if(B.skills[x.skillId])h+=btn('查看当前战技与派生',"setWeapon(selected);F.mode='skill';go('fight')")
+  if(x.mv!=null)h+=summaryPoise31(id,x)+'<details><summary>展开单手、双手逐段攻击倍率</summary>'+table(['握持','动作','各段倍率 %','属性','基础削韧','动画','依据'],['1h','2h'].flatMap(side=>(B.moves[x.mv][side]||[]).map(a=>[side==='1h'?'单手':'双手',friendly(a[0]),a[1].join(' + '),a[6][1].map(z=>physical[phys(z[3])]).join(' / '),a[6][1].map(z=>z[2]).join(' + '),a[6][0]||'待核',a[6][2]])))+'</details>'
+ }
+ if(o.spell){
+  h+='<p>'+btn(x.segments.length?'模拟施法伤害':'查看施法与效果',"chooseSpell(selected);go('fight')")+'</p>'
+  if(x.segments.length)h+=segments(x)
+  if(x.enchant)h+='<p>附魔持续 '+x.duration+' 秒　'+x.enchant.map((v,j)=>v?elements[j]+' '+v+(j<5?'% 单属性施法补正':''):'').join(' ')+'</p>'
+  if(x.fpText)h+='<p>官网耗蓝（括号含追加消耗） '+esc(x.fpText)+'</p>'
+ }
+ if(x.effects||x.raw){
+  const text=[...new Set([['G11006','G11016','G11017'].includes(id)?null:x.raw,...Object.values(x.effects||{})].map(infoValues).filter(Boolean))]
+  if(text.length)h+='<details><summary>本机效果参数（可能含施法、命中及后续阶段）</summary>'+text.map(v=>'<p>'+v+'</p>').join('')+'</details>'
+ }
+ if(x.wiki){
+  const [src,label,a,status]=x.wiki
+  h+='<small class="audit"><a href="https://eldenring.wiki.fextralife.com/'+src+'" target="_blank" rel="noopener">Fextralife ↗</a>　'+label+'　'+esc(a.join(' / '))+'　'+status+'</small>'
+  if(x.individual){
+   const [url,label,val]=x.individual
+   h+='<p><a target="_blank" rel="noopener" href="'+esc(url)+'">Fextralife 单页 ↗</a>　'+esc(label)+'　'+esc(val)+'</p>'
+  }
+  if(x.review){
+   const [diff,note,versions]=x.review
+   h+='<p>网站 → 本机 1.17.3　'+esc(diff)+'</p><small>'+esc(note)+'　'+versions.map(v=>'<a href="'+B.patches[v]+'" target="_blank" rel="noopener">公告 '+v+' ↗</a>').join('　')+'</small>'
+  }
+ }
+ return h
+}
+function segments(x){return x.segments.map(z=>B.localDiff[z[0]]?'<small>#'+z[0]+' 削韧显示精度差　社区表 '+B.localDiff[z[0]][0][1]+'，本机 '+z[2]+'</small>':'').join('')+table(['攻击编号','物','魔','火','雷','圣','削韧'],x.segments.map(a=>[a[0],...a[1],a[2]]))+'<small>各属性为单段倍率 %。不同编号可能对应蓄力、爆炸或持续段，不能直接相加。</small>'}
+function syncGear(){
+ b.spares??=Array(5).fill('')
+ b.stack??=0;b.ash??='';b.coat??=''
+ if(b.ash&&!ashes(book[b.weapon]).some(o=>o.id===b.ash))b.ash=''
+}
+function ashes(o){
+ const x=B.items[o.id]
+ return x.gem?all.filter(y=>y.t==='战灰'&&B.items[y.id].types.includes(x.typ)&&variants(o).some(w=>B.items[y.id].affs.includes(w.affinityId===-1&&[50,51,53].includes(B.items[o.id].typ)?0:w.affinityId))):[]
+}
+function affList(o){return variants(o).filter(w=>!b.ash||B.items[b.ash].affs.includes(w.affinityId===-1&&[50,51,53].includes(B.items[o.id].typ)?0:w.affinityId))}
+function gearExtras(o){
+ const x=B.items[o.id],list=ashes(o)
+ return sel('战灰',opt('',o.art||'原始战技',b.ash)+choices(list,b.ash,false),'b.ash=this.value;if(!affList(book[b.weapon]).some(w=>w.affinityId===b.aff))b.aff=affList(book[b.weapon])[0].affinityId;b.coat=null;update()')+
+ (x.enh.includes(Math.max(0,b.aff))?sel('附魔',choices(all.filter(y=>B.items[y.id]?.grease||B.items[y.id]?.enchant),b.coat),'b.coat=this.value;update()'):'<small>当前质变或武器不接受常规附魔。</small>')+
+ (B.items[b.coat]?.enchant?'<label>单属性补正<input type="number" min="100" max="999" value="'+(b.correction||100)+'" onchange="b.correction=Math.min(999,Math.max(100,+this.value));update()"></label><small>输入施法工具仅智力或信仰部分的补正。默认 100 只看基础附加。</small>':'')+
+ '<details><summary>左右手六槽 · 当前主手为右一</summary>'+b.spares.map((id,i)=>sel(['右二','右三','左一','左二','左三'][i],choices(all.filter(y=>y.w),id),'b.spares['+i+']=this.value;update()')).join('')+'<small>六槽计重。右一用于攻击，左一参与部分法术被动。战灰限制质变，不自动把技能倍率套入普通攻击。</small></details>'
+}
+function coatValues(c,warnings){
+ const x=B.items[c.coat],id=c.coat
+ if(!x||!B.items[c.weapon].enh.includes(Math.max(0,c.aff)))return
+ const time=(x.duration||x.raw?.['时长（秒）']||0)*(x.enchant&&c.tal.includes('A3060')?1.3:1)
+ if(c.time>=time){warnings.push('附魔已结束');return}
+ const vals=x.enchant?x.enchant.map((v,i)=>i<5?v*(c.correction||100)/100:v):x.values
+ warnings.push('附魔 '+amount(vals,id)+' · 剩余 '+round(time-c.time)+' 秒')
+ return vals
+}
+function buffExtra(){
+ return tear25(b.mix,b.time)+triggerChecks()+'<label>低血量条件<input type="checkbox" '+(b.low?'checked':'')+' onchange="b.low=this.checked;if(b.low)b.full=false;update()"></label><label>附近睡眠 / 永眠已触发<input type="checkbox" '+(b.sleep?'checked':'')+' onchange="b.sleep=this.checked;update()"></label>'+
+ sel('连击档位',[0,1,2,3].map(n=>opt(n,n+' 档',b.stack)).join(''),'b.stack=+this.value;update()')+
+ sel('瞬防层数',[0,1,2,3,4].map(n=>opt(n,n+' 层',b.guard||0)).join(''),'b.guard=+this.value;update()')
+}
+const phys=t=>({standard:0,strike:1,slash:2,pierce:3})[t]??0
+function saveFight(){try{localStorage.setItem('desk.combat2',JSON.stringify(F));store()}catch{toast(tx30('战斗设置未保存','Combat not saved'))}}
+function target(){
+ const e=targets[F.target],ng=F.cycle===1?null:e.ng,c=B.ng[F.cycle-2]
+ return {...e,...(e.phase29?stage29(e,ng?ng[0]*c[0]:1):{hp:ng?Math.floor(e.hp*ng[0]*c[0]):e.hp}),d:e.d.map(v=>ng?Math.round(v*ng[1]*c[1]):v),bless:e.place.includes('[DLC]')?B.bless[F.bless]:1}
+}
+function pickTarget(i){F.target=i;saveFight();go(page)}
+function enemy(){
+ app.innerHTML='<div class="library"><section class="catalog"><div class="search"><h2>敌人图鉴</h2><input id="q" type="search" placeholder="名称、地区、NPC 或配置编号" value="'+esc(F.q||'')+'"><label><input id="boss" type="checkbox" '+(F.boss?'checked':'')+'> 只看标为 Boss 的记录</label><small id="count"></small></div><div id="results"></div></section><section id="detail"></section></div>'
+ function listEnemies(){
+  F.q=$('#q').value;F.boss=$('#boss').checked
+  const a=targets.filter(e=>(!safe32||F.q||!e.n.includes('[Boss]'))&&e.search.includes(fmt(F.q))&&(!F.boss||/\[boss\]/i.test(e.n)))
+  if(F.q)a.sort((l,r)=>Number(r.z?.endsWith(F.q))-Number(l.z?.endsWith(F.q))||Number(r.n.includes('[Boss]'))-Number(l.n.includes('[Boss]')))
+  $('#count').textContent=a.length+' 条地区及阶段记录'
+  $('#results').innerHTML=a.map(e=>btn(esc(tx30(e.z||e.n,e.n))+'<small>'+esc(e.place+enemy28(e))+'</small>','selectEnemy('+e.i+')')).join('')
+  if(a.length)selectEnemy(document.activeElement===$('#q')?a[0].i:a.some(e=>e.i===F.target)?F.target:a[0].i)
+  else $('#detail').textContent='未找到匹配记录'
+ }
+ $('#q').oninput=listEnemies;$('#boss').onchange=listEnemies;listEnemies()
+}
+function selectEnemy(i){
+ F.target=i;saveFight()
+ const e=target()
+ $('#detail').innerHTML=enemyPanel(e)+table(['毒','腐败','出血','冻伤','睡眠','发狂','咒死'],[e.res.map(v=>esc(v==='Immune'?'免疫':v||'—'))])+'<p>异常抗性与失衡取自一周目表。后续周目只估算生命与防御，未转换异常阈值。不同阶段分列。</p>'+btn('作为模拟目标',"go('fight')",'primary')
+}
+function enemyPanel(e){
+ return source32(e)+(e.part32?'<p data-native>'+tx30('当前剩余量采用阶段 ','Remaining HP uses phase ')+e.part32+tx30(' 的防御参数',' defenses')+'</p>':'')+'<small>'+esc(e.place)+'　/　'+e.id+esc(enemy28(e))+'</small><h2>'+esc(tx30(e.z||e.n,e.n))+'</h2><p data-native>'+esc(tx30(e.n,e.z))+'</p>'+
+ sel('周目',Array.from({length:8},(_,i)=>opt(i+1,'第 '+(i+1)+' 周目',F.cycle)).join(''),'F.cycle=+this.value;go(page)')+
+ (e.place.includes('[DLC]')?sel('幽影树庇佑',B.bless.map((v,i)=>opt(i,i+' 级 ×'+v,F.bless)).join(''),'F.bless=+this.value;go(page)'):'')+
+ (F.cycle>1&&!e.ng?'<p class="warn">未匹配周目系数，显示一周目基准。</p>':'')+
+ '<div class="metrics">'+metric(e.phase29?'试算生命':'生命',e.hp)+metric('失衡阈值',e.saLabel??e.poise??'未知')+metric('恢复延迟（秒）',e.delay||'—')+'</div>'+
+ table(['属性',...channels],[['防御',...e.d],['减伤 %',...e.cut]])+evidence29(e)+gear28(e)
+}
+function mitigate(a,d){
+ if(a<=0)return 0
+ const r=a/d
+ if(r<.125)return .1*a
+ if(r<1)return a*(.1+.3*((r-.125)/.875)**2)
+ if(r<2.5)return a*(.7-.3*((r-2.5)/1.5)**2)
+ return a*(.9-.2*(Math.max(0,8-r)/5.5)**2)
+}
+function damage(e,vec,kind){
+ return vec.map((v,i)=>{
+  const k=i?i+3:kind
+  return mitigate(v*e.bless,e.d[k])*(1-e.cut[k]/100)
+ })
+}
+function friendly(n){if(n==='Shot')return '射击 · 单发';return n.replace('1h ','单手 ').replace('2h ','双手 ').replace('Landing','落地判定').replace('Charged','蓄满').replace('Running','跑动').replace('Rolling','翻滚').replace('Backstep','后撤').replace('Jumping','跳跃').replace('Guard Counter','防御反击').replace('R1','轻击').replace('R2','重击')}
+const labels=['R1 1','R2 1','Charged R2 1','Jumping R1','Jumping R2','Guard Counter']
+function actionIndex(n){return n.startsWith('Charged')?2:n==='Jumping R1'?3:n.startsWith('Jumping R2')?4:n==='Guard Counter'?5:n.includes('R2')?1:0}
+function available(c){if(B.items[c.weapon].ammo29)return [shot29(c)];return B.moves[B.items[c.weapon].mv]?.[c.two?'2h':'1h']||[]}
+function calcWeapon(c,e,move){
+ const a=actionIndex(move[0]),r=compute({...c,action:a})
+ const guard=1
+ let bonus=1
+ if(move[0].startsWith('Running')&&c.tal.includes('A8140'))bonus*=1.15
+ if((move[0].startsWith('Rolling')||move[0].startsWith('Backstep'))&&c.tal.includes('A8130'))bonus*=1.17
+ 
+ const segments=move[6]?.[1]
+ const hits=move[1].map((m,j)=>damage(e,r.dmg.map((v,i)=>(v+(move.ammo?book[move.ammo].base[i]*r.atk[i]:0))*(segments?.[j][1][i]??m)*.01*r.extra[i]*guard*bonus),phys(segments?.[j][3]??move[2])))
+ const st=segments?round(segments.reduce((s,z)=>s+z[2],0)*(r.mul.saAttackPowerRate||1)):labels.includes(move[0])&&Number(r.stance)>0?Number(r.stance):null
+ return {hits,st,r}
+}
+function tools(o){
+ const key=o.t==='魔法'?'sorceryTool':'incantationTool'
+ const names=new Set(DB.reg.weapons.filter(w=>w[key]).map(w=>w.key))
+ return all.filter(y=>names.has(y.w))
+}
+function chooseSpell(id){
+ F.mode='spell';F.spell=id;F.part=0;F.count=id==='G4710'?3:1;F.charged=false
+ const arr=tools(book[id])
+ if(!arr.some(o=>o.id===F.cast)){F.cast=book[id].t==='魔法'?'W33000000':'W34000000';F.up=0}
+}
+function castSpell(c,e,part=F.part,count=F.count,cast=F){
+ const o=book[cast.spell],x=B.items[o.id],s=x.segments[part]
+ const r=compute(c),tool=variants(book[cast.cast])[0],res=weaponStats(tool,cast.up,r.stats,false)
+ const lack=o.spell.slice(0,3).some((v,i)=>v>r.stats[i+5])||res.lack.length
+ if(!s)return {r,res,hits:[],lack}
+ let factor=c.full&&c.tal.includes('A2050')?1.1:1
+ for(const id of c.tal){
+  if((o.t==='魔法'?['A3000','A3001']:['A3040','A3050']).includes(id))factor*=book[id].effect.atk0
+  if(id==='A3090'&&cast.charged)factor*=1.15
+ }
+ for(const id of [cast.cast,c.spares?.[2]]){
+  if(id==='W33250000'&&x.school==='Gravity')factor*=1.3
+  if(id==='W33280000'&&['G4620','G4610'].includes(o.id))factor*=1.3
+ }
+ for(const id of c.armor)if(id&&((id.startsWith('P5200')&&x.school==='Dragon Cult')||(id.startsWith('P120')&&x.school==='Aberrant')||(book[id].en.startsWith('Crucible')&&o.en.startsWith('Aspects of the Crucible'))))factor*=book[id].effect.atk0||1
+ const vec=s[1].map((v,i)=>v*.01*(res.spell[i]||0)*r.atk[i]*factor)
+ const hit=damage(e,vec,[3,1,2,0][s[3]]??0)
+ return {hits:Array(count).fill(hit),st:round(s[2]*count*(r.mul.saAttackPowerRate||1)),r,res,lack,factor}
+}
+const sumHits=hits=>hits.reduce((sum,h)=>sum+Math.floor(h.reduce((s,x)=>s+x,0)),0)
+function hitReport(e,calc){
+ const {hits,st,r}=calc,total=sumHits(hits),n=total?Math.ceil(e.hp/total):0,k=e.poise&&st?Math.ceil(e.poise/st):0
+ return '<small data-native>'+tx30('预计直伤按参数计算，未实测。','Parameter estimate, not playtested.')+(F.mode==='spell'||uncertain32(b,available(b).find(m=>m[0]===F.move))?tx30(' 含估算或待核段。',' Includes provisional segments.'):'')+'</small>'+(calc.lack?'<p class="warn">施法属性不足。以下只展示公式预览，当前配装不能正常施放。</p>':F.mode==='weapon'&&r.lack.length?'<p class="warn">武器需求不足，按惩罚补正模拟。</p>':'')+
+ '<div class="metrics">'+metric('预计直伤',total)+metric(e.phase29?'耗尽试算生命所需次数':'预计击杀次数',F.cycle>1&&!e.ng?'待核':n||'—')+metric('削韧',st||'—')+metric('每次失衡所需动作',k||'—')+metric('直伤 / 秒',round(total/F.gap))+metric('削韧 / 秒',st?round(st/F.gap):'—')+'</div>'+
+ table(['命中',...elements.slice(0,5)],hits.slice(0,10).map((h,j)=>[j+1,...h.map(round)]))+
+ (hits.length>10?'<small>只展开前 10 段，合计按全部命中。</small>':'')+
+ (k>1&&e.delay&&F.gap>=e.delay?'<p class="warn">动作间隔达到恢复延迟。实际可能无法连续打出失衡。</p>':'')+
+ '<p>按相同动作重复、目标普通部位、无恢复、无转阶段估算。状态爆发、持续掉血、增益到期和换招未纳入击杀次数。空白削韧表示没有对应动作数据。</p>'
+}
+function fight(){
+ skill31=null
+ syncGear();saveFight()
+ const baseEnemy=target(),e=phase32(baseEnemy,baseEnemy.hp),magic=F.mode==='spell',o=book[F.spell],x=B.items[o.id]
+ let input='',details='',calc
+ const skills=F.mode==='skill'||F.mode==='events'
+ if(skills){details=skillView(e)}else if(magic){
+  const arr=tools(o)
+  if(!arr.some(y=>y.id===F.cast))chooseSpell(o.id)
+  const w=variants(book[F.cast])[0],max=DB.reg.reinforceTypes[w.reinforceTypeId].length-1
+  F.up=Math.min(max,F.up)
+  input=sel('法术',choices(all.filter(o=>o.spell),F.spell,false),'chooseSpell(this.value);fight()')+
+   sel('施法工具',choices(arr,F.cast,false),'F.cast=this.value;fight()')+
+   sel('强化',Array.from({length:max+1},(_,i)=>opt(i,'+'+i,F.up)).join(''),'F.up=+this.value;fight()')
+  if(x.segments.length)input+=sel('独立攻击段',x.segments.map((s,i)=>opt(i,'#'+s[0]+' · '+amount(s[1],o.id)+'%',F.part)).join(''),'F.part=+this.value;F.count=1;fight()')+
+   '<label>该段命中数<input type="number" min="1" max="99" value="'+F.count+'" onchange="F.count=Math.max(1,Math.min(99,Math.trunc(+this.value)));fight()"></label><label>可蓄力且已蓄满（葛孚雷肖像）<input type="checkbox" '+(F.charged?'checked':'')+' onchange="F.charged=this.checked;fight()"></label>'
+  calc=castSpell(b,e)
+  details=(healing(o).length?'<h3>信仰补正 '+round(faithScale(calc))+'</h3><p>恢复段预估　'+healing(o).map(v=>Math.floor(v*faithScale(calc)/100)+' HP').join(' / ')+'</p>':'')+'<p>'+esc(o.info)+'</p>'+table(['智','信','感','FP','普通精力','记忆格'],[o.spell])+'<p>施法补正（物 / 魔 / 火 / 雷 / 圣）　'+calc.res.spell.join(' / ')+'</p>'+
+   (x.segments.length?segments(x):'<p>未解析到直接伤害段。请按效果说明使用，不以零伤害代替。</p>')+
+   '<p>'+esc(specials[o.id]||'')+'</p>'+Object.values(x.effects||{}).map(e=>'<p>'+infoValues(e)+'</p>').join('')+
+   '<small>施法工具单独选择，不自动变更配装负重。只支持部分流派被动。命中数按当前攻击编号计算，持续、分裂和爆炸需按阶段分别查看。</small>'
+ }else{
+  const list=available(b)
+  const move=list.find(m=>m[0]===F.move)||list.find(m=>m[0]===labels[b.action])||list[0]
+  F.move=move?.[0]||''
+  input=sel('武器',choices(all.filter(o=>o.w),b.weapon,false),'setWeapon(this.value);F.move="";fight()')+'<h2>'+esc(book[b.weapon].n)+' +'+b.up+'</h2>'+sel('握持',opt(0,'单手',+b.two)+opt(1,'双手',+b.two),'b.two=!!+this.value;fight()')
+  if(move){
+   input+=sel('动作',list.map(m=>opt(m[0],friendly(m[0]),F.move)).join(''),'F.move=this.value;fight()')
+   if(move.ammo)input+=sel('弹药',choices(move.options.map(k=>book[k]),move.ammo,false),'F.ammo=this.value;fight()')
+   calc=calcWeapon(b,e,move)
+   details='<p>'+[...new Set(move[6][1].map(z=>physical[phys(z[3])]))].join(' / ')+'　·　倍率 '+move[1].join(' + ')+'%　·　精力 '+(move[5]||'—')+'</p><p>面板异常　'+(amount(calc.r.data.map((v,i)=>i<5?0:v),b.weapon)||'无')+'</p>'
+   if([33,57,61].includes(B.items[b.weapon].typ))details+='<p class="warn">仅估算近战挥击，实际触发分支待核。卡利亚权杖使用通用法杖组。施法请另选魔法与祷告。</p>';if(move.ammo)details+='<p class="warn">单发估算 · 武器攻击加弹药基础攻击。削韧按弹药参数试算。射距衰减、额外爆炸、连发、状态触发和弹药补正待核。上方异常仅为武器面板。</p>'
+   if(!move.ammo)details+=poise31(b.weapon,b.two?'2h':'1h',move)
+   const audit=B.items[b.weapon].check29?.[(b.two?'2h ':'1h ')+move[0]]
+   if(audit)details+='<p>'+esc(audit)+'</p>'
+   details+=note28(B.items[b.weapon]?.moves28?.[(b.two?'2h ':'1h ')+move[0]])
+   if(move[6]){
+    const [anim,parts,note]=move[6]
+    details+='<h3>逐段核验 · 规则 1.17.3</h3><small>'+note+'　'+anim+'　按全部命中估算，帧号取自动画事件。</small>'
+    details+=table(['段','帧','属性','倍率 %','直伤','削韧','攻击 ID'],parts.map(([id,mv,sa,t,j,start,end],i)=>[i+1,start==null?'—':start+'–'+end,physical[phys(t)],new Set(mv).size===1?mv[0]:mv.join('/'),sumHits([calc.hits[i]]),round(sa*(calc.r.mul.saAttackPowerRate||1)),id]))
+    if(parts.some(z=>new Set(z[1]).size>1))details+='<small>倍率顺序为物理、魔力、火、雷、圣。</small>'
+   }else details+='<p class="warn">未唯一对应本机攻击段。此处使用社区倍率及可用的旧削韧记录，结果仅供参考。</p>'
+   details+=extraHits(move,e,calc)+statusReport(e,calc.r);if(move[3])details+=btn('按动作衔接帧估算间隔','F.gap='+round(move[3]/30)+';fight()')
+  }else details='<p>当前装备没有可核对的普通攻击倍率，请换用有动作资料的武器。</p>'
+ }
+ if(F.mode==='events')details+=poise31(b.weapon,'',null,F.anim)
+ if(magic&&x.charge25!=null)details+='<p class="gold">本次精力 '+(F.charged&&x.charge25?x.charge25:o.spell[4])+'</p><small>'+esc(x.review[1])+'</small>'
+ if(magic)details+=note28(x.audit28)+cyclePanel(e,calc.r)+spellGroup(e,x)
+ app.innerHTML='<div class="between title"><h2>战斗模拟　<small> PvE</small></h2><div>'+btn(tx30('数据核验','Data audit'),'audit32()')+' '+btn('原 36 项复核','audit28()')+' '+btn('历版规则核对','auditBook25()')+' '+btn('调整配装',"go('build')")+' '+btn('选择敌人',"go('enemy')",'primary')+'</div></div><div class="pair"><section class="controls">'+sel('攻击类型',opt('weapon','武器攻击',F.mode)+opt('spell','魔法与祷告',F.mode)+opt('skill','当前战技与派生',F.mode)+opt('events','DLC 动画参数',F.mode),'F.mode=this.value;fight()')+input+setup31(calc)+
+ '<label>动作间隔（秒）<input type="number" min=".05" step=".05" value="'+F.gap+'" onchange="F.gap=Math.max(.05,+this.value);fight()"></label>'+details+
+ (skills?'':'<h3>加点与装备建议</h3><label data-native>'+tx30('全库推荐 · 武器按满强化','All gear · max weapons')+'<input type="checkbox" '+(F.full32?'checked':'')+' onchange="F.full32=this.checked;saveFight()"></label><label>追加点数<input type="number" min="1" max="80" value="'+F.stat+'" onchange="F.stat=Math.min(80,Math.max(1,Math.floor(+this.value)));saveFight()"></label>'+btn('按当前目标推荐加点','optimize()')+' '+btn('推荐护符与灵药','gearSuggest()')+' '+(magic?'':btn('比较候选武器','recommend()'))+
+ '<p><small>先满足需求，再以当前目标直伤为优先进行逐点搜索。结果是局部建议。</small></p>')+'</section><section class="controls">'+pick32(e)+enemyPanel(e)+
+ (calc?.hits?.length?hitReport(e,calc)+encounter29(e):'')+'</section></div><section id="chain31" data-native></section>'
+ render31()
+}
+let proposed,ranked
+function optimize(){
+ const c=structuredClone(b),magic=F.mode==='spell',move=available(c).find(a=>a[0]===F.move),e=target()
+ if(magic&&!B.items[F.spell].segments.length||!magic&&!move)return toast('请选择有直接伤害数据的动作')
+ const w=magic?variants(book[F.cast])[0]:variants(book[c.weapon]).find(w=>w.affinityId===c.aff)
+ const score=o=>sumHits((magic?castSpell(o,e):calcWeapon(o,e,move)).hits)
+ let left=F.stat
+ const stats=compute(c).stats
+ for(let j=0;j<5;j++){
+  let v=w.requirements[keys[j]]||0
+  if(magic&&j>=2)v=Math.max(v,book[F.spell].spell[j-2])
+  if(!magic&&!j&&c.two&&!w.paired)v=Math.ceil(v/1.5)
+  const n=Math.max(0,v-stats[j+3])
+  if(n>left)return toast('追加点数不足以满足需求')
+  c.stats[j+3]+=n;left-=n
+ }
+ while(left>0){
+  let best=0,pick=-1,cost=0
+  for(let j=3;j<8;j++)for(let n=1;n<=Math.min(left,5,99-c.stats[j]);n++){
+   const before=score(c);c.stats[j]+=n;const gain=(score(c)-before)/n;c.stats[j]-=n
+   if(gain>best){best=gain;pick=j;cost=n}
+  }
+  if(pick<0)break
+  c.stats[pick]+=cost;left-=cost
+ }
+ proposed=c
+ pop('<h2>直伤加点建议</h2>'+table(attributes.slice(3),[b.stats.slice(3),c.stats.slice(3)])+'<p>预计直伤 '+score(b)+' → '+score(c)+'　剩余 '+left+' 点</p>'+btn('应用到当前配装','b=proposed;dlg.close();fight()','primary'))
+}
+function recommend(){
+ const e=target(),ids=all.filter(o=>o.w&&(F.full32||fav.includes(o.id)||o.id===b.weapon))
+ ranked=[]
+ for(const o of ids){
+  const mv=available({...b,weapon:o.id}).find(a=>a[0]===F.move)
+  if(!mv)continue
+  for(const w of variants(o)){
+   const c={...b,weapon:o.id,aff:w.affinityId,ash:'',coat:'',up:Math.min(F.full32?99:b.up,DB.reg.reinforceTypes[w.reinforceTypeId].length-1)}
+   const u=calcWeapon(c,e,mv)
+   if(!u.r.lack.length&&u.r.ratio<.7)ranked.push({c,hit:sumHits(u.hits)})
+  }
+ }
+ ranked.sort((a,b)=>b.hit-a.hit)
+ pop('<h2>候选武器</h2><p>默认限当前武器和收藏，不超过当前强化等级。全库模式按满强化比较。固定当前属性与动作，允许更换质变，不带附魔和战灰，负重低于 70%。</p>'+(ranked.length?table(['武器','质变','直伤',''],ranked.slice(0,10).map((v,i)=>[esc(book[v.c.weapon].n),affinities[v.c.aff]||'固有',v.hit,btn('采用','b=ranked['+i+'].c;dlg.close();fight()')])):'没有满足条件的候选。'))
+}
+const moreNotes={
+ A1100:'观察力 +75。',A2070:'对防御中的目标造成的精力伤害 +40%。',A2100:'部分远程攻击有效距离提高约 65%。',A2110:'按绝对负重线性分段，0 / 8 / 16 / 20 / 30 重量时物理增伤约为 15 / 13.5 / 9 / 3.75 / 0%。',
+ A4100:'格挡时精力消耗的基础修正为 −20%，实际收益受防御强度影响。',A4110:'头部中弹受到的伤害降低 30%。',
+ A5020:'每秒恢复 2 HP。',A5030:'击杀时恢复最大生命的 3% 加 30 HP。',A5040:'连续攻击满足条件时恢复最大生命的 3% 加 30 HP。',A5050:'致命一击恢复最大生命的 10% 加 85 HP。',A5060:'致命一击恢复 15 FP。',A6110:'击杀敌人恢复 3 FP。',A8000:'每 2 秒恢复 1 FP。',
+ A8090:'格挡时属性承伤降低 20%。',A8120:'异常触发后的抗性提升时间为毒和腐败 120 秒、冻伤 45 秒、出血睡眠发狂 30 秒。',A8150:'精确瞄准射击伤害提高 12%。',A8200:'喝露滴圣杯瓶后约 2 秒强韧提高约 54%。',A8210:'重负重时承伤 −10%，超重时 −20%。',A8220:'满足架式条件并保持约 1 秒后，指定战技伤害提高 45%。',A8230:'致命一击后增伤 20%，持续 20 秒。',
+ G11006:'清除当前异常累积，抗性提高 90，持续 180 秒。',G11007:'180 秒内生命降至 21% 以下时一次性恢复最大生命的 30%。',G11009:'每秒恢复 7 HP，持续 180 秒，总计 1260 HP。',G11013:'持续 180 秒。',G11016:'效果生效后至触发爆炸行为的参数时长 2.7 秒（0.1 + 0.2 + 2.4）。',G11017:'效果生效后至触发爆炸行为的参数时长 2.9 秒（0.2 + 0.2 + 2.5）。',G11020:'15 秒内符合条件的非物理攻击每次恢复最大生命的 5%。',G11025:'10 秒内 FP 消耗降至 0。汇总页的 15 秒已与本机参数和单页不符。',
+ G2011010:'周围友方每秒恢复 7 HP，持续 180 秒。',G2011020:'命中时恢复最大生命的 0.75%，持续 45 秒。',G2011030:'命中时恢复 5 FP，持续 45 秒。',G2011040:'持续 30 秒，使沾油的敌人受到的火伤增加 20%。',G2011060:'召唤灵魂伤害提高 7.5%，持续 180 秒。',
+ G6430:'持续 90 秒，每秒恢复 8 HP。',G6431:'持续 90 秒，每秒恢复 12 HP。',G4130:'阵内魔力伤害提高 22.5%。效果记录中的 1.5 秒是刷新段，不是整个法阵的持续时间。'
+}
+Object.assign(specials,moreNotes)
+function healing(o){
+ if(!['G6420','G6421','G6422','G6423','G6424','G2006400'].includes(o.id))return []
+ return Object.entries(B.items[o.id].effects).filter(([id,e])=>id.length>=6&&e['单次生命变化（反向值）']<0).map(([id,e])=>-e['单次生命变化（反向值）'])
+}
+function faithScale(calc){
+ const w=variants(book[F.cast])[0],id=w.calcCorrectGraphIds?.[4]??0
+ return 100*(1+interpolate(calc.r.stats[6],DB.reg.calcCorrectGraphs[id])*calc.res.coeff[3])
+}
+function statusReport(e,r){
+ const a=r.data.slice(5).map((v,j)=>{
+  const raw=e.res[j],th=Number(String(raw).replaceAll(',',''))
+  return v?[j===4&&eternal(b.weapon)?'永眠':elements[j+5],round(v),raw==='Immune'?'免疫':esc(raw||'—'),th>0?Math.ceil(th/v):'—']:[]
+ }).filter(v=>v.length)
+ return a.length?table(['异常','面板','首轮阈值','参考命中'],a)+'<small>按一周目、每次 100% 状态倍率、不衰减估算。实际多段招式倍率及触发后的抗性会变化。</small>':''
+}
+function triggerChecks(){
+ return [['kill','击杀敌人'],['madness','周围发狂'],['spirit','召唤灵魂死亡'],['crit','致命一击后'],['oil','目标已沾油'],['zone','身处魔法之境']].map(([k,v])=>'<label>'+v+'<input type="checkbox" '+(b[k]?'checked':'')+' onchange="b.'+k+'=this.checked;update()"></label>').join('')
+}
+
+
+function applyCoating(){
+ if(!B.items[b.weapon].enh.includes(Math.max(0,b.aff)))return toast('当前武器或质变不接受附魔')
+ b.coat=selected;go('build')
+}
+function gearSuggest(){
+ const c=structuredClone(b),e=target(),mage=F.mode==='spell',m=available(c).find(v=>v[0]===F.move)
+ if(mage&&!B.items[F.spell].segments.length||!mage&&!m)return toast('请选择已解析直接伤害的招式')
+ const score=x=>{
+  const res=mage?castSpell(x,e):calcWeapon(x,e,m)
+  if(res.r.ratio>=.7||res.lack||!mage&&res.r.lack.length)return -1
+  return sumHits(res.hits)
+ }
+ const before=score(c)
+ for(const [key,t,n] of [['tal','护符',4],['mix','灵药',2]]){
+  const list=all.filter(o=>o.t===t),saved=list.filter(o=>fav.includes(o.id)),pool=F.full32?list:list.filter(o=>fav.includes(o.id)||b[key].includes(o.id))
+  c[key]=Array(n).fill('')
+  for(let i=0;i<n;i++){
+   let best=score(c),pick=''
+   for(const o of pool){
+    if(c[key].some(k=>k&&(o.id===k||key==='tal'&&o.group===book[k].group)))continue
+    c[key][i]=o.id
+    const v=score(c)
+    if(v>best){pick=o.id;best=v}
+    c[key][i]=''
+   }
+   c[key][i]=pick
+  }
+ }
+ const after=score(c)
+ if(after<0)return toast('当前能力或负重不满足条件，请先调整装备与加点')
+ proposed=c
+ pop('<h2>护符与灵药建议</h2><p>按本次动作、当前触发条件和增益时间逐槽筛选，要求负重低于 70%。默认仅比较已装备与收藏，勾选全库时包含未拥有的装备。只选能继续提升预估直伤的物品，未优化生存能力和副作用。</p><p>'+[...c.tal,...c.mix].filter(Boolean).map(k=>esc(book[k].n)).join('　')+'</p><h3>预计直伤 '+(before<0?'条件不足':before)+' → '+after+'</h3>'+btn('采用建议','b=proposed;dlg.close();fight()','primary'))
+}
+Object.assign(specials,{
+ W8030000:'部分跳跃攻击倍率高于同类大曲剑。展开逐段表可分别核对两种握持。',
+ G340:'虫群存在 2 秒，每 0.6 秒生成一次子弹。子弹效果 3126 的基础出血为 70，附着链另有 20 的效果，不假定每段都命中。',
+ G2000340:'虫群存在 4 秒，每 0.6 秒生成一次子弹。单个子弹的基础出血为 70，附着链另有 20 的效果。',
+ G910:'出血累积清除参数为 −99999，实际最低为 0。',
+ G2000910:'持续 60 秒，每 2 秒恢复 5 FP，关联睡眠效果每次累积 20。',
+ G3311:'本地关联记录 503314 的发狂累积为 15。未核定每次生效间隔。',
+ G7300:'自身发狂效果分两段记录，1730001 累积 14，1730002 累积 9。实际次数取决于释放过程。'
+})
+
+
+// 2.2  Independent scenario controls, scoped to the selected weapon and action.
+let simulationKey='',scenario={}
+function selectScenario(key){
+ if(key!==simulationKey){simulationKey=key;scenario={}}
+}
+function hitInput(key,initial=0){
+ const n=scenario[key]??initial
+ return '<input aria-label="命中次数 '+key+'" type="number" min="0" max="99" style="width:64px" value="'+n+'" onchange="scenario[&quot;'+key+'&quot;]=Math.min(99,Math.max(0,Math.trunc(+this.value)||0));fight()">'
+}
+function extraHits(move,e,calc){
+ const [anim,parts,note,chain=[],alts=[],events=[]]=move[6]
+ selectScenario([b.weapon,b.two,move[0]].join('/'))
+ let html=''
+ if(events.length)html+='<details><summary>本机动画事件 · '+events.length+' 条</summary>'+table(['攻击 ID','判定','首帧','末帧','来源'],events.map(([id,j,s,end,t])=>[id,j,s,end,({1:'攻击',2:'投射物',307:'角色行为'})[t]]))+'</details>'
+ if(move[6][6]){
+  const [mv,sa,ty]=move[6][6]
+  html+='<h3>1.17.2 社区表对照</h3>'+table(['来源','倍率 %','削韧','物理'],[['社区表',esc(mv),esc(sa),esc(ty)],['本机动画',parts.map(s=>s[1][0]).join(' + '),parts.map(s=>s[2]).join(' + '),parts.map(s=>physical[phys(s[3])]).join(' + ')]])
+ }
+ if(alts.length)html+='<h3>另一组判定</h3><small>以下为其他判定的单独试算。仅在本机动画中出现的判定可作为当前动作证据，不叠加到默认值。</small>'+table(['攻击 ID','倍率 %','削韧','直伤'],alts.map(([id,m,sa,t,base])=>[id,m.join('/'),sa,base.some(Boolean)||!t?'待核':sumHits(calcWeapon(b,e,[move[0],[m[0]],t,0,0,0,['',[[id,m,sa,t]]]]).hits)]))
+ if(!chain.length&&parts.length<2)return html
+ const list=parts.map((s,i)=>[s[0],calc.hits[i],s[2],'初击',1])
+ for(const [id,m,sa,t,base,q] of chain){
+  const hit=t&&!base.some(Boolean)?calcWeapon(b,e,[move[0],[m[0]],t,0,0,0,['',[[id,m,sa,t]]]]).hits[0]:null
+  list.push([id,hit,sa,'后续弹 '+q,0])
+ }
+ let total=0,stance=0
+ const rows=list.map(([id,hit,sa,kind,start],i)=>{
+  const times=scenario[i]??start
+  if(hit)total+=sumHits([hit])*times
+  stance+=sa*times
+  return [kind,id,hit?sumHits([hit]):'未定',round(sa*(calc.r.mul.saAttackPowerRate||1)),hit?hitInput(i,start):'—']
+ })
+ return html+'<h3>自选命中组合</h3><small>下表单独计算。后续弹可能替代初击或共用命中限制，默认 0 次。按实际命中填写，不叠加到右侧标准动作。</small>'+table(['来源','攻击 ID','单次直伤','削韧','次数'],rows)+'<p class="gold">组合直伤 '+total+'　削韧 '+round(stance*(calc.r.mul.saAttackPowerRate||1))+'</p>'
+}
+function cyclePanel(e,r){
+ const cycles=B.cycles[F.spell]
+ if(!cycles)return ''
+ selectScenario('spell/'+F.spell)
+ const seconds=scenario.seconds??cycles[0][1]
+ return '<h3>持续效果估算</h3><label>观察时长（秒）<input type="number" min="0" step="0.1" value="'+seconds+'" onchange="scenario.seconds=Math.max(0,+this.value);fight()"></label>'+cycles.map(([kind,duration,gap,fixed,pct,id])=>{
+  const max=kind==='恢复'?r.hp:(e.maximum||e.hp), n=Math.floor((Math.min(duration,seconds)+1e-7)/gap)
+  return '<p>'+kind+' · #'+id+'　'+duration+' 秒，每 '+gap+' 秒 '+fixed+(pct?' + 最大生命 '+pct+'%':'')+'。按 '+max+' 生命估算，'+n+' 次共 '+Math.floor(n*(fixed+max*pct/100))+' HP。</p>'
+ }).join('')+'<small>按完整间隔估算一次效果，不计反复刷新、逐跳取整和溢出。毒与腐败需先触发。区域效果按单次附着显示。独立于直伤。</small>'
+}
+function skillView(e){
+ const weapon=B.items[b.weapon],id=(B.items[b.ash]||weapon).skillId,skill=B.skills[id]
+ const [v,sa,p1,p2]=weapon.weaponFields||[]
+ const raw=F.mode==='events'
+ const keys=Object.keys(B.dlcEvents).sort((a,b)=>B.eventNames[a][1].localeCompare(B.eventNames[b][1],'zh-CN'))
+ if(!keys.includes(F.anim))F.anim=keys[0]
+ const title=raw?B.eventNames[F.anim][1]+' · '+B.eventNames[F.anim][2]:skill?.[0]||book[b.weapon].art||'未匹配战技'
+ let html='<h2>'+esc(title)+'</h2><p>'+esc(book[b.weapon].n)+' +'+b.up+'</p>'
+ if(raw)html+=sel('动画编号',keys.map(k=>opt(k,B.eventNames[k][1]+' · '+k,F.anim)).join(''),'F.anim=this.value;fight()')+'<small>按本机动画判定号检索。名称取自本机，按攻击编号和适用武器关联。同组推定仅供参考。</small>'
+ else if(skill)html+='<p>FP　'+skill[1].map((n,i)=>n<0?'':['L2','R1','R2','L1'][i]+' '+n).filter(Boolean).join('　')+'</p>'
+ if(!raw)html+=btn('查看 35 项战技机制','profileBook('+(B.profiles[id]?id:301)+')')
+ if(['W32050000','W32090000','W32170000','W32290000','W32300000'].includes(b.weapon))html+='<p>1.17 新增的 8600 强化表独立倍率异常，当前已核对的大盾战技无适用独立段，普通面板另算。</p>'
+ if(raw&&/^a913_04008[0-8]$/.test(F.anim)&&B.dlcEvents[F.anim].every(z=>z[1]===304))return html+'<p>王朝镰技的位移事件引用通用翻滚判定 304，不计作镰刀命中。</p>'
+ if(!raw&&B.profiles[id])return html+profileUI(id,e,true)
+ if(raw&&B.eventNames[F.anim][0]!==id)return html+'<p class="warn">当前战技与此动画不匹配，以下只列动画参数。切换到相应武器或战灰可模拟。</p>'+table(['帧','行为','攻击','倍率 %','基础值'],B.dlcEvents[F.anim].map(z=>[z[9],z[0],z[1],z[2].join('/'),z[3].join('/')]))
+ if(!raw){
+  const group=keys.filter(k=>B.eventNames[k][0]===id)
+  if(group.length)html+=sel('查看对应动画','<option value="">全部派生</option>'+group.map(k=>opt(k,k+' · '+B.eventNames[k][2],'')).join(''),"if(this.value){F.anim=this.value;F.mode='events';fight()}")
+ }
+ const allRows=raw?B.dlcEvents[F.anim]:skill?.[2]||[]
+ const filter=([h])=>[0,v,Math.floor(v/100)*100].includes(Math.floor(h/1000)%10000)
+ const lowRows=!raw&&B.noFP25[id]
+ if(lowRows)html+=sel('施放分支',opt(0,'FP 充足',+(F.lack25===id))+opt(1,'FP 不足',+(F.lack25===id)),'F.lack25=+this.value?'+id+':null;fight()')+'<small>每个动作单独选择 FP 状态。只填写实际命中的次数，蓄力与未蓄力分开计算。帧号从 1 开始，每秒 30 帧。</small>'
+ const applicable=allRows.filter(filter).filter(z=>!lowRows||lowRows.includes(z[0])===(F.lack25===id))
+ const rows=raw?applicable:applicable.filter((z,i)=>applicable.findIndex(x=>x[0]===z[0]&&x[1]===z[1])===i)
+ if(applicable.length>rows.length)html+='<small>同一行为下重复引用相同攻击参数的弹道已合并，列出首个弹号。</small>'
+ if(!rows.length||v==null)return html+'<p>未找到适用于此装备的攻击参数。可在配装中更换武器或战灰。</p>'
+ selectScenario([F.mode,b.weapon,b.ash,raw?F.anim:id,!!lowRows&&F.lack25===id].join('/'))
+ skill31={title,rows}
+ const r=compute({...b,action:-1}),boost=b.tal.includes('A1231')?1.15:b.tal.includes('A1230')?1.1:1
+ let total=0,st=0,unknown=false
+ const body=rows.map(([h,aid,m,base,at,rate,add,bullet,num,frame,j],i)=>{
+  const {hit,stance,power,rate0,correction,note}=skillAttack(b,r,rows[i],e,boost)
+  const can=hit!=null
+  const label=B.stageLabels[aid]?.[0]
+  const explain=(label?esc(label)+'<br>':'')+(power.some(Boolean)?'× '+rate0+(fixedLabel24(aid,correction))+'<br>'+power.map(round).join('/'):'—')+(note?'<br>'+note:'')
+  const n=scenario[i]??0
+  if(n&&!can)unknown=true
+  total+=(hit||0)*n;st+=stance*n
+  return [(raw?'帧 '+frame+' / '+j+'<br>':'精力 '+(B.costs[h]??'—')+'<br>')+h+'<br>'+aid,bullet?'弹 '+bullet+' × '+num:'本体',new Set(m).size===1?m[0]:m.join('/'),base.some(Boolean)?base.join('/'):'—',explain,hit??'待核',stance,hitInput(i)]
+ })
+ return html+'<p class="gold">选中段直伤 '+(unknown?'含未定项，已知 '+total:total)+'　削韧 '+round(st)+'</p><small>按实际命中填写次数。各行可能是不同派生、无 FP 分支或同一弹道的不同阶段。'+(skill?.[3]&&!raw?'同名战技需核对攻击编号。':'')+'倍率和基础值按物理、魔力、火、雷、圣排列。独立攻击按本机强化倍率、属性曲线及战技覆盖表估算，补正后基础攻击尚未计入增益和敌方防御。共用攻击 ID 的行名仅供参考。</small>'+table(['行为 / 攻击 ID','来源','倍率 %','基础值','派生 / 补正后基础攻击','直伤','削韧','次数'],body)
+}
+
+function spellGroup(e,x){
+ if(x.segments.length<2)return ''
+ selectScenario('spell/'+F.spell)
+ let total=0,st=0
+ const rows=x.segments.map((s,i)=>{
+  const result=castSpell(b,e,i,1),damage=sumHits(result.hits),n=scenario[i]??0
+  total+=damage*n;st+=result.st*n
+  return [s[0],damage,result.st,hitInput(i)]
+ })
+ return '<details '+(Object.keys(scenario).length?'open':'')+'><summary>组合不同法术攻击段</summary><small>只填写同次施法实际命中的段数，蓄力与未蓄力可能互斥。下表独立统计。</small>'+table(['攻击 ID','单次直伤','单次削韧','次数'],rows)+'<p class="gold">组合直伤 '+total+'　削韧 '+round(st)+'</p></details>'
+}
+
+
+
+// Source of the scalar and per-channel overrides: local ReinforceParamWeapon and AttackElementCorrectParam.
+function skillAttack(c,r,z,e,boost=1){
+ const [h,aid,mv,base,at,rate,flat,bullet]=z
+ const [override,add,one,source]=B.attackRules[aid]
+ const [,sa,p1,p2]=B.items[c.weapon].weaponFields
+ const w=r.w,lv=Math.min(c.up,DB.reg.reinforceTypes[w.reinforceTypeId].length-1)
+ const fixed=aid===300000682||aid===300000683
+ const stage=DB.reg.reinforceTypes[w.reinforceTypeId][lv],rate0=fixed?1:B.baseRates[w.reinforceTypeId][lv]
+ const correction=override<0?w.attackElementCorrectId:override
+ const grid=B.element[correction],coef=Object.fromEntries(w.attributeScaling)
+ const type=[2,1,3,0][at===253?p1:at===252?p2:at]
+ const direct=base.some(Boolean)&&!!(bullet||add)
+ const stats=r.stats.slice(3)
+ if(c.two&&!one&&!w.paired)stats[0]=Math.floor(stats[0]*1.5)
+ const hand=one&&c.two?compute({...c,two:false,action:-1}):r
+ const power=base.map((n,i)=>{
+  if(!direct||!n)return 0
+  if(fixed)return n
+  if(override===1005)return n*rate0
+  const graph=DB.reg.calcCorrectGraphs[w.calcCorrectGraphIds?.[i]??0]
+  let scale=1
+  for(const [j,replace,influence] of grid?.[i]||[]){
+   const k=keys[j]
+   if(stats[j]<(w.requirements[k]||0)){scale=.6;break}
+   scale+=(replace<0?coef[k]||0:replace/100)*stage.attributeScaling[k]*interpolate(stats[j],graph)*influence/100
+  }
+  return n*rate0*scale
+ })
+ const vec=mv.map((m,i)=>(hand.dmg[i]*m*.01+power[i]*r.atk[i])*boost)
+ const note=B.specialNotes[aid]||(!direct?'':!grid?'补正缺行，按无额外补正预览':source===1?'特殊来源，补正为估算':w.reinforceTypeId===8600?'本机强化曲线异常':'')
+ const valid=(!vec[0]||type!=null)&&(!direct||rate0>0)&&vec.some(x=>x>0)
+ return {power,rate0,correction,note,hit:!mv.some(Boolean)&&!base.some(Boolean)?0:valid?sumHits([damage(e,vec,type??0)]):null,stance:round((sa*rate*.01+flat)*(r.mul.saAttackPowerRate||1))}
+}
+
+
+function fixedLabel24(a,c){return a===300000682||a===300000683?' · 固定值':' · 补正 '+c}
+function profileBook(id=301){
+ pop('<h2>战技机制 · 35 项</h2>'+sel('选择战技',Object.keys(B.profiles).map(k=>opt(k,B.skills[k][0]+' · '+B.profiles[k].kind,id)).join(''),'profileBook(+this.value)')+profileUI(id,null,false))
+}
+function profileUI(id,e,active){
+ const p=B.profiles[id]
+ let html='<h3>'+esc(B.skills[id][0])+' · '+esc(p.kind)+'</h3><p>'+esc(p.desc)+'</p><small>本机依据　'+esc(p.ref)+'</small>'
+ const metrics=[]
+ if(p.dur>0)metrics.push(['持续时间',p.dur+' 秒'])
+ if(p.atk!==1)metrics.push(['攻击倍率','× '+p.atk])
+ if(p.cut!==1)metrics.push([+id===1013?'目标承伤':'承伤倍率','× '+p.cut])
+ if(metrics.length)html+=table(['效果','数值'],metrics)
+ if(p.atk!==1||p.cut!==1)html+='<small>单项效果预览，未自动叠加到配装。</small>'
+ if(p.frames.length)html+='<p>每秒 30 帧，按动画起点计时。不同派生分开查看。</p>'+table(['动画','事件','开始','结束','动作别名'],p.frames.map(x=>x.map(y=>esc(String(y)))))
+ if(!p.ammo)return html
+ const ids=Object.keys(p.ammo)
+ if(!active)return html+'<p>支持 '+ids.length+' 种弹药，装备对应武器与战技后可计算伤害。</p>'
+ const key=ids.includes(F.ammo)?F.ammo:ids[0]
+ html+=sel('弹药',ids.map(k=>opt(k,book[k].n,key)).join(''),'F.ammo=this.value;fight()')
+ selectScenario(['ammo',b.weapon,id,key].join('/'))
+ const [flat,segs]=p.ammo[key],c={...b,two:false,action:-1},r=compute(c)
+ skill31={title:B.skills[id][0],rows:segs,ammo:key,flat}
+ r.dmg=r.dmg.map((x,i)=>x+flat[i]*r.atk[i])
+ const boost=b.tal.includes('A1231')?1.15:b.tal.includes('A1230')?1.1:1
+ let total=0,st=0,unknown=false
+ const body=segs.map((z,i)=>{
+  const x=skillAttack(c,r,z,e,boost),n=scenario[i]??0,j=z[0]%1000
+  const name=[886,895,505,885,901].includes(j)?'FP 不足':+id===5360?(j===880?'主箭':'分散'):'射击'
+  if(n&&x.hit==null)unknown=true
+  total+=n*(x.hit||0);st+=n*x.stance
+  return [name+' · '+j,z[1],z[2].join('/'),x.hit??'待核',x.stance,hitInput(i)]
+ })
+ return html+'<p class="gold">选中段直伤 '+(unknown?'含未定项，已知 ':'')+total+'　削韧 '+round(st)+'</p><small>按命中次数输入，互斥分支请分开计算。弹药基础攻击按物理、魔力、火、雷、圣排列为 '+flat.join('/')+'。未计异常触发、距离衰减和爆炸重叠。</small>'+table(['分支','攻击 ID','倍率 %','单次直伤','削韧','次数'],body)
+}
+
+function auditBook25(){
+ pop('<h2>历版规则核对</h2><p>35 个规则快照 · 14 版社区表 · 7,586 条字段差异</p><small>以本机 11730034 为起点，按 Smithbox 的 34 份差分反推。五份旧文件抽查 8,633 个字段，均吻合。内部版本号用于标记规则变化。1.12 系列部分数据仅与后续规则相符。</small><label>检索名称、攻击 ID、字段或版本<input id="auditQuery25" oninput="auditRows25(0)" placeholder="例如 300000290 或 1.06"></label><div id="auditBody25"></div>')
+ auditRows25(0)
+}
+function auditRows25(page){
+ const q=document.getElementById('auditQuery25').value.trim().toLowerCase().split(/\s+/)
+ const data=B.audit25.filter(r=>q.every(t=>[r[0],r[1],r[2],r[3],r[8],r[9],r[7]].join(' ').toLowerCase().includes(t)))
+ const offset=page*30,nav='<p>共 '+data.length+' 条　'+(page?btn('上一页','auditRows25('+(page-1)+')'):'')+' '+(offset+30<data.length?btn('下一页','auditRows25('+(page+1)+')'):'')+'</p>'
+ document.getElementById('auditBody25').innerHTML=nav+(data.length?table(['表版本 / 内部号','攻击 / 字段','社区 / 对照 / 本机','核验依据'],data.slice(offset,offset+30).map(([v,id,en,f,x,y,z,path,note,num])=>[esc(v)+'<br>'+num,esc(en)+'<br>'+id+'<br>'+esc(f),[x,y,z].join(' / '),esc(note)+'<br><small>'+esc(path)+'</small>'])):'没有符合条件的记录')
+}
+function tear25(mix,time){
+ const l=mix.includes('G11016'),r=mix.includes('G11017')
+ if(!l&&!r)return ''
+ const delay=r?2.9:2.7,lifeEnd=r?3.2:3
+ const phase=time<delay?'尚未触发':time<lifeEnd?'处于弹道寿命内':'理论寿命已结束'
+ return (r?note28(B.items.G11017.audit28):'')+'<p class="gold">爆裂结晶露滴 · '+(l&&r?'双份':'单份')+' · '+phase+'</p><small>从效果生效计时，'+delay+' 秒触发，弹道寿命 0.3 秒，理论终点 '+lifeEnd+' 秒。基础圣攻击 '+(l&&r?1750:800)+'，实际命中另计。</small>'
+}
+
+function badge28(x){
+ if(!x)return ''
+ return '<strong class="'+(['参数已核','减伤已核'].includes(x[0])?'gold':'warn')+'">'+esc(x[0])+'</strong>'
+}
+function note28(x){
+ if(!x)return ''
+ const label=/^[12]h /.test(x[1])?friendly(x[1]):x[1]
+ return '<p>'+badge28(x)+'　'+esc(label)+'</p><small>'+esc(x[2])+'</small>'
+}
+function enemy28(e){
+ let s=e.chara?' · 配置 '+e.chara:''
+ if(e.phase29)s+=' · '+e.phase29[0];if(e.audit28&&e.audit28[0]!=='参数已核')s+=' · 待核'
+ return s
+}
+function gear28(e){
+ let s=note28(e.audit28?.[0]==='参数已核'?['减伤已核',...e.audit28.slice(1)]:e.audit28)
+ if(!e.gear28)return s
+ const [map,actor,gear]=e.gear28
+ return s+'<details><summary>本机地图与防具配置</summary><small>'+esc(map)+' / '+esc(actor)+' · '+e.chara+'</small>'+table(['部位','装备','编号'],gear.map((k,j)=>[['头','身','手','腿'][j],k<0?'空':esc(book['P'+k]?.n||'参见编号'),k<0?'—':k]))+'</details>'
+}
+function audit28(){
+ pop('<h2>争议复核 · 36 项</h2><small>参数已核表示可按本机字段复算。机制待核涉及实际接触、分支或装备处理。来源待核表示采用本机参数，外部差异原因尚不明确。</small>'+sel('核验状态',['仅待核','机制待核','来源待核','参数已核','全部'].map(v=>opt(v,v,'仅待核')).join(''),'rows28(this.value)')+'<div id="reviewRows28"></div>')
+ rows28('仅待核')
+}
+function rows28(scope){
+ const data=B.review28.filter(r=>scope==='全部'||(scope==='仅待核'?r[0]!=='参数已核':r[0]===scope))
+ document.getElementById('reviewRows28').innerHTML='<p>共 '+data.length+' 项</p>'+data.map(r=>{
+  const [status,key,name,label,why,ext,local,proof]=r
+  const title=key.startsWith('W')?friendly(label):label
+  return '<details style="padding:9px 0;border-top:1px solid #89744655"><summary>'+badge28(r)+'　'+esc(name)+' · '+esc(title)+'</summary><p>'+esc(why)+'</p><small style="overflow-wrap:anywhere">编号 '+esc(String(key))+'<br>资料记录　'+esc(ext)+'<br>本机核对　'+esc(local)+'<br>'+esc(proof)+'</small></details>'
+ }).join('')
+}
+
+function stage29(e,scale){
+ const [label,reason,[base,ix]]=e.phase29
+ const maximum=Math.floor(base*scale),record=Math.floor(e.hp*scale)
+ const shared=label.includes('共享'),flower=label.includes('独立'),rot=e.id==='21202056'
+ const key=(shared?shared32(e.id)[0]:e.id)+'_'+F.cycle
+ const percent=F.phasePercent?.[key]??(shared?F.phasePercent?.[shared32(e.id)[1]+'_'+F.cycle]:null)??(rot?80:100)
+ const hp=Math.max(1,Math.floor(maximum*percent/100))
+ const start=shared&&ix===1&&percent===100?'未指定剩余量，按满条试算':percent+'%'
+ const control=sel('本次模拟生命占比', [...new Set([100,80,70,60,50,40,30,20,10,percent])].map(v=>opt(v,v+'%',percent)).join(''),'F.phasePercent??={};F.phasePercent["'+key+'"]=+this.value;saveFight();go(page)')
+ const numbers=flower?'一周目三阶段上限 7,560 / 13,608 / 12,403。触发阶段扣血时可选 70%。':shared?'每个阶段沿用同一总血条，切勿相加。':rot?'按 80% 估计时一周目为 14,778。':''
+ return {hp,maximum,stageHtml:'<h3>'+label+'</h3><small>'+esc(reason)+' '+numbers+'</small><p>阶段记录 '+record+' · 血条上限 '+maximum+' · '+start+'</p>'+control}
+}
+function evidence29(e){
+ return (e.stageHtml||'')+[e.hp29,e.def29,e.ng29,e.sa29].filter(Boolean).map(s=>'<p class="'+(s.includes('待核')?'warn':'gold')+'">'+esc(s)+'</p>').join('')
+}
+function audit29(){
+ const categories=[...new Set(B.ledger29.map(r=>r[0]))]
+ pop('<h2>历史参数差异 · 502</h2><small>按记录统计，同一对象可能涉及多个字段。已核限于列出的本机参数。76 条倍率总和差异与 14 条段序差异分列。来源为本机 1.17.3 和 Fextralife Motion Values。</small>'+sel('核验状态',['待核','已核','全部'].map(s=>opt(s,s,'待核')).join(''),'filter29.state=this.value;rows29()')+sel('分类',['全部',...categories].map(s=>opt(s,s,'全部')).join(''),'filter29.kind=this.value;rows29()')+'<input type="search" placeholder="名称、编号或证据" oninput="filter29.q=this.value;rows29()"><div id="ledger29"></div>')
+ filter29={state:'待核',kind:'全部',q:''};rows29()
+}
+let filter29
+function rows29(){
+ const rows=B.ledger29.filter(([kind,name,state,why])=>(filter29.kind==='全部'||filter29.kind===kind)&&(filter29.state==='全部'||filter29.state===state)&&fmt(name+why).includes(fmt(filter29.q)))
+ $('#ledger29').innerHTML='<p>'+rows.length+' 条</p>'+rows.map(([k,n,s,d])=>'<details><summary>'+esc(k+' · '+n+' · '+s)+'</summary><p>'+esc(d)+'</p></details>').join('')
+}
+function shot29(c){return shot31(c,F.ammo)}
+function shot31(c,ammo){
+ const type=B.items[c.weapon].ammo29
+ const ids=Object.keys(B.ammo29).filter(id=>B.ammo29[id][0]===type)
+ const id=ids.includes(ammo)?ammo:ids[0]
+ const [,beh,bullet,z]=B.ammo29[id]
+ const m=['Shot',[z[1][0]],z[3],null,null,null,['弹道 '+bullet,[z],'弹药行为 '+beh+' · 单发试算']]
+ m.ammo=id;m.options=ids
+ return m
+}
+function benefit29(r){
+ const has=k=>b.tal.includes(k),out=[]
+ const n=(id,label)=>'<label>'+label+'<input type="number" min="0" max="9999" value="'+(b[id]||0)+'" onchange="b[\''+id+'\']=Math.max(0,Math.min(9999,Math.floor(+this.value)||0));update()"></label>'
+ const kills=b.kills29||0,crits=b.crits29||0
+ let inputs=''
+ if(has('A5030')||has('A6110'))inputs+=n('kills29','有效击杀次数')
+ if(has('A5050')||has('A5060'))inputs+=n('crits29','有效致命触发次数')
+ if(has('A5020'))inputs+=n('secs29','佩戴整秒数')
+ const hp=(has('A5020')?2*(b.secs29||0):0)+(has('A5030')?kills*(30+Math.floor(.03*r.hp)):0)+(has('A5050')?crits*(85+Math.floor(.1*r.hp)):0)
+ const fp=(has('A6110')?3*kills:0)+(has('A5060')?15*crits:0)
+ if(inputs)out.push(inputs+'<p>理论累计恢复　HP +'+hp+'　FP +'+fp+'</p><small>按每次向下取整，不扣溢出。触发次数由你输入。</small>')
+ if(has('A1100'))out.push('<p>基础及银色粪金龟寻获力 '+(175+r.stats[7])+'（含 +75）</p>')
+ for(const k of b.tal)if(book[k]?.detail29)out.push('<p>'+esc(book[k].n+' · '+book[k].detail29)+'</p>')
+ return out.length?'<h3>条件与恢复</h3>'+out.join(''):''
+}
+function encounter29(e){
+ if(!e.phase29||!['weapon','spell'].includes(F.mode))return ''
+ const group=[[47600050,47601050],[47200070,47210070],[21200056,21202056],[52300096,52300296,52300396],[52300196,52300496,52300596]].find(g=>g.includes(+e.id))
+ if(!group)return ''
+ const move=available(b).find(m=>m[0]===F.move)
+ if(!move&&F.mode==='weapon')return ''
+ const shared=e.phase29[0].includes('共享')
+ let rest=0
+ const rows=group.map((id,i)=>{
+  const t=targets.find(o=>+o.id===id),ng=F.cycle===1?null:t.ng,c=B.ng[F.cycle-2]
+  const scale=ng?ng[0]*c[0]:1
+  const state=stage29(t,scale)
+  const phase={...e,d:t.d.map(v=>ng?Math.round(v*ng[1]*c[1]):v),cut:t.cut};const calc=F.mode==='spell'?castSpell(b,phase):calcWeapon(b,phase,move)
+  const damage=sumHits(calc.hits)
+  let hp=state.hp
+  if(shared){
+   if(!i){rest=Math.min(state.hp,state.maximum-Math.floor(t.hp*scale)+(id===47200070?1:0));hp=state.hp-rest}
+   else hp=rest
+  }
+  return [i+1,hp,damage,hp===0?0:damage?Math.ceil(hp/damage):null]
+ })
+ return '<h3>整场试算 · 同一攻击</h3><small>'+(shared?'沿用当前剩余生命，按阶段门槛分摊。':'各阶段使用对应记录的模拟占比。')+'不跨阶段结转溢出，不计恢复、部位与过场扣血，结果待核。</small>'+table(['阶段','预计需扣','单次直伤','动作数'],rows.map(r=>r.map(v=>v??'—')))+'<p>总计 '+rows.reduce((n,r)=>n+r[1],0)+' HP · '+(rows.every(r=>r[3]!=null)?rows.reduce((n,r)=>n+r[3],0):'待核')+' 次动作</p>'
+}
+
+function poise31(id,side,move,anim){
+ const x=B.items[id],key=anim||move?.[6]?.[0],a=B.poise31[key]||[],check=x.poise31?.[side+' '+move?.[0]]
+ const t=tr31
+ if(!a.length&&typeof check?.[2]==='number')return '<div data-native class="armor31"><b>'+t('出手韧性 · 待核','Attack poise · pending')+'</b><p>'+t('社区同类参考值为 ','Class reference value ')+check[2]+t('，本机对应动画未找到 795 事件，暂不采用该数值。',' lacks a matching local 795 event. Value excluded.')+'</p></div>'
+ if(!a.length)return '<div data-native class="armor31"><b>'+t('出手韧性','Attack poise')+'</b> · '+t('未核到附加强韧窗口','No verified poise window')+'<br><small>'+t('没有匹配到 795 事件，不能据此认定为零或全程能被打断。','No matching 795 event. This does not establish zero poise or guaranteed interruption.')+'</small></div>'
+ const [code,add,ref,linked,prior]=check||['branch']
+ const ok=code==='match'
+ const lines={match:t('参数交叉一致 · 未实测','Parameters agree · not playtested'),conflict:t('社区值不同','Source mismatch'),branch:t('标记含义待核','Flag meaning unverified'),frames:t('动作映射或帧数待核','Frame mapping unverified'),legacy:t('旧版事件未对齐','Earlier event differs or is missing'),noRef:t('没有可比的社区数值','No matching reference value')}
+ const name=lines[code]||t('待核','Unverified')
+ const first=move?.[6]?.[1]?.[0]?.[5]
+ return '<section data-native class="armor31"><div class="between"><b>'+t('出手韧性 · 自身抗打断','Attack poise · interruption resistance')+'</b><small class="'+(ok?'gold':'warn')+'">'+name+'</small></div>'+
+ flag32(x,check,a)+a.map(([f,g,j,typ,src,ratio,m,old])=>'<p>'+t('候选窗口','Event window')+' <b>'+f+'–'+g+'</b> '+t('帧','frames')+'　'+(ok?t('附加强韧候选','Potential extra poise')+' <b class="gold">+'+add+'</b>':t('附加量待核','Bonus unverified'))+'</p>').join('')+
+ (first?'<small>'+t('首次攻击判定在第 ','First attack check: frame ')+first+t(' 帧。','.')+'</small> ':'')+
+ '<small>'+t('从第 1 帧开始，按 30 帧/秒换算。仅在窗口内可能生效，不是无敌帧，也不是对敌削韧。','30 fps, starting at frame 1. Only applies in the listed window. Not invulnerability or stance damage.')+'</small>'+
+ '<details><summary>'+t('查看证据和限制','Evidence and limits')+'</summary><p>'+esc(key)+' · TAE 795</p>'+
+ a.map(([f,g,j,typ,src,ratio,m,old])=>'<p>ToughnessParam '+j+' · type '+typ+' / source '+src+' · '+t('动作系数','Move factor')+' '+(m??'—')+' · 1.14 '+(old?'✓':'—')+'</p>').join('')+
+ (check?'<p>'+t('武器系数 × 1000','Weapon coefficient × 1000')+' = '+x.innate31+(add!=null?' · '+t('本机参数乘积','Local product')+' '+add:'')+'<br>'+t('社区同类动作参考','Class reference')+' '+(typeof ref==='number'?ref:'—')+' · '+t('同版本帧表','Same-version frame data')+' '+(linked?'✓':'—')+'</p>':'')+
+ '<small>'+t('本机 1.17.3 动画与规则、同版帧表、旧版事件及社区同类动作表交叉比较。帧表也源于游戏文件，不能替代实战。角色剩余强韧、特殊硬直、抓取和适用分支均可能改变结果。不将 PvP 倍率套入 PvE，不推断一定扛得住。','Local 1.17.3 data, a game-derived frame table, earlier events and a community class table. No gameplay verification. Remaining poise, reactions, grabs and branch conditions matter. PvP factors are excluded.')+'</small><p><a target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/1pVyZi-Do3NAcfyMzwE2cTzHc5Yp99fSLuKt-X71JAss/edit">Innate Poise ↗</a> · <a target="_blank" rel="noopener" href="https://github.com/EldenRingDatabase/er-animation-data-diff/tree/d26d510738cde477eb27275d803f68b4f2c7b997">TAE 1.14 ↗</a> · <a target="_blank" rel="noopener" href="https://github.com/AtomechLLC/game-animation-library">Frame data ↗</a></p></details></section>'
+}
+
+function summaryPoise31(id,x){
+ const t=tr31,rows=[]
+ for(const side of ['1h','2h'])for(const a of B.moves[x.mv][side]||[]){
+  const check=x.poise31?.[side+' '+a[0]]
+  if(!check)continue
+  const frames=(B.poise31[a[6][0]]||[]).map(z=>z[0]+'–'+z[1]).join(', ')
+  rows.push([side==='1h'?t('单手','1H'):t('双手','2H'),esc(EN30?a[0]:friendly(a[0])),frames||'—',check[0]==='match'?'+'+check[1]:t('待核','Pending'),btn(t('核对','Inspect'),"setWeapon('"+id+"');b.two="+(side==='2h')+";F.move="+JSON.stringify(a[0])+";F.mode='weapon';go('fight')")])
+ }
+ return '<details data-native class="guide31"><summary>'+t('出手韧性与生效窗口','Attack poise and timing')+' · '+(rows.length||t('未收录','No records'))+'</summary><small>'+t('仅列有事件或有社区数值的动作。每秒 30 帧。加值表示自身抗打断的候选增量，未列出不代表为零。点核对查看依据，会切换当前武器。','Moves with events or reference values only. At 30 fps. Added poise is provisional. Missing does not mean zero. Inspect switches your weapon.')+'</small>'+(rows.length?table([t('握持','Grip'),t('动作','Move'),t('候选帧','Frames'),t('附加强韧','Extra poise'),''],rows):'')+'</details>'
+}
+
+let draft31=null,skill31=null
+const action31=(z,en,fn,cls='')=>btn(tr31(z,en),fn,cls)
+function steps31(){return F.steps31??=[]}
+function item31(id){return book[id]?(EN30?book[id].en:book[id].n):id}
+function stepTitle31(s){
+ const hand=tr31(s.two?'双手':'单手',s.two?'2H':'1H')
+ if(s.kind==='weapon')return hand+' · '+(s.ammo?item31(s.ammo):EN30?s.move:friendly(s.move))
+ if(s.kind==='spell')return item31(s.spell)+' · #'+B.items[s.spell].segments[s.part][0]+' ×'+s.count+(s.charged?tr31(' 蓄满',' Charged'):'')
+ return (EN30?(Object.keys(DB.dict30).find(k=>DB.dict30[k]===s.title)||s.title):s.title)+' · '+s.parts.map(a=>'#'+a[0][1]+' ×'+a[1]).join(' / ')
+}
+function setup31(calc){
+ const t=tr31
+ const {weapon,up,aff,two,ash,coat,correction}=b
+ const data={weapon,up,aff,two,ash,coat,correction,kind:F.mode,reps:1,gap:Math.max(.05,Math.min(60,+F.nextGap32||1))}
+ draft31=null
+ if(F.mode==='weapon'&&calc?.hits?.length){
+  const m=available(b).find(x=>x[0]===F.move)
+  if(m)draft31={...data,move:F.move,ammo:m.ammo}
+ }else if(F.mode==='spell'&&calc?.hits?.length){
+  draft31={...data,spell:F.spell,part:F.part,count:F.count,charged:F.charged,cast:F.cast,level:F.up}
+ }else if(skill31){
+  const parts=skill31.rows.map((z,i)=>[z,scenario[i]??0]).filter(z=>z[1]>0)
+  if(parts.length)draft31={...data,parts,title:skill31.title,ammo:skill31.ammo,flat:skill31.flat}
+ }
+ const ready=!!draft31
+ const warn=skill31?t('先填写本次实际命中的战技段次数。','Enter the hit count for the skill segments to include.'):t('此分支没有可独立结算的直伤。','No direct-damage segment to queue.')
+ return '<div data-native class="add31">'+(ready?gap32():'')+(ready?action31('＋ 加入动作组合','+ Add to sequence','add31()','primary'):'<small>'+warn+'</small>')+action31('查看组合','View sequence','document.getElementById("chain31").scrollIntoView({block:"start"})')+'</div>'
+}
+function add31(){
+ if(!draft31)return
+ steps31().push(structuredClone(draft31));render31()
+ toast(tr31('已添加第 ','Added step ')+steps31().length)
+}
+function changeStep31(i,how,value){
+ const arr=steps31(),s=arr[i]
+ if(how==='remove')arr.splice(i,1)
+ else if(how==='duplicate')arr.splice(i+1,0,structuredClone(s))
+ else if(how==='clear'){if(!confirm(tr31('清空当前组合？','Clear current sequence?')))return;F.steps31=[]}
+ else if(how==='move'){if(!arr[i+value])return;arr.splice(i+value,0,arr.splice(i,1)[0])}
+ else if(how==='stack32')s.stack32=+value
+ else if(how==='reps')s.reps=Math.max(1,Math.min(99,Math.floor(+value)||1))
+ else if(how==='gap')s.gap=Math.min(60,Math.max(.05,+value||.05))
+ else if(how==='replace'&&draft31)arr[i]={...structuredClone(draft31),reps:s.reps,gap:s.gap,stack32:s.stack32}
+ render31()
+}
+function roll31(s,e,time){
+ const c={...b,stack:s.stack32>=0?s.stack32:b.stack,weapon:s.weapon,up:s.up,aff:s.aff,two:s.two,ash:s.ash,coat:s.coat,correction:s.correction,time,action:-1}
+ if(s.kind==='weapon'){
+  const m=s.ammo?shot31(c,s.ammo):available(c).find(m=>m[0]===s.move)
+  if(!m)return null
+  const a=calcWeapon(c,e,m)
+  return [sumHits(a.hits),a.st,a.r.lack.length>0,uncertain32(c,m),a.r]
+ }
+ if(s.kind==='spell'){
+  const a=castSpell(c,e,s.part,s.count,{spell:s.spell,cast:s.cast,up:s.level,charged:s.charged})
+  return [sumHits(a.hits),a.st,a.lack,true,a.r]
+ }
+ if(s.flat)c.two=false
+ const r=compute(c),boost=c.tal.includes('A1231')?1.15:c.tal.includes('A1230')?1.1:1
+ if(s.flat)r.dmg=r.dmg.map((x,i)=>x+s.flat[i]*r.atk[i])
+ let hp=0,st=0,unknown=false,estimate=false
+ for(const [z,n]of s.parts){
+  const v=skillAttack(c,r,z,e,boost)
+  if(v.hit==null)unknown=true
+  if(v.note)estimate=true
+  hp+=n*(v.hit||0);st+=n*v.stance
+ }
+ return [unknown?null:hp,round(st),r.lack.length>0,estimate||!!s.ammo,r]
+}
+function calculate31(arr,e){
+ let elapsed=0,hp=0,st=0,missing=false,noSt=false,limited=false,estimate=false
+ const rows=arr.map(s=>{
+  const start=elapsed
+  let hit=0,stance=0,bad=false,invalid=false,partial=false
+  for(let n=0;n<s.reps;n++){
+   const result=roll31(s,phase32(e,missing?null:e.hp-hp-hit),(+b.time||0)+elapsed)
+   if(!result||result[0]==null)missing=bad=true
+   else hit+=result[0]
+   if(result?.[1]==null)noSt=partial=true
+   else stance+=result[1]
+   if(result?.[2])limited=invalid=true
+   if(result?.[3])estimate=true
+   elapsed=round(elapsed+s.gap)
+  }
+  hp+=hit;st+=stance
+  return {start,hit:bad?null:hit,stance:partial?null:round(stance),invalid}
+ })
+ return {rows,hp,st:round(st),elapsed,missing,noSt,limited,estimate}
+}
+function keep31(action){
+ const list=load('chains31',[])
+ if(action==='save'){
+  const name=prompt(tr31('组合名称','Sequence name'),tr31('动作组合 ','Sequence ')+(list.length+1))?.trim()
+  if(!name)return
+  list.push({name:name.slice(0,60),steps:structuredClone(steps31())})
+ }else{
+  const j=+document.getElementById('saved31').value
+  if(!list[j])return
+  if(action==='load'){
+   if(steps31().length&&!confirm(tr31('替换当前组合？','Replace the current sequence?')))return
+   F.steps31=structuredClone(list[j].steps)
+  }else if(confirm(tr31('删除已保存的组合？','Delete saved sequence?')))list.splice(j,1)
+ }
+ try{localStorage.setItem('desk.chains31',JSON.stringify(list))}catch{toast(tr31('存储空间不足','Storage full'));return}
+ render31()
+}
+function render31(){
+ const panel=document.getElementById('chain31')
+ if(!panel)return
+ const t=tr31,arr=steps31(),e=target(),a=calculate31(arr,e),saved=load('chains31',[])
+ const n=(s,i,k)=>'<input type="number" aria-label="'+(k==='reps'?t('重复','Repeat'):t('间隔','Interval'))+' '+(i+1)+'" min="'+(k==='reps'?1:.05)+'" step="'+(k==='reps'?1:.05)+'" max="'+(k==='reps'?99:60)+'" value="'+s[k]+'" onchange="changeStep31('+i+',\''+k+'\',this.value)">'
+ let html='<div class="between"><h2>'+t('动作组合','Action sequence')+' · '+arr.length+'</h2><div>'+(arr.length?action31('保存组合','Save sequence',"keep31('save')")+' '+action31('清空','Clear',"changeStep31(0,'clear')"):'')+'</div></div>'
+ if(saved.length)html+='<div class="saved31"><label>'+t('已存组合','Saved')+'<select id="saved31">'+saved.map((r,i)=>opt(i,r.name,saved.length-1)).join('')+'</select></label>'+action31('载入','Load',"keep31('load')")+action31('删除','Delete',"keep31('delete')")+'</div>'
+ html+=action31('返回动作选择','Back to action selection',"document.querySelector('.controls').scrollIntoView({block:'start'})")
+ if(!arr.length)html+='<p>'+t('在上方选择动作，点「加入动作组合」。例如先加入跳跃重击，再加入两次轻击。可穿插法术和战技命中段。','Choose actions above and add them here. Try a jumping heavy followed by two light attacks. Spells and selected skill hits can be mixed in.')+'</p>'
+ else{
+  html+='<div class="metrics">'+metric(t('组合直伤','HP damage'),a.missing?'—':a.hp)+metric(t('累计削韧','Stance damage'),a.noSt?'—':a.st)+metric(t('循环用时','Cycle time'),a.elapsed+' s')+metric(t('平均每秒直伤','Damage per second'),a.missing?'—':round(a.hp/a.elapsed))+metric(t('目标剩余生命','Remaining HP'),a.missing?'—':Math.max(0,e.hp-a.hp))+'</div>'
+  html+=timerPanel32();html+=table(['#',t('起点','Start'),t('动作与武器','Action and gear'),t('重复','Repeat'),t('间隔','Gap')+' (s)',t('连击档','Tier'),t('直伤','Damage'),t('削韧','Stance'),t('编辑','Edit')],arr.map((s,i)=>{
+   const r=a.rows[i],cmd="changeStep31("+i+","
+   return [i+1,r.start+' s','<b>'+esc(stepTitle31(s))+'</b><br><small>'+esc(item31(s.kind==='spell'?s.cast:s.weapon))+' +'+(s.kind==='spell'?s.level:s.up)+(r.invalid?' · '+t('需求不足','Requirements unmet'):'')+'</small>',n(s,i,'reps'),n(s,i,'gap'),stack32(i,s),r.hit??'—',r.stance??'—','<div class="edit31">'+(i?btn('↑',cmd+"'move',-1)"):'')+(i+1<arr.length?btn('↓',cmd+"'move',1)"):'')+action31('复制','Copy',cmd+"'duplicate')")+(draft31?action31('换为当前','Replace',cmd+"'replace')"):'')+action31('移除','Remove',cmd+"'remove')")+'</div>']
+  }))
+  if(a.limited||a.missing||a.noSt||a.estimate)html+='<p class="warn">'+t('存在需求不足、估算或缺失的结果。缺失的合计用横线标出。','Some results are estimates, missing or below requirements. Unknown totals use a dash.')+'</p>'
+  html+='<small>'+t('间隔指本次起手到下一次起手，含最后一步到下轮的间隔。按当前目标、加点和增益重新计算，保留各步武器、握持、强化与攻击段。按每次起手时刻更新已建模的限时效果。','Intervals run between action starts, including the next cycle. Each step keeps its weapon, grip, upgrade and hits. Current target, stats and timed buffs are evaluated at each start.')+'</small><p><small>'+t('这是伤害试算，不保证动作能无缝衔接。假设所选段全中，不自动触发异常、连击层数、换装耗时、架势恢复或资源耗尽。火焰巨人、葛孚雷按共享血条在下次起手切换阶段防御，其余阶段单独计算。','Damage estimate only. No guaranteed combos. Assumes selected hits connect. No automatic status procs, stack changes, swaps, stance recovery or resource limits. Fire Giant and Godfrey switch defenses on the next action. Other phases are separate.')+'</small></p>'
+ }
+ panel.innerHTML=html+(arr.length?timeline32(arr,e,a):'')+compare32(saved,e)
+ const link=document.querySelector('.add31 button:last-child')
+ if(link)link.textContent=t('查看组合','View sequence')+' ('+arr.length+')'
+ saveFight()
+}
+
+
+function shared32(id){return [47200070,47210070].includes(+id)?[47200070,47210070]:[47600050,47601050]}
+function source32(e){
+ const t=tx30,[code,x,rates,y]=e.source32
+ return '<details data-native><summary>'+t('一周目实体生命 · 本机复算','NG entity HP · local calculation')+' '+y+'</summary><p>'+(code==='chara'?'CharaInitParam · 100':'NpcParam.hp')+' · '+x+rates.map(([id,m])=>' × '+Number(m.toPrecision(8))+' (#'+id+')').join('')+' → '+y+'</p><small>'+t('使用单精度结果截断。共享血条、周目、转阶段和实际扣血另算。','Single precision, truncated. Shared bars, NG scaling, transitions and damage are separate.')+'</small></details>'
+}
+function pick32(e){
+ return '<div data-native>'+sel(tx30('切换敌人','Change target'),targets.filter(o=>!safe32||o.i===F.target||!o.n.includes('[Boss]')).map(o=>opt(o.i,tx30(o.z||o.n,o.n)+' · '+o.id+' '+o.place,F.target)).join(''),'F.target=+this.value;fight()').replace('<select ','<select id="target32" ')+'</div>'
+}
+function flag32(x,v,a){
+ if(!v)return ''
+ const product=a[0]?.[6]==null?null:Math.round(x.innate31*a[0][6]*1000)/1000
+ return '<small>isValidTough_ProtSADmg = '+x.flag32+'</small>'+(v[0]==='match'?'':'<p>'+tx30('仅参数乘积','Parameter product only')+' '+(product??'—')+' · '+(v[0]==='branch'?tx30('标记为 0，Smithbox 注释称可能未使用。实际影响未证实，暂不认定加值。','Flag 0. Smithbox suggests it may be unused. Effect unverified.'):tx30('未列为已核加值','Excluded from verified values'))+'</p>')
+}
+function uncertain32(c,m){
+ const x=B.items[c.weapon],key=(c.two?'2h ':'1h ')+m[0]
+ return !!(m.ammo||[33,57,61].includes(x.typ)||/待核|估算/.test(x.check29?.[key]||'')||x.moves28?.[key])
+}
+function gap32(){return '<label>'+tx30('新增步骤间隔（秒）','New step gap (s)')+'<input type="number" min=".05" max="60" step=".05" value="'+draft31.gap+'" onchange="draft31.gap=F.nextGap32=Math.max(.05,Math.min(60,+this.value||1));saveFight()"></label>'}
+function compare32(saved,e){
+ const t=tx30
+ if(!saved.length)return ''
+ return '<details><summary>'+t('按当前目标对比已存组合','Compare saved sequences on current target')+'</summary>'+table([t('名称','Name'),t('直伤','Damage'),t('削韧','Stance'),'s','DPS',t('提示','Notes')],saved.map(o=>{
+ const a=calculate31(o.steps,e)
+ return [esc(o.name),a.missing?'—':a.hp,a.noSt?'—':a.st,a.elapsed,a.missing||!a.elapsed?'—':round(a.hp/a.elapsed),a.limited?t('需求不足','Requirements'):a.estimate?t('含估算','Estimate'):'—']
+ }))+'</details>'
+}
+function timeline32(arr,e,a){
+ const t=tx30,stats=compute(b),rows=[],totals=Array(7).fill(0),seen=new Set()
+ let fp=0,sp=0,next=0,partialFP=false,partialSP=false,stance=0,last=null,risk=false,hp=e.hp
+ const bars=arr.map((s,i)=>'<span title="'+esc(stepTitle31(s))+'" style="flex:'+s.reps*s.gap+'">'+(i+1)+'</span>').join('')
+ for(const [i,s]of arr.entries()){
+  const w=B.items[s.weapon],m=s.kind==='weapon'&&!s.ammo?B.moves[w.mv]?.[s.two?'2h':'1h']?.find(m=>m[0]===s.move):null
+  const spell=s.kind==='spell'?book[s.spell]:null
+  const spendFP=spell?spell.spell[3]:s.kind==='weapon'?0:null
+  const spendSP=spell?(s.charged&&B.items[s.spell].charge25||spell.spell[4]):m?.[5]||null
+  let notes=new Set(),cost=(cost)=>cost==null?'—':round(cost*s.reps)
+  if(spendFP==null)partialFP=true;else fp+=spendFP*s.reps
+  if(spendSP==null)partialSP=true;else sp+=spendSP*s.reps
+  for(let j=0;j<s.reps;j++){
+   const phase=phase32(e,hp),v=roll31(s,phase,(+b.time||0)+next);if(phase.part32)notes.add(t("阶段 ","Phase ")+phase.part32)
+   if(v?.[0]!=null&&hp!=null)hp=Math.max(0,hp-v[0]);else hp=null
+   if(v?.[1]>0){
+    if(last!=null&&e.delay>0&&next-last>=e.delay){risk=true;notes.add(t('可能恢复架势','Recovery possible'))}
+    stance+=v[1];last=next
+    if(e.poise>0&&stance>=e.poise){notes.add(t('达到理论失衡阈值','Stance threshold'));stance=0}
+   }
+   for(const msg of v?.[4]?.warnings||[])if(msg.includes('已结束')&&!seen.has(msg)){seen.add(msg);notes.add(next+'s '+(EN30?msg.replace('已结束','expired'):msg))}
+   if(m&&v?.[4]&&F.cycle===1)v[4].data.slice(5,12).forEach((n,k)=>{
+    const limit=Number(String(e.res[k]).replaceAll(',',''))
+    if(n>0&&limit>0){const prev=totals[k];totals[k]+=n*m[1].length
+     if(prev<limit&&totals[k]>=limit)notes.add(t(elements[k+5],['Poison','Rot','Bleed','Frost','Sleep','Madness','Death'][k])+' ≥ '+limit)}
+   })
+   next=round(next+s.gap)
+  }
+  if(a.rows[i].invalid)notes.add(t('需求不足','Requirements unmet'))
+  rows.push([i+1,a.rows[i].start+'–'+next,esc(stepTitle31(s)),cost(spendFP),cost(spendSP),hp??'—',esc([...notes].join(' · ')||'—')])
+ }
+ const meter=(value,max,partial)=>(partial?'≥ ':'')+round(value)+' / '+max+(value>max?' ⚠':'')
+ return '<h3>'+t('组合时间轴 · 资源预算','Timeline · resource budget')+'</h3><div class="track32">'+bars+'</div><p>FP '+meter(fp,stats.fp,partialFP)+'　'+t('精力','Stamina')+' '+meter(sp,stats.sp,partialSP)+'</p>'+
+ table(['#','s',t('动作','Move'),'FP',t('精力','Stamina'),'HP',t('提示','Notes')],rows)+
+ '<small>'+t('按一次施法或动作计费，不扣除恢复。缺失段显示 —，≥ 为已知下限。限时增益按起手检查。失衡按无恢复累计，超过延迟仅提示。异常仅估算一周目普通近战每段 100% 面板累积，不计衰减与抗性增长。','Per cast or action, without recovery. Missing costs use — and lower bounds use ≥. Buffs checked at action start. Stance assumes no recovery. NG melee status uses 100% per hit with no decay or resistance growth.')+'</small>'+
+ (risk?'<p class="warn">'+t('动作间隔可能让目标恢复架势，失衡结论待核。','Stance recovery may invalidate the estimate.')+'</p>':'')+
+ '<p>'+totals.map((n,i)=>n?t(elements[i+5],['Poison','Rot','Bleed','Frost','Sleep','Madness','Death'][i])+' '+round(n)+' / '+esc(e.res[i]):'').filter(Boolean).join(' · ')+'</p>'
+}
+
+function phase32(e,remaining){
+ if(!e.phase29?.[0].includes('共享')||remaining==null)return e
+ const [i,j]=shared32(e.id),first=targets.find(t=>+t.id===i),scale=F.cycle>1&&first.ng?first.ng[0]*B.ng[F.cycle-2][0]:1
+ const boundary=e.maximum-Math.floor(first.hp*scale)+(i===47200070?1:0)
+ const part=remaining<=boundary?2:1
+ const t=part===1?first:targets.find(t=>+t.id===j)
+ const def=F.cycle>1&&t.ng?t.ng[1]*B.ng[F.cycle-2][1]:1
+ return {...e,part32:part,cut:t.cut,d:t.d.map(v=>Math.round(v*def))}
+}
+function stack32(i,s){
+ return '<select aria-label="'+tx30('连击档位','Stack tier')+'" onchange="changeStep31('+i+',&quot;stack32&quot;,this.value)">'+[-1,0,1,2,3].map(k=>opt(k,k<0?tx30('随配装','Build'):k,s.stack32??-1)).join('')+'</select>'
+}
+function timerPanel32(){
+ const t=tx30,items=[...b.armor,...b.tal,...b.mix,b.aura,b.body,b.coat].filter(Boolean)
+ const out=items.map(id=>{
+ const o=book[id],x=B.items[id],seconds=['A8230','P680000'].includes(id)?20:o.effect?.effectEndurance||x?.duration
+ if(!seconds||id==='A8230'&&!b.crit||id==='P680000'&&!b.blood)return ''
+ const remain=round(seconds*(b.tal.includes('A3060')&&(o.spell||x?.enchant)?1.3:1)-b.time)
+ return esc(item31(id))+' · '+(remain>0?remain+' s':t('已结束','Expired'))
+ }).filter(Boolean)
+ return out.length?'<p data-native>'+t('起手时限时效果剩余','Timed effects at start')+' · '+out.join(' / ')+'</p>':''
+}
+

@@ -1,0 +1,162 @@
+[
+  {
+    "name": "favicon.ico",
+    "path": "public/favicon.ico",
+    "sha": "b848df1059de7caa3ff7889b8f675f34682ee9cf",
+    "size": 894,
+    "url": "https://api.github.com/repos/ThomasJClark/elden-ring-weapon-calculator/contents/public/favicon.ico?ref=6ba14f502",
+    "html_url": "https://github.com/ThomasJClark/elden-ring-weapon-calculator/blob/6ba14f502/public/favicon.ico",
+    "git_url": "https://api.github.com/repos/ThomasJClark/elden-ring-weapon-calculator/git/blobs/b848df1059de7caa3ff7889b8f675f34682ee9cf",
+    "download_url": "https://raw.githubusercontent.com/ThomasJClark/elden-ring-weapon-calculator/6ba14f502/public/favicon.ico",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/ThomasJClark/elden-ring-weapon-calculator/contents/public/favicon.ico?ref=6ba14f502",
+      "git": "https://api.github.com/repos/ThomasJClark/elden-ring-weapon-calculator/git/blobs/b848df1059de7caa3ff7889b8f675f34682ee9cf",
+      "html": "https://github.com/ThomasJClark/elden-ring-weapon-calculator/blob/6ba14f502/public/favicon.ico"
+    }
+  },
+  {
+    "name": "favicon24x24.png",
+    "path": "public/favicon24x24.png",
+    "sha": "5393f4a42b03b3f896c070cc4d2000f855d3c576",
+    "size": 1871,
+    "url": "https://api.github.com/repos/ThomasJClark/elden-ring-weapon-calculator/contents/public/favicon24x24.png?ref=6ba14f502",
+    "html_url": "https://github.com/ThomasJClark/elden-ring-weapon-calculator/blob/6ba14f502/public/favicon24x24.png",
+    "git_url": "https://api.github.com/repos/ThomasJClark/elden-ring-weapon-calculator/git/blobs/5393f4a42b03b3f896c070cc4d2000f855d3c576",
+    "download_url": "https://raw.githubusercontent.com/ThomasJClark/elden-ring-weapon-calculator/6ba14f502/public/favicon24x24.png",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/ThomasJClark/elden-ring-weapon-calculator/contents/public/favicon24x24.png?ref=6ba14f502",
+      "git": "https://api.github.com/repos/ThomasJClark/elden-ring-weapon-calculator/git/blobs/5393f4a42b03b3f896c070cc4d2000f855d3c576",
+      "html": "https://github.com/ThomasJClark/elden-ring-weapon-calculator/blob/6ba14f502/public/favicon24x24.png"
+    }
+  },
+  {
+    "name": "favicon32x32.png",
+    "path": "public/favicon32x32.png",
+    "sha": "57040276d9ea96b37846b5430302f30551a9c1e7",
+    "size": 3031,
+    "url": "https://api.github.com/repos/ThomasJClark/elden-ring-weapon-calculator/contents/public/favicon32x32.png?ref=6ba14f502",
+    "html_url": "https://github.com/ThomasJClark/elden-ring-weapon-calculator/blob/6ba14f502/public/favicon32x32.png",
+    "git_url": "https://api.github.com/repos/ThomasJClark/elden-ring-weapon-calculator/git/blobs/57040276d9ea96b37846b5430302f30551a9c1e7",
+    "download_url": "https://raw.githubusercontent.com/ThomasJClark/elden-ring-weapon-calculator/6ba14f502/public/favicon32x32.png",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/ThomasJClark/elden-ring-weapon-calculator/contents/public/favicon32x32.png?ref=6ba14f502",
+      "git": "https://api.github.com/repos/ThomasJClark/elden-ring-weapon-calculator/git/blobs/57040276d9ea96b37846b5430302f30551a9c1e7",
+      "html": "https://github.com/ThomasJClark/elden-ring-weapon-calculator/blob/6ba14f502/public/favicon32x32.png"
+    }
+  },
+  {
+    "name": "favicon48x48.png",
+    "path": "public/favicon48x48.png",
+    "sha": "7065ce078712ed6a8f7f19787f8151e25f423c58",
+    "size": 6127,
+    "url": "https://api.github.com/repos/ThomasJClark/elden-ring-weapon-calculator/contents/public/favicon48x48.png?ref=6ba14f502",
+    "html_url": "https://github.com/ThomasJClark/elden-ring-weapon-calculator/blob/6ba14f502/public/favicon48x48.png",
+    "git_url": "https://api.github.com/repos/ThomasJClark/elden-ring-weapon-calculator/git/blobs/7065ce078712ed6a8f7f19787f8151e25f423c58",
+    "download_url": "https://raw.githubusercontent.com/ThomasJClark/elden-ring-weapon-calculator/6ba14f502/public/favicon48x48.png",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/ThomasJClark/elden-ring-weapon-calculator/contents/public/favicon48x48.png?ref=6ba14f502",
+      "git": "https://api.github.com/repos/ThomasJClark/elden-ring-weapon-calculator/git/blobs/7065ce078712ed6a8f7f19787f8151e25f423c58",
+      "html": "https://github.com/ThomasJClark/elden-ring-weapon-calculator/blob/6ba14f502/public/favicon48x48.png"
+    }
+  },
+  {
+    "name": "ogimage.png",
+    "path": "public/ogimage.png",
+    "sha": "f5694827a1968c0ee2c6b36f4ccd8ff6abec3a80",
+    "size": 95349,
+    "url": "https://api.github.com/repos/ThomasJClark/elden-ring-weapon-calculator/contents/public/ogimage.png?ref=6ba14f502",
+    "html_url": "https://github.com/ThomasJClark/elden-ring-weapon-calculator/blob/6ba14f502/public/ogimage.png",
+    "git_url": "https://api.github.com/repos/ThomasJClark/elden-ring-weapon-calculator/git/blobs/f5694827a1968c0ee2c6b36f4ccd8ff6abec3a80",
+    "download_url": "https://raw.githubusercontent.com/ThomasJClark/elden-ring-weapon-calculator/6ba14f502/public/ogimage.png",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/ThomasJClark/elden-ring-weapon-calculator/contents/public/ogimage.png?ref=6ba14f502",
+      "git": "https://api.github.com/repos/ThomasJClark/elden-ring-weapon-calculator/git/blobs/f5694827a1968c0ee2c6b36f4ccd8ff6abec3a80",
+      "html": "https://github.com/ThomasJClark/elden-ring-weapon-calculator/blob/6ba14f502/public/ogimage.png"
+    }
+  },
+  {
+    "name": "prompt-v10-latin-medium.woff2",
+    "path": "public/prompt-v10-latin-medium.woff2",
+    "sha": "1f51a8c8c797ee6d3c788833441fd4af27742389",
+    "size": 17852,
+    "url": "https://api.github.com/repos/ThomasJClark/elden-ring-weapon-calculator/contents/public/prompt-v10-latin-medium.woff2?ref=6ba14f502",
+    "html_url": "https://github.com/ThomasJClark/elden-ring-weapon-calculator/blob/6ba14f502/public/prompt-v10-latin-medium.woff2",
+    "git_url": "https://api.github.com/repos/ThomasJClark/elden-ring-weapon-calculator/git/blobs/1f51a8c8c797ee6d3c788833441fd4af27742389",
+    "download_url": "https://raw.githubusercontent.com/ThomasJClark/elden-ring-weapon-calculator/6ba14f502/public/prompt-v10-latin-medium.woff2",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/ThomasJClark/elden-ring-weapon-calculator/contents/public/prompt-v10-latin-medium.woff2?ref=6ba14f502",
+      "git": "https://api.github.com/repos/ThomasJClark/elden-ring-weapon-calculator/git/blobs/1f51a8c8c797ee6d3c788833441fd4af27742389",
+      "html": "https://github.com/ThomasJClark/elden-ring-weapon-calculator/blob/6ba14f502/public/prompt-v10-latin-medium.woff2"
+    }
+  },
+  {
+    "name": "regulation-convergence-v2.0.2.test-build.js",
+    "path": "public/regulation-convergence-v2.0.2.test-build.js",
+    "sha": "2fb0a8b1a9e5a9de1f258a0b954a3d04570256e0",
+    "size": 1042123,
+    "url": "https://api.github.com/repos/ThomasJClark/elden-ring-weapon-calculator/contents/public/regulation-convergence-v2.0.2.test-build.js?ref=6ba14f502",
+    "html_url": "https://github.com/ThomasJClark/elden-ring-weapon-calculator/blob/6ba14f502/public/regulation-convergence-v2.0.2.test-build.js",
+    "git_url": "https://api.github.com/repos/ThomasJClark/elden-ring-weapon-calculator/git/blobs/2fb0a8b1a9e5a9de1f258a0b954a3d04570256e0",
+    "download_url": "https://raw.githubusercontent.com/ThomasJClark/elden-ring-weapon-calculator/6ba14f502/public/regulation-convergence-v2.0.2.test-build.js",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/ThomasJClark/elden-ring-weapon-calculator/contents/public/regulation-convergence-v2.0.2.test-build.js?ref=6ba14f502",
+      "git": "https://api.github.com/repos/ThomasJClark/elden-ring-weapon-calculator/git/blobs/2fb0a8b1a9e5a9de1f258a0b954a3d04570256e0",
+      "html": "https://github.com/ThomasJClark/elden-ring-weapon-calculator/blob/6ba14f502/public/regulation-convergence-v2.0.2.test-build.js"
+    }
+  },
+  {
+    "name": "regulation-reforged-v0.13.48.js",
+    "path": "public/regulation-reforged-v0.13.48.js",
+    "sha": "8ca7ce896da806fdc82ae4a6ef39f1e469c37d4f",
+    "size": 1978362,
+    "url": "https://api.github.com/repos/ThomasJClark/elden-ring-weapon-calculator/contents/public/regulation-reforged-v0.13.48.js?ref=6ba14f502",
+    "html_url": "https://github.com/ThomasJClark/elden-ring-weapon-calculator/blob/6ba14f502/public/regulation-reforged-v0.13.48.js",
+    "git_url": "https://api.github.com/repos/ThomasJClark/elden-ring-weapon-calculator/git/blobs/8ca7ce896da806fdc82ae4a6ef39f1e469c37d4f",
+    "download_url": "https://raw.githubusercontent.com/ThomasJClark/elden-ring-weapon-calculator/6ba14f502/public/regulation-reforged-v0.13.48.js",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/ThomasJClark/elden-ring-weapon-calculator/contents/public/regulation-reforged-v0.13.48.js?ref=6ba14f502",
+      "git": "https://api.github.com/repos/ThomasJClark/elden-ring-weapon-calculator/git/blobs/8ca7ce896da806fdc82ae4a6ef39f1e469c37d4f",
+      "html": "https://github.com/ThomasJClark/elden-ring-weapon-calculator/blob/6ba14f502/public/regulation-reforged-v0.13.48.js"
+    }
+  },
+  {
+    "name": "regulation-vanilla-v1.13.js",
+    "path": "public/regulation-vanilla-v1.13.js",
+    "sha": "fcd1a5b3680e24da2f997db0a98d6d34880b16fa",
+    "size": 1106865,
+    "url": "https://api.github.com/repos/ThomasJClark/elden-ring-weapon-calculator/contents/public/regulation-vanilla-v1.13.js?ref=6ba14f502",
+    "html_url": "https://github.com/ThomasJClark/elden-ring-weapon-calculator/blob/6ba14f502/public/regulation-vanilla-v1.13.js",
+    "git_url": "https://api.github.com/repos/ThomasJClark/elden-ring-weapon-calculator/git/blobs/fcd1a5b3680e24da2f997db0a98d6d34880b16fa",
+    "download_url": "https://raw.githubusercontent.com/ThomasJClark/elden-ring-weapon-calculator/6ba14f502/public/regulation-vanilla-v1.13.js",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/ThomasJClark/elden-ring-weapon-calculator/contents/public/regulation-vanilla-v1.13.js?ref=6ba14f502",
+      "git": "https://api.github.com/repos/ThomasJClark/elden-ring-weapon-calculator/git/blobs/fcd1a5b3680e24da2f997db0a98d6d34880b16fa",
+      "html": "https://github.com/ThomasJClark/elden-ring-weapon-calculator/blob/6ba14f502/public/regulation-vanilla-v1.13.js"
+    }
+  },
+  {
+    "name": "robots.txt",
+    "path": "public/robots.txt",
+    "sha": "e9e57dc4d41b9b46e05112e9f45b7ea6ac0ba15e",
+    "size": 67,
+    "url": "https://api.github.com/repos/ThomasJClark/elden-ring-weapon-calculator/contents/public/robots.txt?ref=6ba14f502",
+    "html_url": "https://github.com/ThomasJClark/elden-ring-weapon-calculator/blob/6ba14f502/public/robots.txt",
+    "git_url": "https://api.github.com/repos/ThomasJClark/elden-ring-weapon-calculator/git/blobs/e9e57dc4d41b9b46e05112e9f45b7ea6ac0ba15e",
+    "download_url": "https://raw.githubusercontent.com/ThomasJClark/elden-ring-weapon-calculator/6ba14f502/public/robots.txt",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/ThomasJClark/elden-ring-weapon-calculator/contents/public/robots.txt?ref=6ba14f502",
+      "git": "https://api.github.com/repos/ThomasJClark/elden-ring-weapon-calculator/git/blobs/e9e57dc4d41b9b46e05112e9f45b7ea6ac0ba15e",
+      "html": "https://github.com/ThomasJClark/elden-ring-weapon-calculator/blob/6ba14f502/public/robots.txt"
+    }
+  }
+]

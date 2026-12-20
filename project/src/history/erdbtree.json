@@ -1,0 +1,1156 @@
+{
+  "sha": "e2028a6e044b920a471388fb4e1c468b31b64350",
+  "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/trees/e2028a6e044b920a471388fb4e1c468b31b64350",
+  "tree": [
+    {
+      "path": ".github",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "17c0c0dacdb01dd80dced99814b222194b50b3f6",
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/trees/17c0c0dacdb01dd80dced99814b222194b50b3f6"
+    },
+    {
+      "path": ".github/workflows",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "c7f01994a4ae5da531fc6c28b6971fea00362c04",
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/trees/c7f01994a4ae5da531fc6c28b6971fea00362c04"
+    },
+    {
+      "path": ".github/workflows/release.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e00dec649a464e5ff65c0fca3cef1df4a0c4a77c",
+      "size": 4405,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/e00dec649a464e5ff65c0fca3cef1df4a0c4a77c"
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1051a2a031a0c324e21e51a6a2c6175a450f2d7e",
+      "size": 206,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/1051a2a031a0c324e21e51a6a2c6175a450f2d7e"
+    },
+    {
+      "path": "Dockerfile",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "71a0981a7f82c1c4f8b756407d8e086f11d5aca6",
+      "size": 318,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/71a0981a7f82c1c4f8b756407d8e086f11d5aca6"
+    },
+    {
+      "path": "Dockerfile_Api",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6633dc4855400f25c0bf2429eac4f4a51f5fe225",
+      "size": 176,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/6633dc4855400f25c0bf2429eac4f4a51f5fe225"
+    },
+    {
+      "path": "LICENSE",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "231ac8e40558f951692bf2729dc84b482612286c",
+      "size": 1073,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/231ac8e40558f951692bf2729dc84b482612286c"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1bf643c80bdf94f39e2779c2b5d01eb3b39d5405",
+      "size": 5826,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/1bf643c80bdf94f39e2779c2b5d01eb3b39d5405"
+    },
+    {
+      "path": "pyproject.toml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2ed3c6952762ddd7c58883115b8ad6837d4eee6f",
+      "size": 965,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/2ed3c6952762ddd7c58883115b8ad6837d4eee6f"
+    },
+    {
+      "path": "requirements.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0bee4b5cfd64e08d7fe7e12dbc490f4887217c9d",
+      "size": 169,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/0bee4b5cfd64e08d7fe7e12dbc490f4887217c9d"
+    },
+    {
+      "path": "src",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "15965c59ee9ef9125b364ea8cb712d0fda27f7ed",
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/trees/15965c59ee9ef9125b364ea8cb712d0fda27f7ed"
+    },
+    {
+      "path": "src/erdb",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "876e09e9a24f38140d42d06f70821b3397cd40d7",
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/trees/876e09e9a24f38140d42d06f70821b3397cd40d7"
+    },
+    {
+      "path": "src/erdb/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "89239e8c49d1a63dc2377019733eb933cabb1808",
+      "size": 61,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/89239e8c49d1a63dc2377019733eb933cabb1808"
+    },
+    {
+      "path": "src/erdb/__main__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "79ffac97fef2110a1d989d06297d33b65a38f5b9",
+      "size": 100,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/79ffac97fef2110a1d989d06297d33b65a38f5b9"
+    },
+    {
+      "path": "src/erdb/app_api",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "cb7b13917cfd8fc7ba6d642cb6db6d6fa09ebed8",
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/trees/cb7b13917cfd8fc7ba6d642cb6db6d6fa09ebed8"
+    },
+    {
+      "path": "src/erdb/app_api/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "src/erdb/app_api/common.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a9dd9a5442b49d9103444bbf50fa027131417a31",
+      "size": 2507,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/a9dd9a5442b49d9103444bbf50fa027131417a31"
+    },
+    {
+      "path": "src/erdb/app_api/endpoints.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7ae087c43b65dc1259dcbf9f98b213a58b357471",
+      "size": 3303,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/7ae087c43b65dc1259dcbf9f98b213a58b357471"
+    },
+    {
+      "path": "src/erdb/app_api/main.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "da4b7b64f17ed93cdadcc48c92a64088492a534f",
+      "size": 1760,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/da4b7b64f17ed93cdadcc48c92a64088492a534f"
+    },
+    {
+      "path": "src/erdb/app_wiki",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "19ce1d686f2077b98fe86360b4d01c89801563fb",
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/trees/19ce1d686f2077b98fe86360b4d01c89801563fb"
+    },
+    {
+      "path": "src/erdb/app_wiki/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "207a66903368244344dc6865214e2363d5ffae8e",
+      "size": 7174,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/207a66903368244344dc6865214e2363d5ffae8e"
+    },
+    {
+      "path": "src/erdb/data",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ec77eccf6fb2f7df11db52081e1d57c82da26adb",
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/trees/ec77eccf6fb2f7df11db52081e1d57c82da26adb"
+    },
+    {
+      "path": "src/erdb/data/contrib",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2aaff92130c4bdfbf7e813127f3833a4ac987872",
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/trees/2aaff92130c4bdfbf7e813127f3833a4ac987872"
+    },
+    {
+      "path": "src/erdb/data/contrib/Armament",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "475165602cd62f1fc13d8398ade3673c1ea89763",
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/trees/475165602cd62f1fc13d8398ade3673c1ea89763"
+    },
+    {
+      "path": "src/erdb/data/contrib/Armament/Lance.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cd75f5a1d115b30132c9a69a331e631f031f6ce4",
+      "size": 385,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/cd75f5a1d115b30132c9a69a331e631f031f6ce4"
+    },
+    {
+      "path": "src/erdb/data/contrib/Armor",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "364bfd3cd2dcfe4cc1686c6c293fff4525988041",
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/trees/364bfd3cd2dcfe4cc1686c6c293fff4525988041"
+    },
+    {
+      "path": "src/erdb/data/contrib/Armor/Albinauric Mask.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "47a049f05ef36848d70857db6a5a77a372d069e4",
+      "size": 405,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/47a049f05ef36848d70857db6a5a77a372d069e4"
+    },
+    {
+      "path": "src/erdb/data/contrib/AshOfWar",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2f03c86b49659999b00ba847f9f8822f310064f1",
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/trees/2f03c86b49659999b00ba847f9f8822f310064f1"
+    },
+    {
+      "path": "src/erdb/data/contrib/AshOfWar/Ash of War Lion's Claw.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3a423d8fe5ca7b8cdda14e22447e38417c935d49",
+      "size": 222,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/3a423d8fe5ca7b8cdda14e22447e38417c935d49"
+    },
+    {
+      "path": "src/erdb/data/contrib/SpiritAsh",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "33ef161d7af8651c8344c37a45adfb3458187c11",
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/trees/33ef161d7af8651c8344c37a45adfb3458187c11"
+    },
+    {
+      "path": "src/erdb/data/contrib/SpiritAsh/Black Knife Tiche.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "743dc913e5998fdf908c8cbb4c38d8ce1d6ffeb2",
+      "size": 552,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/743dc913e5998fdf908c8cbb4c38d8ce1d6ffeb2"
+    },
+    {
+      "path": "src/erdb/data/contrib/Talisman",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f3b3d2b99be58078ced2caacaead81cd8a035473",
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/trees/f3b3d2b99be58078ced2caacaead81cd8a035473"
+    },
+    {
+      "path": "src/erdb/data/contrib/Talisman/Radagon's Soreseal.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9a9b71b08850ee67505553f0f52b27c51d975755",
+      "size": 412,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/9a9b71b08850ee67505553f0f52b27c51d975755"
+    },
+    {
+      "path": "src/erdb/data/gamedata",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ba60fdc47f8d14d86af8c6251102e9808580683b",
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/trees/ba60fdc47f8d14d86af8c6251102e9808580683b"
+    },
+    {
+      "path": "src/erdb/data/gamedata/1.02.1.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d9c865cbd3d3bfa1663b83fe0634829fb24cbe3c",
+      "size": 713773,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/d9c865cbd3d3bfa1663b83fe0634829fb24cbe3c"
+    },
+    {
+      "path": "src/erdb/data/gamedata/1.02.2.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8ab5e8d34bdbdbff36c27d4052f117165bb6626d",
+      "size": 713773,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/8ab5e8d34bdbdbff36c27d4052f117165bb6626d"
+    },
+    {
+      "path": "src/erdb/data/gamedata/1.02.3.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8bf1d17cf12428956f0146706cae7dd8a09f6c6b",
+      "size": 713773,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/8bf1d17cf12428956f0146706cae7dd8a09f6c6b"
+    },
+    {
+      "path": "src/erdb/data/gamedata/1.03.1.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d02146c73dea915d8547a8ec0cccaa811d9c8a3d",
+      "size": 716120,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/d02146c73dea915d8547a8ec0cccaa811d9c8a3d"
+    },
+    {
+      "path": "src/erdb/data/gamedata/1.03.2.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0452f981a0c5748dda1bf709341906cde416fbcc",
+      "size": 716118,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/0452f981a0c5748dda1bf709341906cde416fbcc"
+    },
+    {
+      "path": "src/erdb/data/gamedata/1.03.3.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a00148463aeaad56d1339b2d4eb10b7811af18cc",
+      "size": 716118,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/a00148463aeaad56d1339b2d4eb10b7811af18cc"
+    },
+    {
+      "path": "src/erdb/data/gamedata/1.04.1.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8f665dd9d8c5f235445d939c1462a3ba3a45c423",
+      "size": 716772,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/8f665dd9d8c5f235445d939c1462a3ba3a45c423"
+    },
+    {
+      "path": "src/erdb/data/gamedata/1.04.2.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "09d5f378356a6bd300953567c3e2eeb7169691c3",
+      "size": 716742,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/09d5f378356a6bd300953567c3e2eeb7169691c3"
+    },
+    {
+      "path": "src/erdb/data/gamedata/1.05.0.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d225e012c5b283e5cbae81e992535a9147ef636f",
+      "size": 716859,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/d225e012c5b283e5cbae81e992535a9147ef636f"
+    },
+    {
+      "path": "src/erdb/data/gamedata/1.06.0.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "340d0868a3ebb6be287107969c8e62739ff10954",
+      "size": 721187,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/340d0868a3ebb6be287107969c8e62739ff10954"
+    },
+    {
+      "path": "src/erdb/data/gamedata/1.07.0.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "128f881e808149334820507d1b5f16d955e48662",
+      "size": 721478,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/128f881e808149334820507d1b5f16d955e48662"
+    },
+    {
+      "path": "src/erdb/data/gamedata/1.07.1.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "47f744d076aeb782ea29b232b552b7a2b84c7fba",
+      "size": 721476,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/47f744d076aeb782ea29b232b552b7a2b84c7fba"
+    },
+    {
+      "path": "src/erdb/data/gamedata/1.08.0.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "38a83b9e3311f09e7a1a20ac82abd4cb1e26b59e",
+      "size": 722432,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/38a83b9e3311f09e7a1a20ac82abd4cb1e26b59e"
+    },
+    {
+      "path": "src/erdb/data/gamedata/1.08.1.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b1ac6640f8b3be071b62499701ebb1962dd0d0de",
+      "size": 722432,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/b1ac6640f8b3be071b62499701ebb1962dd0d0de"
+    },
+    {
+      "path": "src/erdb/data/gamedata/1.09.0.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cff642afec339581c7fc73e418a9a3de8721ec40",
+      "size": 722844,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/cff642afec339581c7fc73e418a9a3de8721ec40"
+    },
+    {
+      "path": "src/erdb/data/gamedata/1.10.0.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f97b5f688d0ffd31ca53566a90a96159907db55b",
+      "size": 723090,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/f97b5f688d0ffd31ca53566a90a96159907db55b"
+    },
+    {
+      "path": "src/erdb/data/gamedata/manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "62f6ad00be7620f6fed631b5b2e05c3f1fef8502",
+      "size": 10690,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/62f6ad00be7620f6fed631b5b2e05c3f1fef8502"
+    },
+    {
+      "path": "src/erdb/data/thirdparty",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "7c748ce9c272e72027aed0e2c5a34be176dca93f",
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/trees/7c748ce9c272e72027aed0e2c5a34be176dca93f"
+    },
+    {
+      "path": "src/erdb/data/thirdparty/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1dbc3e375e5685e65c7549e26db32f1308f9adba",
+      "size": 252,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/1dbc3e375e5685e65c7549e26db32f1308f9adba"
+    },
+    {
+      "path": "src/erdb/data/wiki",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "32d1e71f2295ea262b7e450187293f212dcd9d8e",
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/trees/32d1e71f2295ea262b7e450187293f212dcd9d8e"
+    },
+    {
+      "path": "src/erdb/data/wiki/scripts",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "991df838e8e6a5bcc561de68d623e0f3a9c1a317",
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/trees/991df838e8e6a5bcc561de68d623e0f3a9c1a317"
+    },
+    {
+      "path": "src/erdb/data/wiki/scripts/ar_calculator.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1da2d669033ff58db968e4032d02e2d8a4e4cd2b",
+      "size": 35100,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/1da2d669033ff58db968e4032d02e2d8a4e4cd2b"
+    },
+    {
+      "path": "src/erdb/data/wiki/templates",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "52c8a92ae5b8a67f35238ef1c6f5eb5c0d7a6cdb",
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/trees/52c8a92ae5b8a67f35238ef1c6f5eb5c0d7a6cdb"
+    },
+    {
+      "path": "src/erdb/data/wiki/templates/ar-calculator.html.jinja",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b4bf43906913931cd7292d192375385b1c34860e",
+      "size": 20845,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/b4bf43906913931cd7292d192375385b1c34860e"
+    },
+    {
+      "path": "src/erdb/data/wiki/templates/armaments-index.html.jinja",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dcaaca84841b80792f1ecbfd2b85d769a7338a71",
+      "size": 7453,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/dcaaca84841b80792f1ecbfd2b85d769a7338a71"
+    },
+    {
+      "path": "src/erdb/data/wiki/templates/armaments-single.html.jinja",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8a085720cadbdb4bb49629e89817872aa8d927ed",
+      "size": 26885,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/8a085720cadbdb4bb49629e89817872aa8d927ed"
+    },
+    {
+      "path": "src/erdb/effect_parser",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f8e674fd4d127fa349e1cdbac4d1f50b3e2c713d",
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/trees/f8e674fd4d127fa349e1cdbac4d1f50b3e2c713d"
+    },
+    {
+      "path": "src/erdb/effect_parser/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "521e2b030baf11aa3db797d0cbaafdc2e71f975c",
+      "size": 4715,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/521e2b030baf11aa3db797d0cbaafdc2e71f975c"
+    },
+    {
+      "path": "src/erdb/effect_parser/aggregator.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5174b1382f6c102c0839adfafbc0feeec1cf8b20",
+      "size": 4235,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/5174b1382f6c102c0839adfafbc0feeec1cf8b20"
+    },
+    {
+      "path": "src/erdb/effect_parser/attribute_fields.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2607126befc5dfcecaccd931de91784e3e1c0002",
+      "size": 17449,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/2607126befc5dfcecaccd931de91784e3e1c0002"
+    },
+    {
+      "path": "src/erdb/effect_parser/hardcoded.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "875bfd1d5e50362e0c1ed9c3c68dff657b2767f3",
+      "size": 6431,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/875bfd1d5e50362e0c1ed9c3c68dff657b2767f3"
+    },
+    {
+      "path": "src/erdb/effect_parser/parsers.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "830bdc5b17a1f73aeaa66ef6a2225966beec8cbf",
+      "size": 4416,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/830bdc5b17a1f73aeaa66ef6a2225966beec8cbf"
+    },
+    {
+      "path": "src/erdb/loaders",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "864d3560031c259e66535e899d785aa436feefa5",
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/trees/864d3560031c259e66535e899d785aa436feefa5"
+    },
+    {
+      "path": "src/erdb/loaders/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1af0b6ab1d4869e4281e0c6a6837ee4342533df2",
+      "size": 352,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/1af0b6ab1d4869e4281e0c6a6837ee4342533df2"
+    },
+    {
+      "path": "src/erdb/loaders/contrib.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "225a8cc16dfd45145af8591cd5d579ae1bff7bf6",
+      "size": 1180,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/225a8cc16dfd45145af8591cd5d579ae1bff7bf6"
+    },
+    {
+      "path": "src/erdb/loaders/params.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c75d31c144e04d8392066057eb877d2da5c8856b",
+      "size": 1482,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/c75d31c144e04d8392066057eb877d2da5c8856b"
+    },
+    {
+      "path": "src/erdb/main",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ac5d8b546128565da45dbbc985e8da45d012629d",
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/trees/ac5d8b546128565da45dbbc985e8da45d012629d"
+    },
+    {
+      "path": "src/erdb/main/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "src/erdb/main/app.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2e678bf0dd9a9c2d99f624afa24e734653fbe6f1",
+      "size": 6788,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/2e678bf0dd9a9c2d99f624afa24e734653fbe6f1"
+    },
+    {
+      "path": "src/erdb/main/args.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7dc134394a48933b8d5b58a34141d501d8c279e1",
+      "size": 18543,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/7dc134394a48933b8d5b58a34141d501d8c279e1"
+    },
+    {
+      "path": "src/erdb/main/cli.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "48337ecc856e9511b06eb513730db368c1954600",
+      "size": 204,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/48337ecc856e9511b06eb513730db368c1954600"
+    },
+    {
+      "path": "src/erdb/py.typed",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "src/erdb/shop",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "9f5f30244f531de7849f6280fbdf40d5a675a6ed",
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/trees/9f5f30244f531de7849f6280fbdf40d5a675a6ed"
+    },
+    {
+      "path": "src/erdb/shop/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "797ddba6d5317fa50eea2829a58b25743904a414",
+      "size": 889,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/797ddba6d5317fa50eea2829a58b25743904a414"
+    },
+    {
+      "path": "src/erdb/shop/shop_typing.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e2f3a3589e45a331b4d5a7813b6d8bf2643df4fe",
+      "size": 2614,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/e2f3a3589e45a331b4d5a7813b6d8bf2643df4fe"
+    },
+    {
+      "path": "src/erdb/table",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "24198df534ca9356cb22af927863a82ac5c85fcf",
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/trees/24198df534ca9356cb22af927863a82ac5c85fcf"
+    },
+    {
+      "path": "src/erdb/table/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a3bbed111eebe833e51891ae934fd25819664f97",
+      "size": 4477,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/a3bbed111eebe833e51891ae934fd25819664f97"
+    },
+    {
+      "path": "src/erdb/table/_common.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "87c95058e6c27822e00a073878e7df3e74824ac0",
+      "size": 4569,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/87c95058e6c27822e00a073878e7df3e74824ac0"
+    },
+    {
+      "path": "src/erdb/table/_retrievers.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a4d31e324e51da46b7b984a9a8a7688bff13e5c8",
+      "size": 2189,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/a4d31e324e51da46b7b984a9a8a7688bff13e5c8"
+    },
+    {
+      "path": "src/erdb/table/ammo.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "51493b8faa460003fd13a5c26f3647f3d5fc0792",
+      "size": 2362,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/51493b8faa460003fd13a5c26f3647f3d5fc0792"
+    },
+    {
+      "path": "src/erdb/table/armaments.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "df254cf89cbedd69a3a7410d7bdeac4afb397cf9",
+      "size": 9576,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/df254cf89cbedd69a3a7410d7bdeac4afb397cf9"
+    },
+    {
+      "path": "src/erdb/table/armor.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e846ad15b53cb64e906b970ef21ec23d871957b5",
+      "size": 3800,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/e846ad15b53cb64e906b970ef21ec23d871957b5"
+    },
+    {
+      "path": "src/erdb/table/ashes_of_war.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e6bda89536f82f31eaf439b79754e71999938c8a",
+      "size": 1523,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/e6bda89536f82f31eaf439b79754e71999938c8a"
+    },
+    {
+      "path": "src/erdb/table/bolstering_materials.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5dd57974de4e46a01edfdb196fb263f1fa50d826",
+      "size": 1231,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/5dd57974de4e46a01edfdb196fb263f1fa50d826"
+    },
+    {
+      "path": "src/erdb/table/correction_attack.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6ef7506fac6000f7e2dea33e084d772766342935",
+      "size": 2100,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/6ef7506fac6000f7e2dea33e084d772766342935"
+    },
+    {
+      "path": "src/erdb/table/correction_graph.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7c1b3a21b829b52634a30a29987cd770d61b35b3",
+      "size": 3042,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/7c1b3a21b829b52634a30a29987cd770d61b35b3"
+    },
+    {
+      "path": "src/erdb/table/crafting_materials.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ccd1c185db6fb9321d9eb737b4aa0a41f381d7a4",
+      "size": 2192,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/ccd1c185db6fb9321d9eb737b4aa0a41f381d7a4"
+    },
+    {
+      "path": "src/erdb/table/gestures.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8c5f62f9e586f9cd4c3d2e6fae83ddbf1ad3b8a5",
+      "size": 1058,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/8c5f62f9e586f9cd4c3d2e6fae83ddbf1ad3b8a5"
+    },
+    {
+      "path": "src/erdb/table/info.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7699b3e1886a934a1d76a2ae3c1749024f383095",
+      "size": 1175,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/7699b3e1886a934a1d76a2ae3c1749024f383095"
+    },
+    {
+      "path": "src/erdb/table/keys.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dd14abacfc478b8bb716d3b5608efb1f78e9603d",
+      "size": 1402,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/dd14abacfc478b8bb716d3b5608efb1f78e9603d"
+    },
+    {
+      "path": "src/erdb/table/reinforcements.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f491c58560fde8a1aeaba7908efbf81c4d189c10",
+      "size": 3108,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/f491c58560fde8a1aeaba7908efbf81c4d189c10"
+    },
+    {
+      "path": "src/erdb/table/shop.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "43762162ea5e46c02b4863f576f0740aa483fe1f",
+      "size": 1424,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/43762162ea5e46c02b4863f576f0740aa483fe1f"
+    },
+    {
+      "path": "src/erdb/table/spells.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "173cfbcc52eef400cbba3017bc6491b82420cd0d",
+      "size": 2945,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/173cfbcc52eef400cbba3017bc6491b82420cd0d"
+    },
+    {
+      "path": "src/erdb/table/spirit_ashes.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e3a9f53be80b55ed735026a11896d89dfe3cc3f6",
+      "size": 2485,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/e3a9f53be80b55ed735026a11896d89dfe3cc3f6"
+    },
+    {
+      "path": "src/erdb/table/talismans.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "57711cbce2bc48af1b817c8282750b6422f1fa7a",
+      "size": 1917,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/57711cbce2bc48af1b817c8282750b6422f1fa7a"
+    },
+    {
+      "path": "src/erdb/table/tools.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b3855a4d144ed40e53bf000770477bd0ea75df67",
+      "size": 2408,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/b3855a4d144ed40e53bf000770477bd0ea75df67"
+    },
+    {
+      "path": "src/erdb/typing",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "59c2fd1b998e40bde2a69ea8c05d45fd9eae192b",
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/trees/59c2fd1b998e40bde2a69ea8c05d45fd9eae192b"
+    },
+    {
+      "path": "src/erdb/typing/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "src/erdb/typing/api_version.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ca7f235d0ad1ff5ed44928aae6ff5f99120bd462",
+      "size": 67,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/ca7f235d0ad1ff5ed44928aae6ff5f99120bd462"
+    },
+    {
+      "path": "src/erdb/typing/categories.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "657b2647c06161db14b0433c73aa57419ceb3147",
+      "size": 9588,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/657b2647c06161db14b0433c73aa57419ceb3147"
+    },
+    {
+      "path": "src/erdb/typing/effects.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5be534130e62d7d00b384ea455ef294b40358fd3",
+      "size": 7286,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/5be534130e62d7d00b384ea455ef294b40358fd3"
+    },
+    {
+      "path": "src/erdb/typing/enums.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fa1a99754be436ed571b001fadd8745f809e3f33",
+      "size": 52576,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/fa1a99754be436ed571b001fadd8745f809e3f33"
+    },
+    {
+      "path": "src/erdb/typing/game_version.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f175929a4a49bfb083152a0f88711bcba567701c",
+      "size": 4341,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/f175929a4a49bfb083152a0f88711bcba567701c"
+    },
+    {
+      "path": "src/erdb/typing/models",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "82f41f4c1e2c51cd6397177f09242f9236edd358",
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/trees/82f41f4c1e2c51cd6397177f09242f9236edd358"
+    },
+    {
+      "path": "src/erdb/typing/models/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1fd43d45d20f97df718cdcffcfd31c28f4a67063",
+      "size": 392,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/1fd43d45d20f97df718cdcffcfd31c28f4a67063"
+    },
+    {
+      "path": "src/erdb/typing/models/ammo.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d6d7c7f327b4a9f663602afc77b821982b825161",
+      "size": 925,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/d6d7c7f327b4a9f663602afc77b821982b825161"
+    },
+    {
+      "path": "src/erdb/typing/models/armament.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c139eb3e0b31677a99953a49e9fbe1c21d7ce3f0",
+      "size": 7300,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/c139eb3e0b31677a99953a49e9fbe1c21d7ce3f0"
+    },
+    {
+      "path": "src/erdb/typing/models/armor.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d147aaadb9fed525c05af537331eb03bc3158cac",
+      "size": 1880,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/d147aaadb9fed525c05af537331eb03bc3158cac"
+    },
+    {
+      "path": "src/erdb/typing/models/ash_of_war.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4433f20330e29ca9ffcf7f37beeef01f0ff68ae7",
+      "size": 1191,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/4433f20330e29ca9ffcf7f37beeef01f0ff68ae7"
+    },
+    {
+      "path": "src/erdb/typing/models/bolstering_material.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c490dbba1dc4a357eb7bc12f05d8272a48ed3340",
+      "size": 470,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/c490dbba1dc4a357eb7bc12f05d8272a48ed3340"
+    },
+    {
+      "path": "src/erdb/typing/models/common.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8d98b8b2396f38305a2c1341ebbd558299aea33c",
+      "size": 655,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/8d98b8b2396f38305a2c1341ebbd558299aea33c"
+    },
+    {
+      "path": "src/erdb/typing/models/correction_attack.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ddf0f648ffa4f46689d71d48a0df63362b5d207a",
+      "size": 2088,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/ddf0f648ffa4f46689d71d48a0df63362b5d207a"
+    },
+    {
+      "path": "src/erdb/typing/models/correction_graph.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2c27255db567f7e3a3745eb28be0700dc6f5669a",
+      "size": 368,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/2c27255db567f7e3a3745eb28be0700dc6f5669a"
+    },
+    {
+      "path": "src/erdb/typing/models/crafting_material.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "850784233f9296cef1b919bd1873532b662d11c5",
+      "size": 985,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/850784233f9296cef1b919bd1873532b662d11c5"
+    },
+    {
+      "path": "src/erdb/typing/models/effect.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "27601166a9e0c1ae16ba1d8d3232199fb5b18044",
+      "size": 1730,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/27601166a9e0c1ae16ba1d8d3232199fb5b18044"
+    },
+    {
+      "path": "src/erdb/typing/models/gesture.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f07c8ac32110bd36697f23c8d05e6d2dc9828398",
+      "size": 188,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/f07c8ac32110bd36697f23c8d05e6d2dc9828398"
+    },
+    {
+      "path": "src/erdb/typing/models/info.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cb98c7555d1067686b440b6fd354db7e4e0d97b6",
+      "size": 394,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/cb98c7555d1067686b440b6fd354db7e4e0d97b6"
+    },
+    {
+      "path": "src/erdb/typing/models/item.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b2ddfc5b478885a6c9b34c13a1d0908a910f50a2",
+      "size": 3108,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/b2ddfc5b478885a6c9b34c13a1d0908a910f50a2"
+    },
+    {
+      "path": "src/erdb/typing/models/key.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "355973aacb4940bf5945e5f700a2601d1a1fd9bf",
+      "size": 385,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/355973aacb4940bf5945e5f700a2601d1a1fd9bf"
+    },
+    {
+      "path": "src/erdb/typing/models/location.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3721e355fb572af6bc4dd5232c25c989a8caebdf",
+      "size": 2546,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/3721e355fb572af6bc4dd5232c25c989a8caebdf"
+    },
+    {
+      "path": "src/erdb/typing/models/reinforcement.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "34a32eabf5ffcec27537e090ceb9848d0eb29b0f",
+      "size": 1685,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/34a32eabf5ffcec27537e090ceb9848d0eb29b0f"
+    },
+    {
+      "path": "src/erdb/typing/models/shop.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "051d6c5b0907572bbff62bc45ed56fa2cafbb7b0",
+      "size": 398,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/051d6c5b0907572bbff62bc45ed56fa2cafbb7b0"
+    },
+    {
+      "path": "src/erdb/typing/models/spells.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f717f7b3f3a2a5148d87be08c045752b0ab5a2b2",
+      "size": 2157,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/f717f7b3f3a2a5148d87be08c045752b0ab5a2b2"
+    },
+    {
+      "path": "src/erdb/typing/models/spirit_ash.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b6b477932f091708101dd111f1ac81ed196cb644",
+      "size": 1751,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/b6b477932f091708101dd111f1ac81ed196cb644"
+    },
+    {
+      "path": "src/erdb/typing/models/talisman.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9c33080d1ff22cb75f2f5de1e5b982f076bc06eb",
+      "size": 755,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/9c33080d1ff22cb75f2f5de1e5b982f076bc06eb"
+    },
+    {
+      "path": "src/erdb/typing/models/tool.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "085be456358a513e18826964a9bbb48d701806f6",
+      "size": 1383,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/085be456358a513e18826964a9bbb48d701806f6"
+    },
+    {
+      "path": "src/erdb/typing/params.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e1fbc24ec9f22cfe037ed86ae0b4d92a95166da6",
+      "size": 2401,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/e1fbc24ec9f22cfe037ed86ae0b4d92a95166da6"
+    },
+    {
+      "path": "src/erdb/typing/sp_effect.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7f6877d2a0c159e74db6be24835ada03a7a7458c",
+      "size": 93660,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/7f6877d2a0c159e74db6be24835ada03a7a7458c"
+    },
+    {
+      "path": "src/erdb/utils",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "5e64c75a0884a91af4833b52a572282c1a9ffe9f",
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/trees/5e64c75a0884a91af4833b52a572282c1a9ffe9f"
+    },
+    {
+      "path": "src/erdb/utils/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "src/erdb/utils/attack_power.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a4b59f50fb17b14d6a3592020bbc999d5913a3bc",
+      "size": 8552,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/a4b59f50fb17b14d6a3592020bbc999d5913a3bc"
+    },
+    {
+      "path": "src/erdb/utils/changelog.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4fd4b65f9fd5416df21d2bfc3ae292c5aa219a2a",
+      "size": 8389,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/4fd4b65f9fd5416df21d2bfc3ae292c5aa219a2a"
+    },
+    {
+      "path": "src/erdb/utils/cloudflare_images_client.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "14b73bceb3e7a07b26a9462df3b151585d7b096e",
+      "size": 948,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/14b73bceb3e7a07b26a9462df3b151585d7b096e"
+    },
+    {
+      "path": "src/erdb/utils/common.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e09e081f244537653bc07577911598bd379b9c23",
+      "size": 3315,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/e09e081f244537653bc07577911598bd379b9c23"
+    },
+    {
+      "path": "src/erdb/utils/fetch_attack_power_data.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "263431e59fd2ef76caa22e9b596173494bb75d13",
+      "size": 8406,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/263431e59fd2ef76caa22e9b596173494bb75d13"
+    },
+    {
+      "path": "src/erdb/utils/find_used_effects.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "42442420a616b9c4f5f7d4df56450e6e87644973",
+      "size": 2445,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/42442420a616b9c4f5f7d4df56450e6e87644973"
+    },
+    {
+      "path": "src/erdb/utils/find_valid_values.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5091ded8bed5688906c50fd4659cddd478831bfc",
+      "size": 2136,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/5091ded8bed5688906c50fd4659cddd478831bfc"
+    },
+    {
+      "path": "src/erdb/utils/sourcer.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c071671140c2d10f4e1c51e144624cef32b0e19e",
+      "size": 17800,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/c071671140c2d10f4e1c51e144624cef32b0e19e"
+    },
+    {
+      "path": "tests",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "04ef0dbfa01810797f91d0527cea1054df03ba41",
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/trees/04ef0dbfa01810797f91d0527cea1054df03ba41"
+    },
+    {
+      "path": "tests/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "tests/attack_power_test.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "03192c0916918746b3681de23bc091cd633ec993",
+      "size": 2482,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/03192c0916918746b3681de23bc091cd633ec993"
+    },
+    {
+      "path": "tests/common_test.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "46605a86f796907962be3f2f119c54df7c4a0f5a",
+      "size": 1812,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/46605a86f796907962be3f2f119c54df7c4a0f5a"
+    },
+    {
+      "path": "tests/game_version_test.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9e2773864b13a841cd5122eb6f34899da94a98d9",
+      "size": 3555,
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/git/blobs/9e2773864b13a841cd5122eb6f34899da94a98d9"
+    }
+  ],
+  "truncated": false
+}

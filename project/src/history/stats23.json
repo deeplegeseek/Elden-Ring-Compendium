@@ -1,0 +1,481 @@
+{
+  "sha": "fceeabd84513c763dcb7d3c8208a5343d0d07c1e",
+  "url": "https://api.github.com/repos/dimitrijejankov/er-stats/git/trees/fceeabd84513c763dcb7d3c8208a5343d0d07c1e",
+  "tree": [
+    {
+      "path": "AshesOfWar.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3e8cbf158d8770553e1bb4499c2151fef2667ef1",
+      "size": 5204,
+      "url": "https://api.github.com/repos/dimitrijejankov/er-stats/git/blobs/3e8cbf158d8770553e1bb4499c2151fef2667ef1"
+    },
+    {
+      "path": "AttackRating.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "36e390d13b9b72f7f1785a9a021b4926f3bfcbf8",
+      "size": 5778,
+      "url": "https://api.github.com/repos/dimitrijejankov/er-stats/git/blobs/36e390d13b9b72f7f1785a9a021b4926f3bfcbf8"
+    },
+    {
+      "path": "CalculatingDamage.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0e611e8e205e3502c2ad61e5483c241883dc6b9b",
+      "size": 3096,
+      "url": "https://api.github.com/repos/dimitrijejankov/er-stats/git/blobs/0e611e8e205e3502c2ad61e5483c241883dc6b9b"
+    },
+    {
+      "path": "ConsumableAttackValues.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f617a61857561bca4da97627310e20e4a9360e5b",
+      "size": 4801,
+      "url": "https://api.github.com/repos/dimitrijejankov/er-stats/git/blobs/f617a61857561bca4da97627310e20e4a9360e5b"
+    },
+    {
+      "path": "Defense",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ca739190493856a11f393e65a4f2990681994305",
+      "url": "https://api.github.com/repos/dimitrijejankov/er-stats/git/trees/ca739190493856a11f393e65a4f2990681994305"
+    },
+    {
+      "path": "Defense/FireDefense.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6aed1a15c032040a3c40d3de1dc45e084979c20d",
+      "size": 968,
+      "url": "https://api.github.com/repos/dimitrijejankov/er-stats/git/blobs/6aed1a15c032040a3c40d3de1dc45e084979c20d"
+    },
+    {
+      "path": "Defense/Focus.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c8c83fd37e460ad53fad1ae884ecf64a32496c39",
+      "size": 751,
+      "url": "https://api.github.com/repos/dimitrijejankov/er-stats/git/blobs/c8c83fd37e460ad53fad1ae884ecf64a32496c39"
+    },
+    {
+      "path": "Defense/HolyDefense.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0d154fa5ec8012a9f0b0829807ce05cd8d356812",
+      "size": 853,
+      "url": "https://api.github.com/repos/dimitrijejankov/er-stats/git/blobs/0d154fa5ec8012a9f0b0829807ce05cd8d356812"
+    },
+    {
+      "path": "Defense/Immunity.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1c066319cb2e98c8162df7e223266882d800eb34",
+      "size": 895,
+      "url": "https://api.github.com/repos/dimitrijejankov/er-stats/git/blobs/1c066319cb2e98c8162df7e223266882d800eb34"
+    },
+    {
+      "path": "Defense/LightningDefense.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "496b8bfa0490e5777ea2cee1d61b3e0596e36b9c",
+      "size": 1310,
+      "url": "https://api.github.com/repos/dimitrijejankov/er-stats/git/blobs/496b8bfa0490e5777ea2cee1d61b3e0596e36b9c"
+    },
+    {
+      "path": "Defense/MagicDefense.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a5e57f9972a6e157a89e0db784b9fa918401b6a1",
+      "size": 872,
+      "url": "https://api.github.com/repos/dimitrijejankov/er-stats/git/blobs/a5e57f9972a6e157a89e0db784b9fa918401b6a1"
+    },
+    {
+      "path": "Defense/PhysicalDefense.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "24987023fe4675877b9abbf1024662ead94d19fb",
+      "size": 1073,
+      "url": "https://api.github.com/repos/dimitrijejankov/er-stats/git/blobs/24987023fe4675877b9abbf1024662ead94d19fb"
+    },
+    {
+      "path": "Defense/Robustness.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "60d623fdd34b90b10675f0a699ffea0a6d9f1b51",
+      "size": 804,
+      "url": "https://api.github.com/repos/dimitrijejankov/er-stats/git/blobs/60d623fdd34b90b10675f0a699ffea0a6d9f1b51"
+    },
+    {
+      "path": "Defense/VSPierceDefense.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a8881be288e2f9bd0fa5bfa93d19d70096813560",
+      "size": 220,
+      "url": "https://api.github.com/repos/dimitrijejankov/er-stats/git/blobs/a8881be288e2f9bd0fa5bfa93d19d70096813560"
+    },
+    {
+      "path": "Defense/VSSlashDefense.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b53e652f747fb8b3306cc3dc53991ebdcb566571",
+      "size": 219,
+      "url": "https://api.github.com/repos/dimitrijejankov/er-stats/git/blobs/b53e652f747fb8b3306cc3dc53991ebdcb566571"
+    },
+    {
+      "path": "Defense/VSStrikeDefense.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "58b67d3b36e9e3ca180966008908dded3d9cfd0b",
+      "size": 503,
+      "url": "https://api.github.com/repos/dimitrijejankov/er-stats/git/blobs/58b67d3b36e9e3ca180966008908dded3d9cfd0b"
+    },
+    {
+      "path": "Defense/Vitality.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "22f34d603b1ad0b65c06e02114f04b684c64b05a",
+      "size": 725,
+      "url": "https://api.github.com/repos/dimitrijejankov/er-stats/git/blobs/22f34d603b1ad0b65c06e02114f04b684c64b05a"
+    },
+    {
+      "path": "Equipment",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "5a8c1cddc3a099c1f847d64f2049fbfbdc2ce3f9",
+      "url": "https://api.github.com/repos/dimitrijejankov/er-stats/git/trees/5a8c1cddc3a099c1f847d64f2049fbfbdc2ce3f9"
+    },
+    {
+      "path": "Equipment/FireDamageNegation.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "284a0ce8343d03d9d38dcd751cf1e55764d220f9",
+      "size": 550,
+      "url": "https://api.github.com/repos/dimitrijejankov/er-stats/git/blobs/284a0ce8343d03d9d38dcd751cf1e55764d220f9"
+    },
+    {
+      "path": "Equipment/HolyDamageNegation.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2ea194376ab5316e66634cae067831e5e34a5fe5",
+      "size": 298,
+      "url": "https://api.github.com/repos/dimitrijejankov/er-stats/git/blobs/2ea194376ab5316e66634cae067831e5e34a5fe5"
+    },
+    {
+      "path": "Equipment/LightningDamageNegation.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "038cd28b66071288f68d967433e474b9fb1fa6b8",
+      "size": 318,
+      "url": "https://api.github.com/repos/dimitrijejankov/er-stats/git/blobs/038cd28b66071288f68d967433e474b9fb1fa6b8"
+    },
+    {
+      "path": "Equipment/MagicDamageNegation.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "97032fd8d93e89a428d3bf46bafcbcd4edafcc6b",
+      "size": 302,
+      "url": "https://api.github.com/repos/dimitrijejankov/er-stats/git/blobs/97032fd8d93e89a428d3bf46bafcbcd4edafcc6b"
+    },
+    {
+      "path": "Equipment/VSPierceDamageNegation.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b34bfbe07eaa3610b9a96058372c8bf40bb83a24",
+      "size": 322,
+      "url": "https://api.github.com/repos/dimitrijejankov/er-stats/git/blobs/b34bfbe07eaa3610b9a96058372c8bf40bb83a24"
+    },
+    {
+      "path": "Equipment/VSSlashDamageNegation.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "39d81630463dcac79dd66ce8615defc4f05a7daa",
+      "size": 320,
+      "url": "https://api.github.com/repos/dimitrijejankov/er-stats/git/blobs/39d81630463dcac79dd66ce8615defc4f05a7daa"
+    },
+    {
+      "path": "Equipment/VSStrikeDamageNegation.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6aa870f400a4cf74fa7bae9bee1d83831a28e456",
+      "size": 322,
+      "url": "https://api.github.com/repos/dimitrijejankov/er-stats/git/blobs/6aa870f400a4cf74fa7bae9bee1d83831a28e456"
+    },
+    {
+      "path": "Equipment/Weight.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7b9475c6dc810ed5898234918240687bb1a1ff41",
+      "size": 439,
+      "url": "https://api.github.com/repos/dimitrijejankov/er-stats/git/blobs/7b9475c6dc810ed5898234918240687bb1a1ff41"
+    },
+    {
+      "path": "General",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "9881c2857024bd970dfcccb7191544b8cf9ee99b",
+      "url": "https://api.github.com/repos/dimitrijejankov/er-stats/git/trees/9881c2857024bd970dfcccb7191544b8cf9ee99b"
+    },
+    {
+      "path": "General/Discovery.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "91696c861c3d0d0f7415a710b88b0b21db4b7c19",
+      "size": 405,
+      "url": "https://api.github.com/repos/dimitrijejankov/er-stats/git/blobs/91696c861c3d0d0f7415a710b88b0b21db4b7c19"
+    },
+    {
+      "path": "General/EquipLoad.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "94da25d0a7caad6827d79d4b46e65dc8c2b09c1c",
+      "size": 1032,
+      "url": "https://api.github.com/repos/dimitrijejankov/er-stats/git/blobs/94da25d0a7caad6827d79d4b46e65dc8c2b09c1c"
+    },
+    {
+      "path": "General/FP.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "442f6fafd23bc86f1873d598d620f4301f9e7814",
+      "size": 748,
+      "url": "https://api.github.com/repos/dimitrijejankov/er-stats/git/blobs/442f6fafd23bc86f1873d598d620f4301f9e7814"
+    },
+    {
+      "path": "General/HP.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c7ca4794e47a303c792ebb66e461b49359200e33",
+      "size": 992,
+      "url": "https://api.github.com/repos/dimitrijejankov/er-stats/git/blobs/c7ca4794e47a303c792ebb66e461b49359200e33"
+    },
+    {
+      "path": "General/MemorySlots.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4e725a67e64a8d11dfd5e159c94971eaef2cf770",
+      "size": 808,
+      "url": "https://api.github.com/repos/dimitrijejankov/er-stats/git/blobs/4e725a67e64a8d11dfd5e159c94971eaef2cf770"
+    },
+    {
+      "path": "General/Poise.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c50607cb20723b2a0fdfb93be46121021bdb0115",
+      "size": 3696,
+      "url": "https://api.github.com/repos/dimitrijejankov/er-stats/git/blobs/c50607cb20723b2a0fdfb93be46121021bdb0115"
+    },
+    {
+      "path": "General/Stamina.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a2f426b88a986ed779884d5f10a4cf2a739a1c4e",
+      "size": 2800,
+      "url": "https://api.github.com/repos/dimitrijejankov/er-stats/git/blobs/a2f426b88a986ed779884d5f10a4cf2a739a1c4e"
+    },
+    {
+      "path": "LevelRunes",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "eadcfce5f9df8d09e70275e711ed0ce0b54a65fe",
+      "url": "https://api.github.com/repos/dimitrijejankov/er-stats/git/trees/eadcfce5f9df8d09e70275e711ed0ce0b54a65fe"
+    },
+    {
+      "path": "LevelRunes/Level.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8cdfe94e37cfb8058da67f36b718d30d0017fa62",
+      "size": 2113,
+      "url": "https://api.github.com/repos/dimitrijejankov/er-stats/git/blobs/8cdfe94e37cfb8058da67f36b718d30d0017fa62"
+    },
+    {
+      "path": "LevelRunes/Runes.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "89f3e13b21535c1de0c11a7b7b14e6de87dec28e",
+      "size": 2031,
+      "url": "https://api.github.com/repos/dimitrijejankov/er-stats/git/blobs/89f3e13b21535c1de0c11a7b7b14e6de87dec28e"
+    },
+    {
+      "path": "MainAttributes",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2576e6e37aff8f87a756f75acc4122f779f06688",
+      "url": "https://api.github.com/repos/dimitrijejankov/er-stats/git/trees/2576e6e37aff8f87a756f75acc4122f779f06688"
+    },
+    {
+      "path": "MainAttributes/Arcane.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ff68ad54b2f0922a740ce0402a589e2a0d97b15d",
+      "size": 1655,
+      "url": "https://api.github.com/repos/dimitrijejankov/er-stats/git/blobs/ff68ad54b2f0922a740ce0402a589e2a0d97b15d"
+    },
+    {
+      "path": "MainAttributes/Dexterity.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "63d0be5c65d6474cf96d479ef5cff75e63ddb75d",
+      "size": 7559,
+      "url": "https://api.github.com/repos/dimitrijejankov/er-stats/git/blobs/63d0be5c65d6474cf96d479ef5cff75e63ddb75d"
+    },
+    {
+      "path": "MainAttributes/Endurance.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "de409c8a595f938daf3e27ccd7fcfccd9a7459b4",
+      "size": 2319,
+      "url": "https://api.github.com/repos/dimitrijejankov/er-stats/git/blobs/de409c8a595f938daf3e27ccd7fcfccd9a7459b4"
+    },
+    {
+      "path": "MainAttributes/Faith.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d60c69981c7ed5556ea3b5af277322b202226669",
+      "size": 1497,
+      "url": "https://api.github.com/repos/dimitrijejankov/er-stats/git/blobs/d60c69981c7ed5556ea3b5af277322b202226669"
+    },
+    {
+      "path": "MainAttributes/Intelligence.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bd833f36a4e9635705b99015b42d1165c1be9325",
+      "size": 2040,
+      "url": "https://api.github.com/repos/dimitrijejankov/er-stats/git/blobs/bd833f36a4e9635705b99015b42d1165c1be9325"
+    },
+    {
+      "path": "MainAttributes/Mind.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9f99164461ca9f4ea8240cd79faccdb4822717fa",
+      "size": 2277,
+      "url": "https://api.github.com/repos/dimitrijejankov/er-stats/git/blobs/9f99164461ca9f4ea8240cd79faccdb4822717fa"
+    },
+    {
+      "path": "MainAttributes/Strength.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "362ffc9706c8c7870a811c70de4658bfb37bc2a2",
+      "size": 954,
+      "url": "https://api.github.com/repos/dimitrijejankov/er-stats/git/blobs/362ffc9706c8c7870a811c70de4658bfb37bc2a2"
+    },
+    {
+      "path": "MainAttributes/Vigor.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "baf95b676103633f45b29c4046fed0cc38d3b0c2",
+      "size": 2628,
+      "url": "https://api.github.com/repos/dimitrijejankov/er-stats/git/blobs/baf95b676103633f45b29c4046fed0cc38d3b0c2"
+    },
+    {
+      "path": "MotionValues.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b501c380529cbeb02ba567bdb6e79708504b04cc",
+      "size": 8150,
+      "url": "https://api.github.com/repos/dimitrijejankov/er-stats/git/blobs/b501c380529cbeb02ba567bdb6e79708504b04cc"
+    },
+    {
+      "path": "Offensive",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ba80312955b2d4d231701f84ab8cc34ecae8aae4",
+      "url": "https://api.github.com/repos/dimitrijejankov/er-stats/git/trees/ba80312955b2d4d231701f84ab8cc34ecae8aae4"
+    },
+    {
+      "path": "Offensive/CriticalDamage.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e26fcf978d83c37716daf59b50d629fea789540b",
+      "size": 2808,
+      "url": "https://api.github.com/repos/dimitrijejankov/er-stats/git/blobs/e26fcf978d83c37716daf59b50d629fea789540b"
+    },
+    {
+      "path": "Offensive/FireDamage.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "74793641be5f5939ac6ceba6da312a22d077f5b8",
+      "size": 699,
+      "url": "https://api.github.com/repos/dimitrijejankov/er-stats/git/blobs/74793641be5f5939ac6ceba6da312a22d077f5b8"
+    },
+    {
+      "path": "Offensive/HolyDamage.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0c7eeeb937e1023eb8a8f90405574e4a07d382e1",
+      "size": 2028,
+      "url": "https://api.github.com/repos/dimitrijejankov/er-stats/git/blobs/0c7eeeb937e1023eb8a8f90405574e4a07d382e1"
+    },
+    {
+      "path": "Offensive/IncantScaling.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f7b76cf286d04d1c9c4c271bf76052d92a8db33a",
+      "size": 2707,
+      "url": "https://api.github.com/repos/dimitrijejankov/er-stats/git/blobs/f7b76cf286d04d1c9c4c271bf76052d92a8db33a"
+    },
+    {
+      "path": "Offensive/LightningDamage.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "49b109f3f83a4c69e320b4ef1731b7fe2f10aca4",
+      "size": 1335,
+      "url": "https://api.github.com/repos/dimitrijejankov/er-stats/git/blobs/49b109f3f83a4c69e320b4ef1731b7fe2f10aca4"
+    },
+    {
+      "path": "Offensive/MagicDamage.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fb82e81b10edaaa8aa2316647cb5559000f5d28e",
+      "size": 1081,
+      "url": "https://api.github.com/repos/dimitrijejankov/er-stats/git/blobs/fb82e81b10edaaa8aa2316647cb5559000f5d28e"
+    },
+    {
+      "path": "Offensive/SorceryScaling.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0a908a351f2f3901a97ddcbbd36d159dcbbec6c9",
+      "size": 1753,
+      "url": "https://api.github.com/repos/dimitrijejankov/er-stats/git/blobs/0a908a351f2f3901a97ddcbbd36d159dcbbec6c9"
+    },
+    {
+      "path": "Offensive/StandardDamage.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "46f40e18e54e33de5d2d9cdaac370aa5ba4edaeb",
+      "size": 724,
+      "url": "https://api.github.com/repos/dimitrijejankov/er-stats/git/blobs/46f40e18e54e33de5d2d9cdaac370aa5ba4edaeb"
+    },
+    {
+      "path": "SpellModifiers.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aef7c7bdc1855defb752f4c3dc367e89761fa94f",
+      "size": 16336,
+      "url": "https://api.github.com/repos/dimitrijejankov/er-stats/git/blobs/aef7c7bdc1855defb752f4c3dc367e89761fa94f"
+    },
+    {
+      "path": "Stats.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "992bf21d9e0739fba68344dbbfc3f70eb27676fc",
+      "size": 1774,
+      "url": "https://api.github.com/repos/dimitrijejankov/er-stats/git/blobs/992bf21d9e0739fba68344dbbfc3f70eb27676fc"
+    },
+    {
+      "path": "StatusBuffCompatibility.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6edaa7c3d2d6f729553cf0bd70394383a2b833aa",
+      "size": 677,
+      "url": "https://api.github.com/repos/dimitrijejankov/er-stats/git/blobs/6edaa7c3d2d6f729553cf0bd70394383a2b833aa"
+    },
+    {
+      "path": "StatusEffectValues.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9fbb0fcf1d6971cf0b3f25796d29be4084c02e3d",
+      "size": 4353,
+      "url": "https://api.github.com/repos/dimitrijejankov/er-stats/git/blobs/9fbb0fcf1d6971cf0b3f25796d29be4084c02e3d"
+    }
+  ],
+  "truncated": false
+}

@@ -1,0 +1,18 @@
+ folder=stage.with_name(stage.name+'-smoke');folder.mkdir()
+ def smoke(token):
+  for n,v in {'install.log':'install','uninstall.log':'uninstall','desktop.log':'3.15 installed site PASS '+token,'installed.log':'Clean profile smoke tests passed','remove.log':'Uninstall verified'}.items():
+   (folder/n).write_text(v,'utf8')
+  record=dict(installer=m['installer'],site=m['site'],suite=build.sha(build.root/'tests/installed.py'),result='PASS')
+  (folder/'acceptance.json').write_text(json.dumps(record),'utf8')
+  (folder/'acceptance47.json').write_text(json.dumps(build.receipt47(stage,m)),'utf8')
+ smoke('first');attach=lambda:build.attach47(stage,out)
+ attach();verify();smoke('second');reject(verify);attach();verify()
+ before=build.sha(stage/'manifest.json')
+ for case in ['tamper','failed','missing']:
+  path=folder/'desktop.log'
+  if case=='missing':path.unlink()
+  else:path.write_text('3.15 installed site PASS changed' if case=='tamper' else 'failed','utf8')
+  reject(attach)
+  assert build.sha(stage/'manifest.json')==before
+  smoke('second')
+ verify()

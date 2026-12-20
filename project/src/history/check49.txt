@@ -1,0 +1,31 @@
+ print(ev("""()=>{
+ const check=(v,k)=>{if(!v)throw Error(k)}
+ b=init();b.stats.fill(60);b.tal=['','','',''];b.time=0;b.sleep=false
+ Object.assign(F,{target:targets.findIndex(t=>+t.id===21300014),cycle:1,steps31:[],mode:'goods',goods44:'G2001710',contacts45:1,distance49:30,quick49:false,proc43:true,wake49:true,farSleep49:false})
+ delete F.whole44;delete F.more46;delete F.bullet45;go('fight')
+ const e=target(),z=structuredClone(draft31),shot=changes=>calculate31([{...z,...changes}],e)
+ const slow=shot({}),fast=shot({quick49:true}),far=shot({distance49:65}),miss=shot({distance49:110})
+ check(slow.hp>fast.hp&&slow.st===7&&slow.sp===24&&fast.st===4.9&&fast.sp===12,'charge')
+ check(far.hp===fast.hp&&far.st===7&&!miss.st&&!miss.hp&&miss.sp===24,'falloff')
+ check(!valid45({...z,quick49:1})&&!valid45({...z,distance49:151})&&valid45(z),'validate')
+ F.quick49=true;F.distance49=65;fight()
+ check(draft31.quick49&&draft31.distance49===65&&shot(draft31).hp<fast.hp,'draft')
+ F.steps31=[z,structuredClone(draft31)];fight();saveFight();validate32(snapshot32());F.steps31=[]
+ const rad=targets.find(x=>+x.id===52200089)
+ check(assignProc43(rad,2,6402,46134,0).unit===4563&&assignProc43(rad,3,1436100,46134,0).unit===3018,'Radahn')
+ F.whole44=false;check(assignProc43(rad,3,1436100,46134,0).unit===3028,'legacy flat')
+ F.goods44='G2000740';F.contacts45=15;b.tal[0]='A8160'
+ F.target=targets.findIndex(t=>t.res[4]>100&&t.res[4]<=400);fight()
+ const sleep={...draft31,gap:1},sequence=[sleep,{...z,gap:29},z],r=calculate31(sequence,target())
+ check(Math.abs(r.rows[1].hit-r.rows[2].hit*1.2)<2&&r.log[1][8].includes('6 s'),'period '+JSON.stringify(r.log))
+ F.farSleep49=true;const off=calculate31(sequence,target())
+ check(off.rows[1].hit===r.rows[2].hit,'far')
+ F.farSleep49=false
+ check(calculate31([{...sleep,contacts45:1},z],target()).rows[1].hit===off.rows[1].hit,'threshold')
+ b.sleep=true;check(calculate31(sequence,target()).rows[1].hit===r.rows[1].hit,'no double')
+ b.sleep=false;F.mode='weapon';setWeapon('W64520000');F.move='Backstab (Ground Stab, PvE) · Hit 1 only';fight()
+ check(draft31.move===F.move&&motion33(draft31)[6][1][0][0]===6400530&&calculate31([draft31],target()).hp>0,'partial critical')
+ check(Object.values(B.goods44).flatMap(g=>Object.values(g.graph)).filter(q=>q.shared49).length===127,'shared list')
+ return ['3.17 charge, distance, critical, talisman, wake, Radahn PASS',slow.hp,fast.hp]
+ }"""))
+

@@ -1,0 +1,44 @@
+﻿法环研习录 2.9　Windows 64 位离线安装版
+
+一、安装与启动
+适用于 Windows 10 / 11 x64。安装到当前用户目录即可，不需要管理员权限。
+请预留约 2 GB 可用空间，另保留安装包本身所需空间。
+从开始菜单打开“法环研习录”，等待默认浏览器打开。使用时请保持启动窗口运行。
+图鉴、配装、战斗模拟、敌人查询、攻略地图及存档查漏均内置运行环境。无需单独安装 Python。
+启动器只在本机 127.0.0.1 提供页面。个别 Wiki 和视频链接需要联网。
+
+二、存档查漏
+支持 Windows / Steam 原版 ER0000.sl2 或其备份。请待游戏保存完成后使用，推荐选副本。
+自动识别到多个存档时，请核对路径，选择自己要查的角色存档。
+若本地服务已启动，先停止服务，再更换存档并点击“存档查漏”。
+程序读取存档，不会改写存档。没有存档也能使用图鉴、模拟和攻略地图。
+内置 3,347 个固定拾取点。无独立标记的点位可能显示未知，不代表未拾取。
+战斗模拟中的“争议复核”会标出未确认机制及资料来源差异。
+
+三、可选更新
+仅在需要自行重新提取点位时，才需要本机游戏 Game 文件夹、64 位 Python 3.11 或 3.12（含 tkinter、pip）和 GitHub、PyPI 网络连接。提取需额外磁盘空间。
+已有的兼容点位库会优先使用。提取只更新点位，不会自动更新图鉴、战斗参数或高清底图。
+
+四、进度与卸载
+配装方案和手动进度保存在浏览器本地。更换浏览器、浏览器配置或本机端口可能显示另一份记录，清理浏览器数据前请导出进度。
+关闭启动器后，可以从 Windows 设置中的“已安装的应用”卸载。卸载不会清理游戏存档、浏览器数据或自行提取的用户数据。
+如已使用旧单文件版，请先关掉旧窗口。两种版本不要同时启动。
+
+五、资料和许可
+本程序为非官方玩家工具，与游戏发行商、开发商和资料站无隶属关系。
+地图、点位及页面资源源自 Fextralife 互动地图和本项目本地适配，游戏名称、文字及素材归原权利人所有。
+存档读取使用 egormagurin/EldenRingMap 的 er_save.py 与相关数据，固定提交 48f42e570ada1dd28717d7ce56aaeb92ee14521b。
+https://github.com/egormagurin/EldenRingMap
+参数与校对来源包括本机游戏规则 11730034、Smithbox、社区 Motion Values 表、Eldenpedia、Fextralife、Tom Clark 的 Elden Ring Weapon Calculator 等。
+Python 运行环境的许可见 resources\Python-LICENSE.txt。
+本安装包未做发行者数字签名。请从可信来源获取，并核对 SHA-256。第三方素材的再分发授权未核实，公开发布前请核对各自许可。
+
+2.9 数据核验位于战斗模拟，默认仅显示待核。模拟值不等于实机测量结果。
+
+2.9 在图鉴中增加数值筛选与大卢恩试算。点击顶部 English 切换网页。启动窗口单独切换。游戏内说明使用本机双语文本，部分社区原文、核查笔记与日志保留原语言。
+
+Elden Ring Compendium 2.9 · Windows x64
+Launch from Start. Keep the launcher open. Use English in the top bar of the compendium or the map. The launcher has a separate language control. No Python required for ordinary use. To scan loot, select a copy of ER0000.sl2. User progress is stored in the browser. Some community notes and diagnostics retain their source language. Figures marked partial or unverified are estimates. This build is unsigned.
+
+2.9 选单可输入名称或编号，点击带 ⓘ 的指标查看解释。战斗模拟可添加动作组合并在本机保存。出手韧性为参数核对结果，未实测。
+Search dropdowns by name or ID. Select ⓘ for help. Save sequences under Combat. Attack poise is parameter-based, not playtested.

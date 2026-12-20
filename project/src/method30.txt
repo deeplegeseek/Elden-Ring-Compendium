@@ -1,0 +1,20 @@
+    def toggle_language(self):
+        self.eng=not self.eng
+        self.langbtn.configure(text='简体中文' if self.eng else 'English')
+        self.root.title('Elden Ring Compendium 2.8' if self.eng else '法环研习录 2.8')
+        words={'法环研习录':'Elden Ring Compendium','游戏 Game 文件夹':'Game folder','存档或备份文件':'Save or backup','浏览…':'Browse…','更新存档点位库':'Refresh pickups','存档查漏':'Check save','打开研习录':'Open compendium','返回主页':'Home','停止本地服务':'Stop service','运行记录':'Activity log'}
+        for child,t in self.captions:
+            en=words.get(t,t)
+            if t.startswith(('启动后','内置图鉴')):en='Offline compendium, builds and maps. Select a save for loot checks. Use the language button on the web page separately.'
+            if t.startswith('白：'):en='White: uncollected. Green: collected. Gold: unknown. Only mapped fixed pickups are included.'
+            child.configure(text=en if self.eng else t)
+        if not self.eng and hasattr(self,'last_zh'):self.status.set(self.last_zh)
+
+    def translate_status(self):
+        t=self.status.get()
+        if self.eng and re.search('[一-龥]',t):
+            self.last_zh=t
+            self.status.set(('Local service: '+self.home_url+'book/   Keep this window open.') if self.home_url and t.startswith('主页') else ('Service stopped.' if '停止' in t else 'See activity log for details.' if any(v in t for v in ['失败','未找到']) else 'Checking local data…' if '正在' in t else 'Ready. Open the compendium or choose a save.'))
+        self.root.after(350,self.translate_status)
+
+

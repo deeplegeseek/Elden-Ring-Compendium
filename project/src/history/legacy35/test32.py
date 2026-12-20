@@ -1,0 +1,32 @@
+exec(open('../../work/dom30.py',encoding='utf-8-sig').read().split(' p.click')[0]+"""
+ ev=p.evaluate
+ errors=[]
+ p.on('pageerror',lambda e:errors.append(str(e)))
+ assert ev("b.weapon==='W11010000'&&compute(b).level===1&&!compute(b).lack.length&&selected===b.weapon")
+ ev("go('fight');add31();changeStep31(0,'stack32',2);chooseSpell('G4000');fight();add31();audit32()")
+ assert ev("auditList32.length===2884")
+ ev("document.getElementById('auditS32').value='branch';rows32()")
+ assert ev("auditList32.length===840")
+ ev("dlg.close();validate32(snapshot32())&&true")
+ print(ev("document.querySelector('.track32').textContent"))
+ ev("F.mode='weapon';F.phasePercent={'47200070_1':40};F.target=targets.findIndex(x=>+x.id===47210070);fight()")
+ print(ev("[target().hp,encounter29(target()).replace(/<[^>]+>/g,' ').slice(-92)]"))
+ assert ev("target().hp===8761 && encounter29(target()).includes('8761 HP')")
+ ev("go('build');plans.push({name:'test',b:structuredClone(b)});go('plans')")
+ print(ev("app.innerText.slice(-115)"))
+ assert ev("validate32(snapshot32())&&true")
+ ev("go('book');lo32='4';field32='weight';list()")
+ print(ev("document.getElementById('count').textContent"))
+ ev("lo32='';term='回血';list()")
+ print(ev("document.getElementById('count').textContent"))
+ ev("term='';go('fight')")
+ box=p.locator('#target32 + span input');box.click();box.fill('Margit');box.press('Enter')
+ print(ev("target().n"))
+ assert ev("target().n.includes('Margit')")
+ ev("go('book');show('W3000000');go('build');go('fight')")
+ p.click('#lang30');p.wait_for_selector('#target32',state='attached')
+ ev("go('book');go('fight');validate32(snapshot32())&&true")
+ print(errors);assert not errors
+ br.close()
+""")
+

@@ -1,0 +1,37 @@
+ print(ev("""()=>{
+  const check=(v,k)=>{if(!v)throw Error(k)}
+  b=init();b.spares=Array(5).fill('');b.stats.fill(60)
+  Object.assign(F,{target:targets.findIndex(t=>+t.id===21300014),cycle:1,steps31:[],mode:'goods',goods44:'G300',contacts45:1,proc43:false,whole44:false,last45:false,carry46:false,resetShared47:false,autoBars34:true})
+  delete F.bullet45;delete F.more46;go('fight')
+  const e=target(),row=id=>({...draft31,goods44:'G'+id,bullet45:B.goods44['G'+id].bullet,contacts45:1,more46:{}})
+  for(const [id,j,total] of [[300,0,1],[3010,1,7],[3011,1,14],[320,1,48],[3510,0,20],[2003180,0,13],[2003200,0,5]]){
+   const g=B.goods44['G'+id],counts=[g,...g.alts].map(x=>branches47(g,x).reduce((n,r)=>n+r.count,0))
+   check(counts[j]===total,id+' '+counts)
+  }
+  for(const [id,n] of [[3580,15],[3580,35],[490,10],[600,10],[2000600,11],[3000,13]]){
+   F.goods44='G'+id;delete F.bullet45;fight()
+   check(app.textContent.includes('×'+n),'window '+id+' '+n)
+  }
+  F.goods44='G300';delete F.bullet45;fight()
+  for(const [id,k] of [[45000010,1.5],[45102030,1.2]]){
+   F.target=targets.findIndex(y=>+y.id===id);fight();const x=target(),hit=t=>throw44(b,t,'G2001710').hp
+   check(x.harpoon47===k&&Math.abs(hit(x)-k*hit({...x,harpoon47:1}))<2,'dragon '+[id,x.harpoon47,hit(x),hit({...x,harpoon47:1})])
+  }
+  const seq=[row(2000380),row(300)],boss={...targets.find(x=>+x.id===21200056),hp:2,bless:1,res:e.res}
+  const oil=x=>calculate31(seq,x).oilBonus
+  check(!oil(boss),'new bar reset');F.carry46=true;check(oil(boss)>0,'new bar carry')
+  for(const [id,next] of B.rules34.shared){
+   const x={...e,id,maximum:500,hp:500,boundary34:.998}
+   F.resetShared47=false;check(oil(x)>0,'shared carry '+id)
+   F.resetShared47=true;check(!oil(x),'shared reset '+id+' '+calculate31(seq,x).active.id)
+  }
+  F.mode='weapon';setWeapon('W23100000');pick41('@0');F.lack25=1039;fight();scenario[0]=1;fight()
+  check(draft31.low33&&fp33(draft31)==null&&!app.textContent.includes('FP L2 3'),'low fp')
+  setWeapon('W2240000');b.ash='J60000';pick41('@0');F.buff41=true;fight();F.steps31=[structuredClone(draft31)];fight()
+  check(app.querySelectorAll('input[onchange*="F.last45="]').length===1,'duplicate control')
+  return ['3.15 branches, contacts, dragon, phase oil, FP, UI PASS']
+ }"""))
+
+
+
+

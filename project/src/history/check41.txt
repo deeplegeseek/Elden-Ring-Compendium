@@ -1,0 +1,62 @@
+ print(ev("""()=>{
+  const check=(v,m)=>{if(!v)throw Error(m)},old=structuredClone(b),oldF=structuredClone(F)
+  b=init();b.spares=Array(5).fill('');b.stats.fill(60);b.two=false;F.mode='weapon';F.steps31=[];F.cycle=1
+  const e=target(),step=k=>{F.mode='weapon';F.move=k;fight();check(draft31?.move===k,k);return structuredClone(draft31)}
+  assign39('L',bare39('W30000000'))
+  const a=step('Left · Parry'),g=step('Guard Counter'),c=step('1h Crouch R1'),r=step('Riposte')
+  check(calculate31([a,g,c,r],e).rows[0].hit===0,'parry')
+  const hit=s=>calculate31([s],e).hp,j=step('Jumping R2'),h=step('Charged R2 1'),base=[hit(j),hit(h),hit(r)]
+  b.tal[0]='A2180';check(hit(j)>base[0]&&hit(h)===base[1],'claw')
+  b.tal[0]='A2130';check(hit(j)===base[0]&&hit(h)>base[1],'axe')
+  b.tal[0]='A2090';check(hit(r)>base[2]&&hit(j)===base[0],'critical')
+  b.tal[0]='';check(hit({...j,state41:'stagger',factor41:2})>=base[0]*2,'stagger')
+  b.ash='J60700';pick41('@0');F.buff41=true;fight()
+  check(draft31?.buff41,'cragblade')
+  const u=structuredClone(draft31),v=step('R1 1'),z=calculate31([u,v],e),y=calculate31([v],e)
+  check(z.rows[1].hit>y.hp&&z.st>y.st&&calculate31([{...u,gap:60},v],e).rows[1].hit===y.hp,'duration '+JSON.stringify(z.rows))
+  assign39('L',{...bare39('W1030000'),ash:'J20100'})
+  pick41('@1');F.buff41=true;fight()
+  check(draft31?.side41==='L'&&draft31.weapon==='W1030000'&&b.weapon==='W11010000','left skill')
+  const w=structuredClone(draft31),l=step('Left · Offhand L1 1'),q=step('R1 1'),mix=calculate31([w,q,l],e)
+  check(mix.rows[1].hit===hit(q)&&mix.rows[2].hit>hit(l),'hand isolation')
+  pick41('@1');check(skill31?.rows.length,'skill rows');scenario[0]=1;fight()
+  check(draft31.parts.length===1&&calculate31([draft31],e).hp>0,'projectile')
+  changeAsh41('R','J60100');pick41('@0');F.buff41=true;fight()
+  const next=structuredClone(draft31),normal=step('R1 1'),once=calculate31([next,normal,normal],e)
+  check(next.art33===601&&once.rows[1].hit>once.rows[2].hit&&once.rows[2].hit===hit(normal),'one hit')
+  let n=0
+  for(const o of all.filter(o=>o.w&&B.items[o.id].extra41)){
+   const ctx={...b,...bare39(o.id),left39:bare39(''),spares:Array(5).fill('')}
+   for(const m of available(ctx)){
+    const val=calcWeapon(ctx,e,m)
+    check(Number.isFinite(sumHits(val.hits))&&Number.isFinite(val.st),o.id+m[0]);n++
+   }
+  }
+  const arts=new Set(),damaging=new Set(),allRows=new Set(),unrated=new Set(),issues=[]
+  F.mode='skill';F.leftSkill41=false;F.buff41=false;F.lack25=null
+  for(const o of all.filter(o=>o.w)){
+   for(const ash of ['',...ashes(o).map(x=>x.id)]){
+    const g={...bare39(o.id),ash},id=art41(g)
+    if(!B.skills[id]||arts.has(id))continue
+    g.aff=aff39(g)[0].affinityId;assign39('R',g);skill31=null
+    try{
+     skillView(e)
+     if(!skill31){if(B.profiles[id]||B.buffs41[id])arts.add(id);continue}
+     arts.add(id)
+     const r=compute({...b,action:-1})
+     for(const z of skill31.rows){
+      const k=id+'/'+z[0]+'/'+z[1],v=skillAttack(b,r,z,e)
+      allRows.add(k)
+      if(v.hit==null)unrated.add(k)
+      else check(Number.isFinite(v.hit)&&Number.isFinite(v.stance),k)
+      if(v.hit>0||v.stance>0)damaging.add(id)
+     }
+    }catch(err){issues.push([id,String(err)])}
+   }
+  }
+  check(!issues.length,JSON.stringify(issues.slice(0,4)))
+  check(arts.size===262&&!arts.has(1181)&&unrated.size===0,'skill coverage')
+  b=old;Object.assign(F,oldF);F.buff41=false;F.leftSkill41=false;go('fight')
+  return [n,arts.size,damaging.size,allRows.size,unrated.size,Object.keys(B.skills).filter(k=>!arts.has(+k)),'3.9 combat PASS']
+ }"""))
+

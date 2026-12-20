@@ -1,0 +1,55 @@
+ print(ev("""()=>{
+  const check=(v,k)=>{if(!v)throw Error(k)}
+  b=init();b.spares=Array(5).fill('');b.stats.fill(60)
+  Object.assign(F,{target:targets.findIndex(t=>+t.id===21300014),cycle:1,steps31:[],mode:'weapon',ammo:'W50000000',proc43:false,move:'Shot',gap:1,leftSkill41:false,buff41:false})
+  setWeapon('W40000000');go('fight');const bow=structuredClone(b)
+  setWeapon('W42000000');fight();const e=target()
+  check(F.ammo==='W51000000'&&draft31.ammo===F.ammo&&compareResult42(b,e)[0]===roll31(draft31,e,0)[0]&&!compareResult42(bow,e),'resolved ammo')
+  const snap=snapshot32(),f=JSON.parse(snap.state['desk.combat2']);f.ammo='bad';snap.state['desk.combat2']=JSON.stringify(f)
+  let invalid=false;try{validate32(snap)}catch{invalid=true}check(invalid,'reject bad ammo')
+  setWeapon('W4000000');b.up=25;b.ash='J10000';pick41('@0')
+  const one=compareResult42(b,e),two=compareResult42({...b,two:true},e)
+  const great={...b,...bare39('W3180000'),ash:'J10000',up:25}
+  check(one[0]===roll31(draft31,e,0)[0]&&two[0]>0&&two[1]===36&&compareResult42(great,e)[0]>0,'skill compare')
+  F.full32=false;F.stat=1;recommend43();check(ranked.length>0,'skill candidates');dlg.close();optimize();dlg.close()
+  F.lack25=100;fight();check(draft31.parts.length===1&&draft31.parts[0][0][1]===300300821,'low branch')
+  F.lack25=null;fight()
+  const left={...b,leftTwo42:true,left39:copy39(great),spares:['','','W3180000','','']}
+  check(compareResult42(left,e)[0]>0,'left skill compare')
+  F.mode='weapon';F.move='R1 1';fight()
+  check(compareResult42(left,e)[0]===sumHits(calcWeapon(left,e,available(left).find(m=>m[0]==='Left 2H · R1 1')).hits),'left hit')
+  for(const [id,part,k,n] of [['G4361',0,3,270],['G4431',2,3,35],['G4400',0,3,100],['G7030',0,1,65],['G7210',1,2,40],['G7020',0,3,110]]){
+   chooseSpell(id);F.part=part;fight()
+   const val=calculate31([draft31],e)
+   check(val.built43[k]===n&&app.innerText.includes(String(n)),id+' '+val.built43)
+  }
+  const ice=structuredClone(draft31)
+  const no=roll31(ice,e,0);b.tal[0]='A2190';const yes=roll31(ice,e,0)
+  check(yes[0]>no[0]&&yes[0]>=Math.floor(no[0]*1.1),'breath '+yes[0]+'/'+no[0])
+  b.tal[0]='';check(!B.skills[103][2].some(z=>z[0]===301811901)&&B.skills[1166][2].length===7,'dragon')
+  changeAsh41('R','J50100');pick41('@0')
+  for(const [aid,amt]of [[30300863,70],[30300862,110]]){
+   scenario={[skill31.rows.findIndex(z=>z[1]===aid)]:1};fight()
+   check(calculate31([draft31],e).built43[3]===amt,'stomp '+aid)
+  }
+  F.cycle=3;check(cycle43()[0]===.95&&limit33(target(),2,0)===Math.floor(316*1.091*1.015),'journey 3')
+  F.cycle=8;check(stance43(10)===6&&cycle43()[3]===1.09&&calculate31([ice],target()).stat[3].v===110,'journey 8')
+  F.cycle=1;F.proc43=true
+  const demo={...e,hp:10000,res:['100','60','100','100','Immune','Immune','Immune']}
+  const hit=calculate31([{...ice,reps:2,gap:1}],demo)
+  check(hit.proc43.burst===730&&hit.stat[3].n===1&&hit.hp===2*roll31(ice,demo,0)[0],'frost lock')
+  chooseSpell('G7030');fight();const rot=calculate31([{...draft31,gap:5}],demo)
+  check(rot.proc43.dot===230,'rot ticks '+rot.proc43.dot)
+  F.steps31=[{...draft31,gap:5}];fight();check(app.innerText.includes('230'),'rot summary')
+  b.mix[0]='G11025';b.time=9;const fp=calculate31([{...ice,reps:2,gap:1}],e)
+  check(fp.log[0][4]===0&&fp.log[1][4]>0&&fp.fp===fp.log[1][4],'fp timing')
+  b.mix[0]='';b.time=0;F.mode='weapon';F.move='L1 1';setWeapon('W9000000');b.up=25;b.aff=11;assign39('L',{...copy39(b)});fight()
+  const combo={...draft31,reps:5,gap:1},bleed=calculate31([combo],e)
+  check(bleed.proc43.burst>0&&bleed.proc43.events.every(ev=>ev.id===105050),'bleed')
+  F.proc43=false;check(calculate31([combo],e).hp===bleed.hp,'direct isolation')
+  recommend43(true);check(ranked.length>0&&ranked[0].hand.weapon==='W9000000','paired candidates');dlg.close()
+  setWeapon('W4000000');b.ash='J60100';pick41('@0');F.buff41=true;fight();const once=structuredClone(draft31)
+  changeAsh41('R','J10000');const lion=structuredClone(draft31)
+  check(calculate31([once,lion],e).rows[1].hit===calculate31([lion],e).hp,'no coating transfer across ashes')
+  return [one[0],two[0],bleed.hp,bleed.proc43.burst,bleed.stat[2].n,'3.11 regression PASS']
+ }"""))

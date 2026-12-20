@@ -1,0 +1,11 @@
+ ev("b=init();F.mode='weapon';F.steps31=[];go('fight')")
+ p.locator('.audit51 summary').click()
+ assert p.locator('.audit51 button:visible').count()==4
+ p.locator('.audit51 summary').click()
+ p.locator('.add31 input[onchange*=nextGap32]').fill('2.5')
+ p.locator('.add31 input[onchange*=nextGap32]').press('Tab')
+ p.locator('[onclick="add31()"]').first.click()
+ assert ev("F.steps31[0].gap===2.5 && !!document.querySelector('.combat51')")
+ ev("go('map')")
+ assert p.locator('.maps51 .tile').count()==8
+ print('3.19 menus, sequence interval and maps PASS')

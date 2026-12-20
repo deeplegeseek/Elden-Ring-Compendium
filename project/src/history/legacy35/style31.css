@@ -1,0 +1,17 @@
+[data-search31][hidden]{display:none!important}
+.picker31{display:inline-block;position:relative;min-width:0;width:64%}
+.picker31 input[role=combobox]{width:100%!important;max-width:none;padding-right:25px;cursor:text;text-overflow:ellipsis}
+.picker31:after{content:"▾";position:absolute;right:9px;top:50%;transform:translateY(-50%);pointer-events:none;color:#caba88}
+.list31{position:fixed;z-index:99999;overflow:auto;overscroll-behavior:contain;background:#151c19;border:1px solid #95835b;border-radius:7px;color:#eee8dc;padding:4px;box-shadow:0 12px 32px #0009}
+.list31 [role=option]{cursor:pointer;padding:8px 10px;border-radius:4px;overflow-wrap:anywhere}
+.list31 small{display:block;color:#b8bbaa}
+.list31 [role=option]:hover,.list31 .active{background:#464532;color:#ffeab1}
+.why31{padding:0;background:none;border:0;text-align:left;color:#dbca98;font-size:13px;white-space:normal}
+.guide31,.armor31{margin:12px 0;padding:12px;border-left:2px solid #a49162;background:#ffffff06;line-height:1.6;overflow-wrap:anywhere}
+.guide31 strong,.armor31 b{color:#dec791}
+.add31,.saved31,.edit31{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0}
+#chain31{margin:14px 0;scroll-margin-top:80px;min-width:0;overflow:auto}
+#chain31 input[type=number]{width:74px}
+.saved31 label{width:min(100%,360px)}
+.edit31{min-width:165px}.edit31 button{padding:5px 8px}
+@media(max-width:720px){.picker31{width:65%}.list31{font-size:15px}}

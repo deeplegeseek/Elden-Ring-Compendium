@@ -1,0 +1,178 @@
+[
+  {
+    "name": ".github",
+    "path": ".github",
+    "sha": "6e8387ff0edc2de3e81eb00f00d959eb486393d4",
+    "size": 0,
+    "url": "https://api.github.com/repos/garyttierney/elden-ring-param-archive/contents/.github?ref=main",
+    "html_url": "https://github.com/garyttierney/elden-ring-param-archive/tree/main/.github",
+    "git_url": "https://api.github.com/repos/garyttierney/elden-ring-param-archive/git/trees/6e8387ff0edc2de3e81eb00f00d959eb486393d4",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/garyttierney/elden-ring-param-archive/contents/.github?ref=main",
+      "git": "https://api.github.com/repos/garyttierney/elden-ring-param-archive/git/trees/6e8387ff0edc2de3e81eb00f00d959eb486393d4",
+      "html": "https://github.com/garyttierney/elden-ring-param-archive/tree/main/.github"
+    }
+  },
+  {
+    "name": ".gitignore",
+    "path": ".gitignore",
+    "sha": "2f97e73d43c3468357d9ad2c1744ccca58779921",
+    "size": 70,
+    "url": "https://api.github.com/repos/garyttierney/elden-ring-param-archive/contents/.gitignore?ref=main",
+    "html_url": "https://github.com/garyttierney/elden-ring-param-archive/blob/main/.gitignore",
+    "git_url": "https://api.github.com/repos/garyttierney/elden-ring-param-archive/git/blobs/2f97e73d43c3468357d9ad2c1744ccca58779921",
+    "download_url": "https://raw.githubusercontent.com/garyttierney/elden-ring-param-archive/main/.gitignore",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/garyttierney/elden-ring-param-archive/contents/.gitignore?ref=main",
+      "git": "https://api.github.com/repos/garyttierney/elden-ring-param-archive/git/blobs/2f97e73d43c3468357d9ad2c1744ccca58779921",
+      "html": "https://github.com/garyttierney/elden-ring-param-archive/blob/main/.gitignore"
+    }
+  },
+  {
+    "name": ".gitmodules",
+    "path": ".gitmodules",
+    "sha": "165efd7e7aea68735d77a66fac77fd1e2e09d8f2",
+    "size": 252,
+    "url": "https://api.github.com/repos/garyttierney/elden-ring-param-archive/contents/.gitmodules?ref=main",
+    "html_url": "https://github.com/garyttierney/elden-ring-param-archive/blob/main/.gitmodules",
+    "git_url": "https://api.github.com/repos/garyttierney/elden-ring-param-archive/git/blobs/165efd7e7aea68735d77a66fac77fd1e2e09d8f2",
+    "download_url": "https://raw.githubusercontent.com/garyttierney/elden-ring-param-archive/main/.gitmodules",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/garyttierney/elden-ring-param-archive/contents/.gitmodules?ref=main",
+      "git": "https://api.github.com/repos/garyttierney/elden-ring-param-archive/git/blobs/165efd7e7aea68735d77a66fac77fd1e2e09d8f2",
+      "html": "https://github.com/garyttierney/elden-ring-param-archive/blob/main/.gitmodules"
+    }
+  },
+  {
+    "name": "Commands",
+    "path": "Commands",
+    "sha": "fc781eda9bfb2b89f3be0a1a8a9f53315fe97d32",
+    "size": 0,
+    "url": "https://api.github.com/repos/garyttierney/elden-ring-param-archive/contents/Commands?ref=main",
+    "html_url": "https://github.com/garyttierney/elden-ring-param-archive/tree/main/Commands",
+    "git_url": "https://api.github.com/repos/garyttierney/elden-ring-param-archive/git/trees/fc781eda9bfb2b89f3be0a1a8a9f53315fe97d32",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/garyttierney/elden-ring-param-archive/contents/Commands?ref=main",
+      "git": "https://api.github.com/repos/garyttierney/elden-ring-param-archive/git/trees/fc781eda9bfb2b89f3be0a1a8a9f53315fe97d32",
+      "html": "https://github.com/garyttierney/elden-ring-param-archive/tree/main/Commands"
+    }
+  },
+  {
+    "name": "Format",
+    "path": "Format",
+    "sha": "a47e2fb021fa93dae4d9a16ff025109ea2d63adb",
+    "size": 0,
+    "url": "https://api.github.com/repos/garyttierney/elden-ring-param-archive/contents/Format?ref=main",
+    "html_url": "https://github.com/garyttierney/elden-ring-param-archive/tree/main/Format",
+    "git_url": "https://api.github.com/repos/garyttierney/elden-ring-param-archive/git/trees/a47e2fb021fa93dae4d9a16ff025109ea2d63adb",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/garyttierney/elden-ring-param-archive/contents/Format?ref=main",
+      "git": "https://api.github.com/repos/garyttierney/elden-ring-param-archive/git/trees/a47e2fb021fa93dae4d9a16ff025109ea2d63adb",
+      "html": "https://github.com/garyttierney/elden-ring-param-archive/tree/main/Format"
+    }
+  },
+  {
+    "name": "ParamTools.cs",
+    "path": "ParamTools.cs",
+    "sha": "143471ba4fb366df968819367f45974aedd61850",
+    "size": 6044,
+    "url": "https://api.github.com/repos/garyttierney/elden-ring-param-archive/contents/ParamTools.cs?ref=main",
+    "html_url": "https://github.com/garyttierney/elden-ring-param-archive/blob/main/ParamTools.cs",
+    "git_url": "https://api.github.com/repos/garyttierney/elden-ring-param-archive/git/blobs/143471ba4fb366df968819367f45974aedd61850",
+    "download_url": "https://raw.githubusercontent.com/garyttierney/elden-ring-param-archive/main/ParamTools.cs",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/garyttierney/elden-ring-param-archive/contents/ParamTools.cs?ref=main",
+      "git": "https://api.github.com/repos/garyttierney/elden-ring-param-archive/git/blobs/143471ba4fb366df968819367f45974aedd61850",
+      "html": "https://github.com/garyttierney/elden-ring-param-archive/blob/main/ParamTools.cs"
+    }
+  },
+  {
+    "name": "README.md",
+    "path": "README.md",
+    "sha": "e51a0ed39c88052215ce0f74c948a0ceb3e901db",
+    "size": 104,
+    "url": "https://api.github.com/repos/garyttierney/elden-ring-param-archive/contents/README.md?ref=main",
+    "html_url": "https://github.com/garyttierney/elden-ring-param-archive/blob/main/README.md",
+    "git_url": "https://api.github.com/repos/garyttierney/elden-ring-param-archive/git/blobs/e51a0ed39c88052215ce0f74c948a0ceb3e901db",
+    "download_url": "https://raw.githubusercontent.com/garyttierney/elden-ring-param-archive/main/README.md",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/garyttierney/elden-ring-param-archive/contents/README.md?ref=main",
+      "git": "https://api.github.com/repos/garyttierney/elden-ring-param-archive/git/blobs/e51a0ed39c88052215ce0f74c948a0ceb3e901db",
+      "html": "https://github.com/garyttierney/elden-ring-param-archive/blob/main/README.md"
+    }
+  },
+  {
+    "name": "packages.lock.json",
+    "path": "packages.lock.json",
+    "sha": "93f56bffedff598abd8447738af58a2699ebc072",
+    "size": 44842,
+    "url": "https://api.github.com/repos/garyttierney/elden-ring-param-archive/contents/packages.lock.json?ref=main",
+    "html_url": "https://github.com/garyttierney/elden-ring-param-archive/blob/main/packages.lock.json",
+    "git_url": "https://api.github.com/repos/garyttierney/elden-ring-param-archive/git/blobs/93f56bffedff598abd8447738af58a2699ebc072",
+    "download_url": "https://raw.githubusercontent.com/garyttierney/elden-ring-param-archive/main/packages.lock.json",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/garyttierney/elden-ring-param-archive/contents/packages.lock.json?ref=main",
+      "git": "https://api.github.com/repos/garyttierney/elden-ring-param-archive/git/blobs/93f56bffedff598abd8447738af58a2699ebc072",
+      "html": "https://github.com/garyttierney/elden-ring-param-archive/blob/main/packages.lock.json"
+    }
+  },
+  {
+    "name": "paramtools.csproj",
+    "path": "paramtools.csproj",
+    "sha": "c4ef7e8a7491e931a8a10c97b611b1ec64f3edad",
+    "size": 1760,
+    "url": "https://api.github.com/repos/garyttierney/elden-ring-param-archive/contents/paramtools.csproj?ref=main",
+    "html_url": "https://github.com/garyttierney/elden-ring-param-archive/blob/main/paramtools.csproj",
+    "git_url": "https://api.github.com/repos/garyttierney/elden-ring-param-archive/git/blobs/c4ef7e8a7491e931a8a10c97b611b1ec64f3edad",
+    "download_url": "https://raw.githubusercontent.com/garyttierney/elden-ring-param-archive/main/paramtools.csproj",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/garyttierney/elden-ring-param-archive/contents/paramtools.csproj?ref=main",
+      "git": "https://api.github.com/repos/garyttierney/elden-ring-param-archive/git/blobs/c4ef7e8a7491e931a8a10c97b611b1ec64f3edad",
+      "html": "https://github.com/garyttierney/elden-ring-param-archive/blob/main/paramtools.csproj"
+    }
+  },
+  {
+    "name": "regulation.bin",
+    "path": "regulation.bin",
+    "sha": "ec02f57408ac97098b7aafa4a2623d499b146a9d",
+    "size": 2006960,
+    "url": "https://api.github.com/repos/garyttierney/elden-ring-param-archive/contents/regulation.bin?ref=main",
+    "html_url": "https://github.com/garyttierney/elden-ring-param-archive/blob/main/regulation.bin",
+    "git_url": "https://api.github.com/repos/garyttierney/elden-ring-param-archive/git/blobs/ec02f57408ac97098b7aafa4a2623d499b146a9d",
+    "download_url": "https://raw.githubusercontent.com/garyttierney/elden-ring-param-archive/main/regulation.bin",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/garyttierney/elden-ring-param-archive/contents/regulation.bin?ref=main",
+      "git": "https://api.github.com/repos/garyttierney/elden-ring-param-archive/git/blobs/ec02f57408ac97098b7aafa4a2623d499b146a9d",
+      "html": "https://github.com/garyttierney/elden-ring-param-archive/blob/main/regulation.bin"
+    }
+  },
+  {
+    "name": "vendor",
+    "path": "vendor",
+    "sha": "e27b389444ef419448c37005d1aef5180b486259",
+    "size": 0,
+    "url": "https://api.github.com/repos/garyttierney/elden-ring-param-archive/contents/vendor?ref=main",
+    "html_url": "https://github.com/garyttierney/elden-ring-param-archive/tree/main/vendor",
+    "git_url": "https://api.github.com/repos/garyttierney/elden-ring-param-archive/git/trees/e27b389444ef419448c37005d1aef5180b486259",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/garyttierney/elden-ring-param-archive/contents/vendor?ref=main",
+      "git": "https://api.github.com/repos/garyttierney/elden-ring-param-archive/git/trees/e27b389444ef419448c37005d1aef5180b486259",
+      "html": "https://github.com/garyttierney/elden-ring-param-archive/tree/main/vendor"
+    }
+  }
+]

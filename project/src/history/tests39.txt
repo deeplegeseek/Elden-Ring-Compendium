@@ -1,0 +1,57 @@
+ # Exercise equipment via the same searchable selectors used in the editor.
+ ev("b=init();b.stats.fill(60);F.steps31=[];go('build')")
+ def pick39(side,query):
+  box=p.locator('#'+side+'39 [role=combobox]').first
+  box.click();box.fill(query);box.press('Enter')
+ pick39('right','山贼弯刀')
+ p.get_by_role('button',name='双持跳劈',exact=True).click()
+ pick39('left','剥尸曲剑')
+ assert ev("b.jump39&&b.weapon==='W7040000'&&b.left39.weapon==='W7080000'")
+ ev("edit39('L','aff',11);edit39('L','up',25)")
+ assert ev("b.up===0&&b.aff===0&&b.left39.aff===11&&b.left39.up===25")
+ p.locator('.move39 button').click()
+ print(ev("""()=>{
+  const check=(v,k)=>{if(!v)throw Error(k)}
+  check(draft31.move===jump39&&draft31.left39.up===25,'draft')
+  const dmg=(c)=>calcWeapon(c,target(),available(c).find(m=>m[0]===jump39))
+  const a=dmg(b),c=dmg({...b,left39:{...b.left39,up:0}})
+  check(a.hits.length===4&&a.hits[0][0]===c.hits[0][0]&&a.hits[1][0]>c.hits[1][0],'independent hands')
+  add31();saveFight()
+  const victim={...target(),res:Array(7).fill(99999)},q=calculate31(steps31(),victim)
+  check(q.hp===sumHits(a.hits)&&q.st===a.st&&q.stat[2].v>0,'timeline')
+  const build=structuredClone(b)
+  const doc=snapshot32();validate32(doc)
+  check(JSON.parse(doc.state['desk.b']).left39.up===25,'backup')
+  go('build');reserve39(3,'W31130000');reserve39(3)
+  check(mode39(b)==='shield'&&b.action===5&&b.reserve39[3].up===25,'swap left')
+  check(calculate31(steps31(),victim).hp===q.hp,'frozen left hand')
+  reserve39(3);check(b.left39.up===25&&b.left39.aff===11,'restore left')
+  style39('two');check(!pairMoves39(b).length&&!b.jump39,'grip')
+  style39('one');swap39();check(b.weapon==='W7080000'&&b.up===25&&b.spares[2]==='W7040000','swap')
+  const legacy={...init(),spares:['','','W31130000','','']}
+  check(left39(legacy).weapon==='W31130000'&&left39(legacy).up===0,'legacy')
+  const weapons=all.filter(o=>o.w)
+  let pairs=0,shields=0
+  for(const o of weapons){
+   if(shield39(o.id)){shields++;check(B.items[o.id].guards39[bare39(o.id).aff]?.length>0,'shield '+o.id)}
+   if(!partner39(o.id,o.id))continue
+   const cfg={...init(),...bare39(o.id),spares:['','',o.id,'','']}
+   const m=pairMoves39(cfg).find(m=>m[0]===jump39)
+   check(m&&m.hands39.includes('L')&&m.hands39.includes('R')&&Number.isFinite(sumHits(dmg(cfg).hits)),'dual '+o.id)
+   pairs++
+  }
+  check(pairs===327&&shields===81,'coverage '+pairs+'/'+shields)
+  b=init();go('build')
+  return [pairs,shields,'Hands PASS']
+ }"""))
+ p.get_by_role('button',name='持盾反击',exact=True).click()
+ pick39('left','黄铜盾')
+ assert ev("b.spares[2]==='W31130000'&&b.action===5&&app.innerText.includes('防御强度 61')")
+ ev("edit39('L','up',25)")
+ assert ev("app.innerText.includes('防御强度 75')&&compute(b).weight===10.5")
+ p.locator('.move39 button').click()
+ assert ev("draft31.move==='Guard Counter'&&draft31.weapon==='W11010000'&&draft31.left39.up===25")
+ ev("go('build')")
+ p.click('#lang30');p.wait_for_selector('#left39')
+ assert ev("app.innerText.includes('Guard boost 75')&&b.left39.up===25")
+ ev("go('fight');audit28();rows28('全部')")

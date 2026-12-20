@@ -1,0 +1,12 @@
+        self.eng=False
+        self.captions=[]
+        def labels(widget):
+            for child in widget.winfo_children():
+                if isinstance(child,(ttk.Label,ttk.Button)) and not child.cget('textvariable'):
+                    self.captions.append((child,child.cget('text')))
+                labels(child)
+        labels(body)
+        self.langbtn=ttk.Button(body,text='English',command=self.toggle_language)
+        self.langbtn.place(relx=1.0,y=0,anchor='ne')
+        self.root.after(350,self.translate_status)
+

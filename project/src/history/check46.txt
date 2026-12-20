@@ -1,0 +1,43 @@
+ print(ev("""()=>{
+  const check=(v,k)=>{if(!v)throw Error(k)}
+  b=init();b.spares=Array(5).fill('');b.stats.fill(60)
+  Object.assign(F,{target:targets.findIndex(t=>+t.id===21300014),cycle:1,steps31:[],mode:'goods',goods44:'G300',contacts45:1,proc43:false,whole44:false,last45:false,carry46:false})
+  delete F.bullet45;delete F.more46;go('fight')
+  const e=target(),row=(id,n=1)=>({...draft31,goods44:'G'+id,bullet45:B.goods44['G'+id].bullet,contacts45:n,more46:{}})
+  for(const id of [300,301,302,2000300]){const g=B.goods44['G'+id];check(volley46(g,g)===1,'spawn '+id)}
+  check(volley46(B.goods44.G650,B.goods44.G650)===4,'ancestor')
+  check(volley46(B.goods44.G320,B.goods44.G320)===1&&volley46(B.goods44.G320,B.goods44.G320.alts[0])===16,'lightning count')
+  for(const id of [1760,3000,3010,3011,3080,3510,3580,2001700,2001710,2002030,2003001,2003130,2003140,2003150,2003160,2003180,2003190,2003200,2020027])check(B.goods44['G'+id],'coverage '+id)
+  const x=row(3011),z=B.goods44.G3011.alts[0],y={...x,bullet45:z.bullet},both={...x,more46:{[z.bullet]:3}}
+  const combined=calculate31([both],e)
+  check(combined.fp===50&&combined.hp===roll31(x,e,0)[0]+3*roll31(y,e,0)[0],'one cost')
+  check(!valid45({...x,more46:{123:3}})&&!valid45({...x,more46:{[x.bullet]:1}}),'reject extra')
+  const swarm=calculate31([{...row(340),more46:{10034002:1}}],e)
+  check(swarm.st===1&&swarm.built43[2]===70,'swarm initial and subsequent')
+  for(const id of [640,2000740])check(calculate31([row(id,15)],e).built43[4]===435,'cloud')
+  b.tal[0]='A8110'
+  for(const id of [1830,1831,1840,1841])check(throw44(b,e,'G'+id).smith===1,'stone')
+  check(throw44(b,e,'G2001710').smith===1.1,'harpoon')
+  const wheel=B.skills[1039][2],make=(idx,low33)=>({kind:'skill',art33:1039,branch33:0,low33,parts:idx.map(j=>[wheel[j],1])})
+  check(!staleWheel45(make([0]))&&fp33(make([0]))===3&&staleWheel45(make([4]))&&fp33(make([4]))==null&&!staleWheel45(make([4],true))&&staleWheel45(make([0,4],true))&&staleWheel45(make([0,4],false)),'legacy wheel')
+  b.tal[0]='A6020';check([3,15,20].map(x=>discount43(x,'skill',0)).join()==='3,12,15','ceiling')
+  b.armor[0]='P1900000';check(discount43(15,'skill',0)===10,'combined')
+  b.tal[0]='';b.armor[0]='';b.mix[0]='G11025'
+  check(fp33({kind:'skill',art33:1002,branch33:0},9)===5&&fp33(make([0]),9)===0&&fp33(make([0]),10)===3,'tongues')
+  b.mix[0]=''
+  const boss={...targets.find(x=>+x.id===21200056),hp:2,bless:1,res:e.res}
+  const seq=[row(360),row(300)]
+  const reset=calculate31(seq,boss);F.carry46=true;const carry=calculate31(seq,boss)
+  check(reset.bars45===2&&carry.bars45===2&&reset.stat[3].n===0&&carry.stat[3].n===1,'carry')
+  const led=ledger45(100,[[0,50,0,1,1,1],[2,55,0,2,1,2]],[],3)
+  check(led.baseAt.join()==='2,1,2','origin')
+  F.steps31=[both];F.last45=true;F.whole44=true;fight();saveFight();validate32(snapshot32())
+  setWeapon('W1100000');assign39('L',bare39('W1100000'))
+  const paired=pairMoves39(b)
+  for(const [k,id,hits,hands,cost]of TWIN_FIXTURE){
+   const m=paired.find(x=>x[0]===k)
+   check(m&&m[6][0]===id&&m.hands39===hands&&m[5]===cost&&JSON.stringify(m[6][1])===JSON.stringify(hits),'pair '+k)
+  }
+  return ['3.14 mixed hits, cost, migration, carry PASS',combined.hp,paired.length]
+ }""".replace("TWIN_FIXTURE",(root/'history/twins46.json').read_text('utf8'))))
+

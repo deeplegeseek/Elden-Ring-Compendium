@@ -1,0 +1,47 @@
+name: 数据纠错或功能异常
+description: 提交可以复现的数值差异、地图错误、翻译或界面问题
+title: "[纠错] "
+body:
+  - type: markdown
+    attributes:
+      value: 请勿上传游戏存档、备份文件、个人目录截图或账号信息。
+  - type: dropdown
+    id: area
+    attributes:
+      label: 问题所在
+      options:
+        - 物品或翻译
+        - 配装或属性
+        - 动作、战技或法术
+        - 伤害、削韧或异常
+        - 敌人与阶段
+        - 地图或查漏
+        - 启动、安装或其他
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 软件与游戏版本
+      placeholder: 法环研习录 1.0.0，规则版本 1.17.3
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 如何重现
+      description: 请按需填写物品编号、周目、目标阶段、属性、左右手、质变、强化、护符、增益、动作顺序与命中段。地图问题请提供地图层和标记。
+    validations:
+      required: true
+  - type: textarea
+    id: difference
+    attributes:
+      label: 当前结果与预期结果
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 依据或参考链接
+      description: 如有参数表名、行号、公式或样本，请注明。暂时无法确定也可以反馈。
+

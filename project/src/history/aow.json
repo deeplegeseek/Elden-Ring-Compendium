@@ -1,0 +1,652 @@
+{
+  "sha": "6bcfb8e1815e700f381c408e5133c0f07b98e70c",
+  "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/trees/6bcfb8e1815e700f381c408e5133c0f07b98e70c",
+  "tree": [
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fed1a3525bde8c65e5f52b6e723c50e666a92d5c",
+      "size": 445,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/fed1a3525bde8c65e5f52b6e723c50e666a92d5c"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "32811aa41f9a2d7dc12063d4f99d40dc8f15ab5b",
+      "size": 12039,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/32811aa41f9a2d7dc12063d4f99d40dc8f15ab5b"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dc4aa28546530a370eb343f1507ef3e8e21f7df0",
+      "size": 2398,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/dc4aa28546530a370eb343f1507ef3e8e21f7df0"
+    },
+    {
+      "path": "electron",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "3def989ea3fab88475dfbf0483fab8c1679fdba4",
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/trees/3def989ea3fab88475dfbf0483fab8c1679fdba4"
+    },
+    {
+      "path": "electron/build",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "459dc6c1140139f4d7e4959bba70279687c36238",
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/trees/459dc6c1140139f4d7e4959bba70279687c36238"
+    },
+    {
+      "path": "electron/build/icon.ico",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "469c4ea69aa76ea6ec9b4ae9ae68b1ff1b0749df",
+      "size": 33700,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/469c4ea69aa76ea6ec9b4ae9ae68b1ff1b0749df"
+    },
+    {
+      "path": "electron/build/icon.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0d5aa30081f70a2e88d42863b89b370155bd45ba",
+      "size": 4663,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/0d5aa30081f70a2e88d42863b89b370155bd45ba"
+    },
+    {
+      "path": "electron/generate_icon.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9e0d9dccb43e136291606b0c21f0dde317ed9913",
+      "size": 1971,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/9e0d9dccb43e136291606b0c21f0dde317ed9913"
+    },
+    {
+      "path": "electron/package-lock.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6f9f7003df6d048ba5152e744fdf7b4a2a9bd119",
+      "size": 206280,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/6f9f7003df6d048ba5152e744fdf7b4a2a9bd119"
+    },
+    {
+      "path": "electron/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b0a2015d91ca2e39be123513c17a4d76cceb5d7",
+      "size": 2351,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/8b0a2015d91ca2e39be123513c17a4d76cceb5d7"
+    },
+    {
+      "path": "electron/scripts",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "7255f51c5652890029f81e79442e8718ce123015",
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/trees/7255f51c5652890029f81e79442e8718ce123015"
+    },
+    {
+      "path": "electron/scripts/build-server.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "23ea16dcf565ea311e1565c40f123334524a9198",
+      "size": 904,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/23ea16dcf565ea311e1565c40f123334524a9198"
+    },
+    {
+      "path": "electron/src",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "3709baefc0a11c0b7e3e66db047043b72bf2783a",
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/trees/3709baefc0a11c0b7e3e66db047043b72bf2783a"
+    },
+    {
+      "path": "electron/src/main.cjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d1ba738acb5033a6b600f0035a460ef5e11cbb83",
+      "size": 12439,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/d1ba738acb5033a6b600f0035a460ef5e11cbb83"
+    },
+    {
+      "path": "electron/src/preload.cjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4b4d0d3fa64ca9caa3a8c6fb6114483fb81d0474",
+      "size": 781,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/4b4d0d3fa64ca9caa3a8c6fb6114483fb81d0474"
+    },
+    {
+      "path": "package-lock.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b6ab324ed6ce7d5ee2e70d1bc58b06ea1bddb110",
+      "size": 310954,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/b6ab324ed6ce7d5ee2e70d1bc58b06ea1bddb110"
+    },
+    {
+      "path": "package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6c4ae601a76d9711169c9481fa293ac66b9cc66a",
+      "size": 633,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/6c4ae601a76d9711169c9481fa293ac66b9cc66a"
+    },
+    {
+      "path": "packages",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "1b65b4f56a8bfd59dfa54fc223ad7f3baff4d002",
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/trees/1b65b4f56a8bfd59dfa54fc223ad7f3baff4d002"
+    },
+    {
+      "path": "packages/server",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "fb1fcf453ebbb8b83e7f380689686247b2b734c2",
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/trees/fb1fcf453ebbb8b83e7f380689686247b2b734c2"
+    },
+    {
+      "path": "packages/server/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f96f136a8e9ffd37c17f71e728518c5080d7bf0c",
+      "size": 584,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/f96f136a8e9ffd37c17f71e728518c5080d7bf0c"
+    },
+    {
+      "path": "packages/server/scripts",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "56cd35a39ecbfb6d0a63a7148b66d650773fa5ef",
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/trees/56cd35a39ecbfb6d0a63a7148b66d650773fa5ef"
+    },
+    {
+      "path": "packages/server/scripts/build-db.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "efc2e82cd505d2dd21f78ad93682df93df4753ce",
+      "size": 2687,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/efc2e82cd505d2dd21f78ad93682df93df4753ce"
+    },
+    {
+      "path": "packages/server/scripts/convert-regulation.cjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "316d552e697ab09846b047a9be3533b0e5ec24ca",
+      "size": 7404,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/316d552e697ab09846b047a9be3533b0e5ec24ca"
+    },
+    {
+      "path": "packages/server/src",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "4b82d66925d7464246a8c9f48c0be4cc932a4d2d",
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/trees/4b82d66925d7464246a8c9f48c0be4cc932a4d2d"
+    },
+    {
+      "path": "packages/server/src/data",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "46b27e0bfd116a56f6678682bba6eaf25c63a371",
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/trees/46b27e0bfd116a56f6678682bba6eaf25c63a371"
+    },
+    {
+      "path": "packages/server/src/data/fallback-regulation.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "525887cb8a1a3aefa38e8105e52f5ea46a8a3afe",
+      "size": 2795,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/525887cb8a1a3aefa38e8105e52f5ea46a8a3afe"
+    },
+    {
+      "path": "packages/server/src/data/regulation-vanilla-v1.14.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "adbf91316a6ec97f7238e972eebf9aa90b825127",
+      "size": 1740723,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/adbf91316a6ec97f7238e972eebf9aa90b825127"
+    },
+    {
+      "path": "packages/server/src/index.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3ab4631e8fda02af2e4f050e0a52c72319d11f5e",
+      "size": 71540,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/3ab4631e8fda02af2e4f050e0a52c72319d11f5e"
+    },
+    {
+      "path": "packages/server/src/parser",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ecd95d20d4e6f2de5a716e13fa667916d7258075",
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/trees/ecd95d20d4e6f2de5a716e13fa667916d7258075"
+    },
+    {
+      "path": "packages/server/src/parser/bnd4.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4640633dd5acdbb14402b0c43c154620cd448647",
+      "size": 6592,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/4640633dd5acdbb14402b0c43c154620cd448647"
+    },
+    {
+      "path": "packages/server/tsconfig.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0624fc461e78db5e5f8ca6b986660799f5441990",
+      "size": 319,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/0624fc461e78db5e5f8ca6b986660799f5441990"
+    },
+    {
+      "path": "packages/shared",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "85b0b409d330955b75894b1f98fc4f74b90a311b",
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/trees/85b0b409d330955b75894b1f98fc4f74b90a311b"
+    },
+    {
+      "path": "packages/shared/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "332f16823408bc0560575ac64e82072e81503414",
+      "size": 495,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/332f16823408bc0560575ac64e82072e81503414"
+    },
+    {
+      "path": "packages/shared/src",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "06872914d27549674878f6067d8c0ed521825dca",
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/trees/06872914d27549674878f6067d8c0ed521825dca"
+    },
+    {
+      "path": "packages/shared/src/engine",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "c683e3da8391c187685fde3c047f857135bddaf6",
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/trees/c683e3da8391c187685fde3c047f857135bddaf6"
+    },
+    {
+      "path": "packages/shared/src/engine/aow.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "21cfd38c415cc94f03ebca9c4418ff34cf65f2d4",
+      "size": 8066,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/21cfd38c415cc94f03ebca9c4418ff34cf65f2d4"
+    },
+    {
+      "path": "packages/shared/src/engine/ar.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7241695eff2dd2626d1b729d767e7ec1d4e181f6",
+      "size": 13096,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/7241695eff2dd2626d1b729d767e7ec1d4e181f6"
+    },
+    {
+      "path": "packages/shared/src/engine/ar.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "20f98d2ab9ab56c5fe3b0f52466b0bd004112ff9",
+      "size": 8820,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/20f98d2ab9ab56c5fe3b0f52466b0bd004112ff9"
+    },
+    {
+      "path": "packages/shared/src/engine/buffs.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "493ee2503fd0f998284deda330c10b9489e44310",
+      "size": 13617,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/493ee2503fd0f998284deda330c10b9489e44310"
+    },
+    {
+      "path": "packages/shared/src/engine/defense.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e0a12045b981b61689701b131fa94cae2f4b774d",
+      "size": 5387,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/e0a12045b981b61689701b131fa94cae2f4b774d"
+    },
+    {
+      "path": "packages/shared/src/engine/enemy.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "12aa6c2ca3c8c95d39251ad43d31087943541a92",
+      "size": 52865,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/12aa6c2ca3c8c95d39251ad43d31087943541a92"
+    },
+    {
+      "path": "packages/shared/src/engine/motion-values.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e6878b45d162d7da5d5bb8f7479ff402f41ee117",
+      "size": 30196,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/e6878b45d162d7da5d5bb8f7479ff402f41ee117"
+    },
+    {
+      "path": "packages/shared/src/engine/pvp.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "907cc98ac8e17e0c857f54a3018f3162bd4238f1",
+      "size": 7629,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/907cc98ac8e17e0c857f54a3018f3162bd4238f1"
+    },
+    {
+      "path": "packages/shared/src/engine/ranking.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "900c14abfdbe609668162f1d32612f5ba43ef89d",
+      "size": 14065,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/900c14abfdbe609668162f1d32612f5ba43ef89d"
+    },
+    {
+      "path": "packages/shared/src/engine/regulation.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "be6f88628e098174bcdfcd8c3cf2c9dd0118793d",
+      "size": 6204,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/be6f88628e098174bcdfcd8c3cf2c9dd0118793d"
+    },
+    {
+      "path": "packages/shared/src/engine/status.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ce64b4e598033b094befb94de626395518fcb98e",
+      "size": 4819,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/ce64b4e598033b094befb94de626395518fcb98e"
+    },
+    {
+      "path": "packages/shared/src/index.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eb1306b060b35f9fcd1427866c6409190d9f99d9",
+      "size": 392,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/eb1306b060b35f9fcd1427866c6409190d9f99d9"
+    },
+    {
+      "path": "packages/shared/src/regulation-types.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "26b071ac909d632acdb97236be7499ce073c3cfe",
+      "size": 6763,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/26b071ac909d632acdb97236be7499ce073c3cfe"
+    },
+    {
+      "path": "packages/shared/src/types.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b347c9299a99c67f4319d5d4a9a5f6a37ce43dbe",
+      "size": 6711,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/b347c9299a99c67f4319d5d4a9a5f6a37ce43dbe"
+    },
+    {
+      "path": "packages/shared/tests",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "1118c9b71d27065f9b560a492e2cf3945d2dc950",
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/trees/1118c9b71d27065f9b560a492e2cf3945d2dc950"
+    },
+    {
+      "path": "packages/shared/tests/aow.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "61b663a5bde449c260acb6c96ae8ffdc5391e119",
+      "size": 16043,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/61b663a5bde449c260acb6c96ae8ffdc5391e119"
+    },
+    {
+      "path": "packages/shared/tests/ar.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "61c2f0af04a7f64f2f578c0ec5915c2a5df8d4f7",
+      "size": 8294,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/61c2f0af04a7f64f2f578c0ec5915c2a5df8d4f7"
+    },
+    {
+      "path": "packages/shared/tests/buffs.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a23a0716f64844334191a7186868a742d694076e",
+      "size": 13787,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/a23a0716f64844334191a7186868a742d694076e"
+    },
+    {
+      "path": "packages/shared/tests/defense.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "924c8c250ec1d9f5aef820321b697098e58cae18",
+      "size": 4196,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/924c8c250ec1d9f5aef820321b697098e58cae18"
+    },
+    {
+      "path": "packages/shared/tests/pvp.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a54ef2b5c3ce20a10f9ae269b208b8f931f256b5",
+      "size": 5359,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/a54ef2b5c3ce20a10f9ae269b208b8f931f256b5"
+    },
+    {
+      "path": "packages/shared/tests/ranking.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3394fb5da71993bc826e834f4d200e8c852faf49",
+      "size": 5888,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/3394fb5da71993bc826e834f4d200e8c852faf49"
+    },
+    {
+      "path": "packages/shared/tests/regulation-vanilla-v1.14.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "adbf91316a6ec97f7238e972eebf9aa90b825127",
+      "size": 1740723,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/adbf91316a6ec97f7238e972eebf9aa90b825127"
+    },
+    {
+      "path": "packages/shared/tsconfig.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5dbd4b8e48895e7749e89006923c495025d3bf9b",
+      "size": 359,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/5dbd4b8e48895e7749e89006923c495025d3bf9b"
+    },
+    {
+      "path": "packages/shared/vitest.config.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c613dc6b381048def4ae5be4300305b0b0c2ba82",
+      "size": 153,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/c613dc6b381048def4ae5be4300305b0b0c2ba82"
+    },
+    {
+      "path": "packages/web",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "40cfb2eeb219efaca13b1d725044544968bbc2e8",
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/trees/40cfb2eeb219efaca13b1d725044544968bbc2e8"
+    },
+    {
+      "path": "packages/web/index.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7b0e0a2e373e218bf53ea9db0b2ef2d15de21759",
+      "size": 518,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/7b0e0a2e373e218bf53ea9db0b2ef2d15de21759"
+    },
+    {
+      "path": "packages/web/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bb1aff52d2ac85d5503f533d9fcebe1c5f56d6aa",
+      "size": 628,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/bb1aff52d2ac85d5503f533d9fcebe1c5f56d6aa"
+    },
+    {
+      "path": "packages/web/postcss.config.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2aa7205d4b402a1bdfbe07110c61df920b370066",
+      "size": 81,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/2aa7205d4b402a1bdfbe07110c61df920b370066"
+    },
+    {
+      "path": "packages/web/src",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "af008ca21d0d77e4cef0fa287ab1ff5f24b9b081",
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/trees/af008ca21d0d77e4cef0fa287ab1ff5f24b9b081"
+    },
+    {
+      "path": "packages/web/src/App.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6f2ba0229d6398d8dcb6b9ebdc4b20fba761ee5b",
+      "size": 47238,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/6f2ba0229d6398d8dcb6b9ebdc4b20fba761ee5b"
+    },
+    {
+      "path": "packages/web/src/api.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d5b9be9dbf334c5be8d613f158c5bc8aaf8afa7b",
+      "size": 6042,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/d5b9be9dbf334c5be8d613f158c5bc8aaf8afa7b"
+    },
+    {
+      "path": "packages/web/src/components",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "37ea963f0435d121db9ecd69b115ddd3eeb8d73f",
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/trees/37ea963f0435d121db9ecd69b115ddd3eeb8d73f"
+    },
+    {
+      "path": "packages/web/src/components/CharacterBuilder.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8e50935cf60f7e1bc6b5ecd852a3db85c8727fac",
+      "size": 6797,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/8e50935cf60f7e1bc6b5ecd852a3db85c8727fac"
+    },
+    {
+      "path": "packages/web/src/data",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2655c5e3d7a08eacdd9298fb147f7a9e941e55c2",
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/trees/2655c5e3d7a08eacdd9298fb147f7a9e941e55c2"
+    },
+    {
+      "path": "packages/web/src/data/talismans.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e23d0dd0941640da7a71dcc706b07bfaa57d6bef",
+      "size": 5056,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/e23d0dd0941640da7a71dcc706b07bfaa57d6bef"
+    },
+    {
+      "path": "packages/web/src/index.css",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9955062a18c9a7a75393d014fddd2eeb9dc73b41",
+      "size": 14755,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/9955062a18c9a7a75393d014fddd2eeb9dc73b41"
+    },
+    {
+      "path": "packages/web/src/main.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cc14d8376891ee5d9205a84eef73fd784b9c6555",
+      "size": 231,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/cc14d8376891ee5d9205a84eef73fd784b9c6555"
+    },
+    {
+      "path": "packages/web/src/pages",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f6c94ec5cfd8fd34994d75bcebef80db995e6e68",
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/trees/f6c94ec5cfd8fd34994d75bcebef80db995e6e68"
+    },
+    {
+      "path": "packages/web/src/pages/ARPage.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9b745402680f0441f8113ad0c393e35501c5d6b8",
+      "size": 53582,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/9b745402680f0441f8113ad0c393e35501c5d6b8"
+    },
+    {
+      "path": "packages/web/src/pages/AoWPage.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4c762164a6cc1a341319f4b835cb11d5b3c51062",
+      "size": 46103,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/4c762164a6cc1a341319f4b835cb11d5b3c51062"
+    },
+    {
+      "path": "packages/web/src/pages/EquipLoadPage.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "96dd6963f5953b6fc19ac4f03c891c3f7b93508a",
+      "size": 7092,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/96dd6963f5953b6fc19ac4f03c891c3f7b93508a"
+    },
+    {
+      "path": "packages/web/src/pages/LoadoutPage.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "47ad158e7a2a0d67fdf9e25e9136ecb319b72ea5",
+      "size": 9523,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/47ad158e7a2a0d67fdf9e25e9136ecb319b72ea5"
+    },
+    {
+      "path": "packages/web/src/pages/PvPPage.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4d896d4e0bb198c89b5f58f26d4e20cafa38bdca",
+      "size": 13187,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/4d896d4e0bb198c89b5f58f26d4e20cafa38bdca"
+    },
+    {
+      "path": "packages/web/src/pages/VersusPage.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0c10fdd08b8329c9723e0f1c5a4aad904922df23",
+      "size": 9854,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/0c10fdd08b8329c9723e0f1c5a4aad904922df23"
+    },
+    {
+      "path": "packages/web/src/share.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bd6e207ef62957c4fb07c7902dc2b909aff685e9",
+      "size": 3795,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/bd6e207ef62957c4fb07c7902dc2b909aff685e9"
+    },
+    {
+      "path": "packages/web/tailwind.config.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "645b048647186087d25e4f33fe5166ac7155d925",
+      "size": 894,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/645b048647186087d25e4f33fe5166ac7155d925"
+    },
+    {
+      "path": "packages/web/tsconfig.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ad71d736b62a38824a12c5f2bb4fa539164ca984",
+      "size": 382,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/ad71d736b62a38824a12c5f2bb4fa539164ca984"
+    },
+    {
+      "path": "packages/web/vite.config.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e5a5a417bdac9c814c3d0bb70fa8fd311d903855",
+      "size": 317,
+      "url": "https://api.github.com/repos/Impossiblefella/elden-ring-aow-calculator/git/blobs/e5a5a417bdac9c814c3d0bb70fa8fd311d903855"
+    }
+  ],
+  "truncated": false
+}

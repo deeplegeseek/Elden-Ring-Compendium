@@ -1,0 +1,46 @@
+ print(ev("""()=>{
+ const check=(v,k)=>{if(!v)throw Error(k)}
+ b=init();b.stats.fill(60);Object.assign(F,{mode:'goods',goods44:'G300',steps31:[],contacts45:1,target:targets.findIndex(t=>+t.id===21300014)});delete F.more46;delete F.bullet45;go('fight')
+ for(const [id,n] of [[3050,6],[3051,14],[2003160,12],[3060,106]]){
+  const g=B.goods44['G'+id];check(branches47(g,g).reduce((a,r)=>a+r.count,0)===n,'paths '+id)
+ }
+ for(const id of [3000,2000600]){
+  F.goods44='G'+id;fight();check(!app.textContent.includes(tx30('按窗口试算','Estimate window')),'no repeat '+id)
+ }
+ F.goods44='G3060';fight();check(draft31.contacts45===1,'one hit default')
+ const fields=[...app.querySelectorAll('[data-contact47]')]
+ check(fields.length===22,'fan');fields.forEach((x,i)=>x.value=i?5:1)
+ app.querySelector('button[onclick*=sum47]').click()
+ check(draft31.contacts45===106&&valid45(draft31)&&calculate31([draft31],target()).hp===106*throw44(b,target(),'G3060').hp,'manual 106')
+ F.goods44='G2000740';cloud48(true)
+ check(draft31.bullet45===210074000&&calculate31([draft31],target()).built43[4]===29,'sleep preset')
+ cloud48(false);F.contacts45=15;fight()
+ const sleepy=targets.findIndex(t=>t.res[4]>0&&t.res[4]<=400)
+ F.target=sleepy;fight()
+ const zz=calculate31([draft31],target())
+ check(zz.log[0][8].includes(tx30('永眠 #','Eternal sleep #'))&&zz.built43[4]===435,'eternal '+zz.log[0][8].slice(0,90))
+ F.cycle=1;F.proc43=true;F.autoBars34=true
+ const row=(id,n=1)=>({...draft31,goods44:'G'+id,bullet45:B.goods44['G'+id].bullet,contacts45:n,more46:{},gap:2})
+ const runs=[],edges=[5841,29987,19490,20365,10073]
+ for(const [id]of B.rules34.shared){
+ F.target=targets.findIndex(t=>+t.id===id)
+ const e=target(),edge=boundary34(e,targets[F.target],1)
+ check(edge===edges.shift()&&phase32(e,edge).part32===2&&phase32(e,edge+1).part32===1,'boundary '+id)
+ for(const flag of [false,true]){
+ F.resetShared47=flag
+ const run=z=>calculate31([z,row(300),row(300)],{...e,hp:edge+1})
+ const a=run(row(2000370,12)),o=run(row(2000380))
+ check(a.stat[0].n===+!flag&&!!a.stat[0].lock43===!flag&&a.proc43.events[0].count===(flag?2:6),'dot '+id)
+ check((o.oilBonus>0)===!flag&&o.log[0][6]===5&&o.log[1][6]===3,'oil stance '+id)
+  }}
+ 
+ const boss={...targets.find(x=>+x.id===21200056),hp:2,bless:1,res:target().res,res43:target().res43}
+ for(const flag of [false,true]){
+  F.carry46=flag
+  const a=calculate31([row(2000370,12),row(300),row(300)],boss)
+  check(a.bars45===2&&a.stat[0].n===+flag&&!!a.stat[0].lock43===flag&&a.proc43.events[0].count===(flag?6:2),'new bar poison')
+ }
+ return '3.16 shared paths, manual 106, repeat flags, eternal sleep, phase boundaries and locks PASS'
+ }"""))
+
+

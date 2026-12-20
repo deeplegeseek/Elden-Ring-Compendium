@@ -1,0 +1,790 @@
+{
+  "sha": "d77f19e1d16de8b3af595fb78ddcb6347086e5bf",
+  "url": "https://api.github.com/repos/misspia/elden-ring-data/git/trees/d77f19e1d16de8b3af595fb78ddcb6347086e5bf",
+  "tree": [
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "438657a9e5efae472a7c919f2d5c90bef18bc4b4",
+      "size": 258,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/438657a9e5efae472a7c919f2d5c90bef18bc4b4"
+    },
+    {
+      "path": ".prettierignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5f11d3b1a00e53771643c39003303327fc732352",
+      "size": 215,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/5f11d3b1a00e53771643c39003303327fc732352"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1717618bbc877e79ba586ea79f679c2b66ee0b6b",
+      "size": 6754,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/1717618bbc877e79ba586ea79f679c2b66ee0b6b"
+    },
+    {
+      "path": "db",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "0db9cb89621c3e25befdf97728c3fff30d882fb1",
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/trees/0db9cb89621c3e25befdf97728c3fff30d882fb1"
+    },
+    {
+      "path": "db/csv",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ed124fd3a6e6670a9b81bf39263afbb115f5d3b6",
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/trees/ed124fd3a6e6670a9b81bf39263afbb115f5d3b6"
+    },
+    {
+      "path": "db/csv/ER - Miscellaneous Data (App Ver. 1.16) - Effects - Consumables.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7387dbf9aa082d8f4f9129cdb48221918ce1129b",
+      "size": 13729,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/7387dbf9aa082d8f4f9129cdb48221918ce1129b"
+    },
+    {
+      "path": "db/csv/ER - Miscellaneous Data (App Ver. 1.16) - Effects - Great Runes.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e113fa9a7bb19f401fc15629ac003c0f77b44efa",
+      "size": 833,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/e113fa9a7bb19f401fc15629ac003c0f77b44efa"
+    },
+    {
+      "path": "db/csv/ER - Miscellaneous Data (App Ver. 1.16) - Effects - Weapons.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "68cd11d91ba49407c24203114c167a6e8f64ccec",
+      "size": 8290,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/68cd11d91ba49407c24203114c167a6e8f64ccec"
+    },
+    {
+      "path": "db/csv/ER - Miscellaneous Data (App Ver. 1.16) - Level Up Cost.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eb46bcb376353f7e3b305356ff36a7359ae8515c",
+      "size": 26395,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/eb46bcb376353f7e3b305356ff36a7359ae8515c"
+    },
+    {
+      "path": "db/csv/Elden Ring Compatible Ash of War Sheet - Ashes_of_War.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "978aeda6aea0007157b27b10316fe5b68edda9d1",
+      "size": 26167,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/978aeda6aea0007157b27b10316fe5b68edda9d1"
+    },
+    {
+      "path": "db/csv/Elden Ring Compatible Ash of War Sheet - Weapons.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "304749e17782881f6f46ae2b8a353740b9f03e20",
+      "size": 1160991,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/304749e17782881f6f46ae2b8a353740b9f03e20"
+    },
+    {
+      "path": "db/csv/Elden Ring Item Data Sheet (1.09) - Armor.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f8653589b3bfac28d5f099e65db68301d03d76f7",
+      "size": 272076,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/f8653589b3bfac28d5f099e65db68301d03d76f7"
+    },
+    {
+      "path": "db/csv/Elden Ring Item Data Sheet (1.09) - Bolstering Materials.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cd414920dee22ad69e559792d6f383561da384d8",
+      "size": 14770,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/cd414920dee22ad69e559792d6f383561da384d8"
+    },
+    {
+      "path": "db/csv/Elden Ring Item Data Sheet (1.09) - Crafting Materials.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4f07d66273847554b0d2a6d829d440e587c3e5db",
+      "size": 20906,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/4f07d66273847554b0d2a6d829d440e587c3e5db"
+    },
+    {
+      "path": "db/csv/Elden Ring Item Data Sheet (1.09) - Info Items.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b09fa67c9342bd5ac2ccda92335a19d639ccfe9c",
+      "size": 35469,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/b09fa67c9342bd5ac2ccda92335a19d639ccfe9c"
+    },
+    {
+      "path": "db/csv/Elden Ring Item Data Sheet (1.09) - Key Items.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "72b5e40f3f13e503394711f578ece21525507a8c",
+      "size": 96913,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/72b5e40f3f13e503394711f578ece21525507a8c"
+    },
+    {
+      "path": "db/csv/Elden Ring Item Data Sheet (1.09) - Magic.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d67d592a4cd0ace5f86ab6f092706bddb365931f",
+      "size": 84762,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/d67d592a4cd0ace5f86ab6f092706bddb365931f"
+    },
+    {
+      "path": "db/csv/Elden Ring Item Data Sheet (1.09) - Multiplayer Items.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "951fbd7a94a325f55eb2dfdf95660293608137eb",
+      "size": 7096,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/951fbd7a94a325f55eb2dfdf95660293608137eb"
+    },
+    {
+      "path": "db/csv/Elden Ring Item Data Sheet (1.09) - Other Weapons.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "138936f902649bf4fc2fdedb8cc21eedb97571a6",
+      "size": 39061,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/138936f902649bf4fc2fdedb8cc21eedb97571a6"
+    },
+    {
+      "path": "db/csv/Elden Ring Item Data Sheet (1.09) - Spirit Ashes.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fc1b4e2394500f0a6518e53bcfeda2848773c47e",
+      "size": 407166,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/fc1b4e2394500f0a6518e53bcfeda2848773c47e"
+    },
+    {
+      "path": "db/csv/Elden Ring Item Data Sheet (1.09) - Talismans.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "95272c5b494280f3df96fe455900486b4f6931d6",
+      "size": 46820,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/95272c5b494280f3df96fe455900486b4f6931d6"
+    },
+    {
+      "path": "db/csv/Elden Ring Item Data Sheet (1.09) - Weapons.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "08c5c61cd611543491ccc0cd93f1c6072150a816",
+      "size": 1181785,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/08c5c61cd611543491ccc0cd93f1c6072150a816"
+    },
+    {
+      "path": "db/csv/Elden Ring NPC Data Sheet (1.05) (Trimmed) - Boss_Data.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "44b1d7bd0831fcb1007e2f75e7d003003be23e6e",
+      "size": 40040,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/44b1d7bd0831fcb1007e2f75e7d003003be23e6e"
+    },
+    {
+      "path": "db/csv/Elden Ring NPC Data Sheet (1.05) - Player_Boss_Data.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "352e4aabd06868b5f51d83b92751cdf301f659cb",
+      "size": 23960,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/352e4aabd06868b5f51d83b92751cdf301f659cb"
+    },
+    {
+      "path": "db/csv/Elden Ring Weapon Data Sheet (1.09) - Raw_Data.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d3c4e240ce89404b04aaed3638598ee6ae017c7d",
+      "size": 487191,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/d3c4e240ce89404b04aaed3638598ee6ae017c7d"
+    },
+    {
+      "path": "db/csv/Elden Ring Weapon Data Sheet (1.09) - Spell_Data.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c2ac071967789d34623f6db3fed2b6894f8d2ffc",
+      "size": 26752,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/c2ac071967789d34623f6db3fed2b6894f8d2ffc"
+    },
+    {
+      "path": "db/html",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "74567d5099f4829334d78c54c716273418cec862",
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/trees/74567d5099f4829334d78c54c716273418cec862"
+    },
+    {
+      "path": "db/html/view-source_https___eldenring.wiki.fextralife.com_Crafting.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "77c2d5728839f8f18484eaa791c09592d3ea5ac5",
+      "size": 674070,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/77c2d5728839f8f18484eaa791c09592d3ea5ac5"
+    },
+    {
+      "path": "db/json",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "47e3a3f2af2d44fbe879a1e714c125c2cfd8ac3e",
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/trees/47e3a3f2af2d44fbe879a1e714c125c2cfd8ac3e"
+    },
+    {
+      "path": "db/json/ammunition.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7e3ed0e2475e217d488b11e599a0b846fa786471",
+      "size": 28426,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/7e3ed0e2475e217d488b11e599a0b846fa786471"
+    },
+    {
+      "path": "db/json/armors.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d8a27f6393cc804779a2f2b4fbadfcf7bb1b55a5",
+      "size": 544051,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/d8a27f6393cc804779a2f2b4fbadfcf7bb1b55a5"
+    },
+    {
+      "path": "db/json/ashes-of-war-compatibility-weapons.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "275b6f3b10aa52d737e34a00c47af61bc92c5731",
+      "size": 2250442,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/275b6f3b10aa52d737e34a00c47af61bc92c5731"
+    },
+    {
+      "path": "db/json/ashes-of-war-compatibility.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "77df517eefadbaee511a2e31b2f2b5eb21b3c438",
+      "size": 100538,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/77df517eefadbaee511a2e31b2f2b5eb21b3c438"
+    },
+    {
+      "path": "db/json/bolstering-materials.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3f6f281785d5a5cd27cfc167e51b6de3715e0ad8",
+      "size": 18720,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/3f6f281785d5a5cd27cfc167e51b6de3715e0ad8"
+    },
+    {
+      "path": "db/json/bosses.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f2aafcc50418ec1b273a6b60202e936d49130555",
+      "size": 103959,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/f2aafcc50418ec1b273a6b60202e936d49130555"
+    },
+    {
+      "path": "db/json/consumable-weapons.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d0be486ed982ee8aacc348818812f1477fd56014",
+      "size": 31475,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/d0be486ed982ee8aacc348818812f1477fd56014"
+    },
+    {
+      "path": "db/json/consumables-effects.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d8757b995255684e5494b005c1a43a7c9dc8e0c2",
+      "size": 26274,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/d8757b995255684e5494b005c1a43a7c9dc8e0c2"
+    },
+    {
+      "path": "db/json/crafting-ingredients.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c2062e8975f755b7bcb9236f5b0af2a6116bfaf0",
+      "size": 40171,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/c2062e8975f755b7bcb9236f5b0af2a6116bfaf0"
+    },
+    {
+      "path": "db/json/crafting-materials.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "984c16bf7a37344eb9a70aac364e3aeea34b3bd7",
+      "size": 28808,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/984c16bf7a37344eb9a70aac364e3aeea34b3bd7"
+    },
+    {
+      "path": "db/json/great-runes-effects.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "13663e46012f83e60b16301575ac1b5e3e7ba891",
+      "size": 1295,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/13663e46012f83e60b16301575ac1b5e3e7ba891"
+    },
+    {
+      "path": "db/json/info-items.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "88644a47e28f513a193ad7159128e363c62cf91a",
+      "size": 44094,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/88644a47e28f513a193ad7159128e363c62cf91a"
+    },
+    {
+      "path": "db/json/key-items.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6fa56a65b578a18aa24e516060c686a2909047cc",
+      "size": 154483,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/6fa56a65b578a18aa24e516060c686a2909047cc"
+    },
+    {
+      "path": "db/json/level-up-cost.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e59dce3cd17541e7ec65a178deb5c4a3a1792fe5",
+      "size": 67344,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/e59dce3cd17541e7ec65a178deb5c4a3a1792fe5"
+    },
+    {
+      "path": "db/json/magic.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2c1a5e09ce617d1051694a2c1bd5cd361324bfde",
+      "size": 133832,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/2c1a5e09ce617d1051694a2c1bd5cd361324bfde"
+    },
+    {
+      "path": "db/json/multiplayer-items.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2b3af1ec59a1d8e4e5b6e5bdcdc9b5ccbbae5f42",
+      "size": 9155,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/2b3af1ec59a1d8e4e5b6e5bdcdc9b5ccbbae5f42"
+    },
+    {
+      "path": "db/json/player-bosses.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e34f1ebc446e6ca41a160b3deae26035a53e86bc",
+      "size": 23300,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/e34f1ebc446e6ca41a160b3deae26035a53e86bc"
+    },
+    {
+      "path": "db/json/spell-damages.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "63b5247c15d55ab93a87231a4380a73c324cbb9a",
+      "size": 104145,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/63b5247c15d55ab93a87231a4380a73c324cbb9a"
+    },
+    {
+      "path": "db/json/spirit-ashes.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "90f759956d4e24313bc3940d1fe949a4de0da760",
+      "size": 443363,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/90f759956d4e24313bc3940d1fe949a4de0da760"
+    },
+    {
+      "path": "db/json/talismans.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cacdc9fad1a4ac8df164a05454ac023759648313",
+      "size": 59058,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/cacdc9fad1a4ac8df164a05454ac023759648313"
+    },
+    {
+      "path": "db/json/weapon-stats.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "11082b7333390274eefb8d049a99ebbf88c8d8a4",
+      "size": 2462598,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/11082b7333390274eefb8d049a99ebbf88c8d8a4"
+    },
+    {
+      "path": "db/json/weapons-affinities.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cc574c16126785368a0b9384881011dab68d0865",
+      "size": 2670614,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/cc574c16126785368a0b9384881011dab68d0865"
+    },
+    {
+      "path": "db/json/weapons-effects.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d3aba0488f20b9c6c7c0e1c88e9b177f6e05e633",
+      "size": 15513,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/d3aba0488f20b9c6c7c0e1c88e9b177f6e05e633"
+    },
+    {
+      "path": "db/json/weapons.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ca4c4e7fc703037944d6ed5e8ec73329d02853c6",
+      "size": 3301418,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/ca4c4e7fc703037944d6ed5e8ec73329d02853c6"
+    },
+    {
+      "path": "package-lock.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4c1906f7c6cac6d5e113667258a9036a691a91ac",
+      "size": 16046,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/4c1906f7c6cac6d5e113667258a9036a691a91ac"
+    },
+    {
+      "path": "package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9055cbdb654bb75fa2abd9e433635a59bd2801d9",
+      "size": 777,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/9055cbdb654bb75fa2abd9e433635a59bd2801d9"
+    },
+    {
+      "path": "src",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "79ff07e54a0bd313b0312a1e0943b74942d48dc8",
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/trees/79ff07e54a0bd313b0312a1e0943b74942d48dc8"
+    },
+    {
+      "path": "src/Cleanser.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "334403138b2d574fda5bc8b4f278332b10a0000d",
+      "size": 1475,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/334403138b2d574fda5bc8b4f278332b10a0000d"
+    },
+    {
+      "path": "src/contants",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "cfb0c305e8e77c900988c7ff874d245ed441bcbc",
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/trees/cfb0c305e8e77c900988c7ff874d245ed441bcbc"
+    },
+    {
+      "path": "src/contants/db.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2ccdc1c7f6d7e5eb42488e9d078652f44f9d16fa",
+      "size": 245,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/2ccdc1c7f6d7e5eb42488e9d078652f44f9d16fa"
+    },
+    {
+      "path": "src/contants/dbFilesMap.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ce29caa02632b33472a8c3539659f919b70c1e66",
+      "size": 9797,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/ce29caa02632b33472a8c3539659f919b70c1e66"
+    },
+    {
+      "path": "src/formatters",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "7b21b6226102d70d09dbc16933f063cf46ed5e64",
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/trees/7b21b6226102d70d09dbc16933f063cf46ed5e64"
+    },
+    {
+      "path": "src/formatters/ammunition.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "535199bb09017d47c4ff62ca371d4f3bbfcbda26",
+      "size": 3958,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/535199bb09017d47c4ff62ca371d4f3bbfcbda26"
+    },
+    {
+      "path": "src/formatters/armors.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4ca2dad239f6fbcbc37b78cfc19722e5773c064c",
+      "size": 4269,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/4ca2dad239f6fbcbc37b78cfc19722e5773c064c"
+    },
+    {
+      "path": "src/formatters/ashesOfWarCompatibilityAshes.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6cc161088e7fe766906741f8702f1650fa393224",
+      "size": 2507,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/6cc161088e7fe766906741f8702f1650fa393224"
+    },
+    {
+      "path": "src/formatters/ashesOfWarCompatibilityWeapons.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d35e9112ef679530667dab265aafd4aea4c162c1",
+      "size": 3293,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/d35e9112ef679530667dab265aafd4aea4c162c1"
+    },
+    {
+      "path": "src/formatters/bolsteringMaterials.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e930699614986e943ee2205d966947341663a754",
+      "size": 1196,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/e930699614986e943ee2205d966947341663a754"
+    },
+    {
+      "path": "src/formatters/bosses.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "860725648fd042b8b8ac6f4708fb95c4f0dd5c84",
+      "size": 3241,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/860725648fd042b8b8ac6f4708fb95c4f0dd5c84"
+    },
+    {
+      "path": "src/formatters/consumableWeapons.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fdbf9d480f78711b81257b7b61e49e3ed5df1997",
+      "size": 4339,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/fdbf9d480f78711b81257b7b61e49e3ed5df1997"
+    },
+    {
+      "path": "src/formatters/consumablesEffects.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e9d9ab0d46a55dc0390156f1483f02dffc5a0d05",
+      "size": 1241,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/e9d9ab0d46a55dc0390156f1483f02dffc5a0d05"
+    },
+    {
+      "path": "src/formatters/craftingIngredients.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a17be31c486c2d1badc8b823f30950fe200b1085",
+      "size": 1524,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/a17be31c486c2d1badc8b823f30950fe200b1085"
+    },
+    {
+      "path": "src/formatters/craftingMaterials.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "78eec778ccc7960b1733c21ec45735394bbbaa6d",
+      "size": 1267,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/78eec778ccc7960b1733c21ec45735394bbbaa6d"
+    },
+    {
+      "path": "src/formatters/greatRunesEffects.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d16d45fcd8f9c910b539c900fc2dc23436968ec2",
+      "size": 1130,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/d16d45fcd8f9c910b539c900fc2dc23436968ec2"
+    },
+    {
+      "path": "src/formatters/infoItems.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fb5048772db39046e436e38980222226fc9c2c83",
+      "size": 979,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/fb5048772db39046e436e38980222226fc9c2c83"
+    },
+    {
+      "path": "src/formatters/keyItems.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "885fd64a170c51c85dae87f2b0a5d9c8c835f2a1",
+      "size": 1978,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/885fd64a170c51c85dae87f2b0a5d9c8c835f2a1"
+    },
+    {
+      "path": "src/formatters/levelUpCost.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c9eafb51cb04e55c7945ecb878b102dd3e9551cc",
+      "size": 862,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/c9eafb51cb04e55c7945ecb878b102dd3e9551cc"
+    },
+    {
+      "path": "src/formatters/magic.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7dc53fbdcc42bd70bd8bb0cc2ae00c823b15da86",
+      "size": 5475,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/7dc53fbdcc42bd70bd8bb0cc2ae00c823b15da86"
+    },
+    {
+      "path": "src/formatters/multiplayerItems.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "57c489b1402ae90ac225ae64e9ca273d3c30c309",
+      "size": 1355,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/57c489b1402ae90ac225ae64e9ca273d3c30c309"
+    },
+    {
+      "path": "src/formatters/playerBosses.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1b870f3cb4105d5e23888c1db5c209836428c149",
+      "size": 9387,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/1b870f3cb4105d5e23888c1db5c209836428c149"
+    },
+    {
+      "path": "src/formatters/spellDamages.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2ab07bb950640ae1deb3bdd92778a5c1b028382e",
+      "size": 2638,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/2ab07bb950640ae1deb3bdd92778a5c1b028382e"
+    },
+    {
+      "path": "src/formatters/spiritAshes.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f2663fbcf8ca8221b42811f97239c20209a63810",
+      "size": 4407,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/f2663fbcf8ca8221b42811f97239c20209a63810"
+    },
+    {
+      "path": "src/formatters/talismans.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "787e9f44dab4edb8760e31846c549757ad53de67",
+      "size": 1127,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/787e9f44dab4edb8760e31846c549757ad53de67"
+    },
+    {
+      "path": "src/formatters/weaponStats.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "97a63ec2ad49090b866dcfbd4ebc2274fdd50781",
+      "size": 4580,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/97a63ec2ad49090b866dcfbd4ebc2274fdd50781"
+    },
+    {
+      "path": "src/formatters/weaponsAffinities.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "52e0c1787346328e43aafb909d8c6d31d5915e7e",
+      "size": 4930,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/52e0c1787346328e43aafb909d8c6d31d5915e7e"
+    },
+    {
+      "path": "src/formatters/weaponsEffects.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6ca2e88962c19a62b3f045fba19764c82cb5e1a2",
+      "size": 837,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/6ca2e88962c19a62b3f045fba19764c82cb5e1a2"
+    },
+    {
+      "path": "src/index.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fe5e274d71cfec438d8c98aeeb1e8b26af71b53c",
+      "size": 500,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/fe5e274d71cfec438d8c98aeeb1e8b26af71b53c"
+    },
+    {
+      "path": "src/types",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "3503731d000711bdf2961165b062d15fe20b5022",
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/trees/3503731d000711bdf2961165b062d15fe20b5022"
+    },
+    {
+      "path": "src/types/armors.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6e5c359802bcf44590626c599941863844faa7de",
+      "size": 61,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/6e5c359802bcf44590626c599941863844faa7de"
+    },
+    {
+      "path": "src/types/camelCase.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3844567171a47080eb155836205707289e2563dd",
+      "size": 412,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/3844567171a47080eb155836205707289e2563dd"
+    },
+    {
+      "path": "src/types/data.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "70fdbf8c096fa686276e82180ef810ffe98a7a53",
+      "size": 239,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/70fdbf8c096fa686276e82180ef810ffe98a7a53"
+    },
+    {
+      "path": "src/types/files.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "91622ffd55c9d7f2f287f99961864d5a0ac3e4b7",
+      "size": 341,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/91622ffd55c9d7f2f287f99961864d5a0ac3e4b7"
+    },
+    {
+      "path": "src/types/items.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e6d87ab7f79b6b541db5c43d772301607396ad89",
+      "size": 159,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/e6d87ab7f79b6b541db5c43d772301607396ad89"
+    },
+    {
+      "path": "src/types/magic.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "743f0a13f5b852f7e1ecd5a635044b96d0d68d76",
+      "size": 55,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/743f0a13f5b852f7e1ecd5a635044b96d0d68d76"
+    },
+    {
+      "path": "src/types/stats.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ace83fc6020ea370ac0397a64f428a61f33c95bf",
+      "size": 199,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/ace83fc6020ea370ac0397a64f428a61f33c95bf"
+    },
+    {
+      "path": "src/types/union.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0a6e6ab230b53156bdedacb1156b5b0dead1acf4",
+      "size": 732,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/0a6e6ab230b53156bdedacb1156b5b0dead1acf4"
+    },
+    {
+      "path": "src/types/weapons.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "85c56ba8b00fd9f67a06a8a5fbed08d666853675",
+      "size": 2194,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/85c56ba8b00fd9f67a06a8a5fbed08d666853675"
+    },
+    {
+      "path": "src/utils",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "0c969290d111518064790eb13df478d99d10bab5",
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/trees/0c969290d111518064790eb13df478d99d10bab5"
+    },
+    {
+      "path": "src/utils/camelCase.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cb0841d683ea0b2e021676cad928e9270845db9c",
+      "size": 521,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/cb0841d683ea0b2e021676cad928e9270845db9c"
+    },
+    {
+      "path": "src/utils/format.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9aca373c8173f7570f79e1f8856a0ce3b94808cd",
+      "size": 206,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/9aca373c8173f7570f79e1f8856a0ce3b94808cd"
+    },
+    {
+      "path": "tsconfig.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "570956aafe407bf6cc5ecf6225674b432c1815c6",
+      "size": 448,
+      "url": "https://api.github.com/repos/misspia/elden-ring-data/git/blobs/570956aafe407bf6cc5ecf6225674b432c1815c6"
+    }
+  ],
+  "truncated": false
+}

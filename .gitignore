@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.sl2*
+*.co2*
+*.bak
+*.log
+*.exe
+*.pack
+.env*
+.venv/
+work/
+project/src/dist/
+project/src/build/
+RingDesk-*.json

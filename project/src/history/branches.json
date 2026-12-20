@@ -1,0 +1,10 @@
+[
+  {
+    "name": "master",
+    "commit": {
+      "sha": "e2028a6e044b920a471388fb4e1c468b31b64350",
+      "url": "https://api.github.com/repos/EldenRingDatabase/erdb/commits/e2028a6e044b920a471388fb4e1c468b31b64350"
+    },
+    "protected": false
+  }
+]

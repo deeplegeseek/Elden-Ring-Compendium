@@ -1,0 +1,39 @@
+ print(ev("""()=>{
+ const check=(v,k)=>{if(!v)throw Error(k)}
+ b=init();b.stats.fill(60);b.tal[0]='A8160';b.sleep=false;b.time=0
+ Object.assign(F,{cycle:1,mode:'goods',target:targets.findIndex(x=>+x.id===38001940),goods44:'G2000740',contacts45:15,wake49:true,steps31:[],autoDecay34:true})
+ delete F.farSleep49;delete F.more46;delete F.bullet45;go('fight')
+ const e=target(),sleep={...draft31,gap:1},item=(k,n=1)=>({...sleep,goods44:k,bullet45:B.goods44[k].bullet,contacts45:n}),hit=item('G2001710')
+ check(calculate31([sleep],e).trace50.length===1,'opt in only')
+ F.farSleep49=false
+ const a=calculate31([sleep,hit,{...hit,gap:5},hit],e)
+ check(a.trace50.some(x=>x[0]===1.6)&&a.trace50.some(x=>x[0]===2)&&a.trace50.some(x=>x[0]===7),'delayed proc and expiry')
+ check(a.rows[1].hit<a.rows[2].hit&&a.stat[4].v===0&&!a.stat[4].sleep48,'smile timing reset')
+ const noHit=calculate31([{...sleep,gap:12},item('G640',1)],e)
+ check(!noHit.trace50.some(x=>x[0]>=5)&&noHit.stat[4].n===1,'no hit no wake')
+ F.target=targets.findIndex(x=>x.n==='Red Bear [Boss]');fight()
+ const bear=calculate31([sleep],target())
+ check(bear.built43[4]===435&&bear.stat[4].v===421&&!bear.stat[4].n,'426 net')
+ const mist=calculate31([item('G3580',15)],{...e,res:e.res.map(()=>9999)})
+ check(mist.built43[0]===390&&mist.stat[0].v===376,'poison window')
+ const edge=calculate31([{...hit,distance49:102.5}],e)
+ check(edge.hp===0&&edge.st===0&&edge.sp===24&&spear49({distance49:102.5}).expired&&!spear49({distance49:102.49}).expired,'boundary')
+ check(goodsName46(hit).includes('30')&&calculate31([item('G3060',106)],e).hp===calculate31([item('G3060')],e).hp,'legacy')
+ b.tal[0]='A2130';check(calculate31([hit],e).hp===a.rows[1].hit,'axe excluded')
+ F.mode='weapon';setWeapon('W9000000');b.coat='G2001450';F.move='R1 1';fight()
+ check(calculate31([draft31],e).stat[4].sleep48===2,'grease')
+ b.coat='';setWeapon('W21500000');F.move='R1 1';fight()
+ check(calculate31([draft31],e).stat[4].sleep48===2,'weapon eternal')
+ setWeapon('W64520000');F.move='Backstab (Ground Stab, PvE) · Hit 1 only';fight()
+ const part=motion33(draft31)
+ check(part.crit41===100&&part[6][1].length===1&&part[6][1][0][1].join()==='400,400,400,400,400'&&calculate31([draft31],e).st===0,'critical')
+ F.steps31=[structuredClone(draft31)];saveFight()
+ for(let n=5;n<=18;n++){
+  const doc=snapshot32();doc.appVersion='3.'+n+'.0'
+  const c=JSON.parse(doc.state['desk.combat2']);delete c.whole44;doc.state['desk.combat2']=JSON.stringify(c)
+  const restored=validate32(doc)['desk.combat2']
+  check((restored.whole44!==false)===(n>=17)&&motion33(restored.steps31[0])[6][1][0][0]===6400530,'migration '+n)
+  validate32(JSON.parse(JSON.stringify(doc)))
+ }
+ return '3.18 migration 3.5–3.18, cloud timing, sleep sources, partial critical, 102.5 m PASS'
+ }"""))

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN" style="--vmap-primary:#e0c284;--vmap-popup:#e0c284;--vmap-tooltip:#e0c284;--vmap-border:1px solid #e0c284">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'">
+<title>Elden Ring · Fextralife 离线地图</title>
+<link rel="stylesheet" href="app/style.css">
+<link rel="stylesheet" href="app/offline.css">
+<link rel="stylesheet" href="/app/frame.css"><link rel="stylesheet" href="/app/layout.css"></head>
+<body>
+<header class="offline-bar">
+ <a style="color:#e0c284;border:1px solid #766443" id="back" href="/loot">← 存档查漏</a><script>document.getElementById("back").href="/loot?layer="+(new URLSearchParams(location.search).get("layer")||"A")</script>
+ <nav aria-label="地图层级"><a href="?layer=A" data-layer="A">地表</a><a href="?layer=B" data-layer="B">地下</a><a href="?layer=C" data-layer="C">灰城</a><a href="?layer=D" data-layer="D">幽影之地</a></nav>
+ <span id="offline-count" class="offline-count"></span>
+ <div class="offline-actions"><button id="export">导出进度</button><button id="import">导入进度</button><button id="help">说明</button></div>
+</header>
+<main id="map-host" aria-label="Elden Ring 交互地图"><div id="loading">正在从本机加载地图…</div></main>
+<dialog id="help-dialog"><h2>Fextralife 离线地图</h2>
+ <p>四层地图、5,111 个标记、原站分类、搜索和点位说明保存在此文件夹。地图程序、底图及图标使用原站文件。</p>
+ <p>拖动移动地图，滚轮缩放；左侧面板按类别筛选、搜索。点击标记查看说明，点击完成按钮记录收集进度。</p>
+ <p>完成进度自动保存在当前浏览器。使用“导出进度”可备份到文件；更换浏览器或电脑后可导入。清除浏览器数据会清除本机进度。</p>
+ <p>点位中的 Wiki 详情页和视频链接仍需联网；部分原站已经失效的附图无法恢复。在线账号、评论和整站攻略不包含在离线包中。</p>
+ <p>地图数据为 2026 年 10 月 16 日保存的快照。Elden Ring 及相关素材属于 FromSoftware / Bandai Namco；地图与程序来自 Fextralife / Valnet。仅供个人离线查阅。</p>
+ <p><a href="使用说明.html" target="_blank">打开完整使用说明与来源记录</a></p>
+ <form method="dialog"><button>返回地图</button></form>
+</dialog>
+<input id="import-file" type="file" accept="application/json,.json" hidden>
+<div id="toast" role="status" hidden></div>
+<script src="app/maps.js"></script>
+<script src="app/engine.js"></script>
+<script src="app/offline.js"></script>
+<script src="/app/layout.js"></script></body></html>

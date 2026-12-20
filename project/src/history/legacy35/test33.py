@@ -1,0 +1,17 @@
+exec(open('../../work/dom30.py',encoding='utf-8-sig').read().split(' p.click')[0]+"""
+ ev=p.evaluate;errors=[];p.on("pageerror",lambda e:errors.append(str(e)))
+ ev("setWeapon('W3180000');F.mode='skill';go('fight');scenario[0]=3;fight();add31()")
+ print(ev("[draft31.art33,fp33(draft31),sp33(draft31),calculate31(steps31(),target()).log]"))
+ assert ev("fp33(draft31)===20 && sp33(draft31)===B.costs[draft31.parts[0][0][0]]")
+ ev("F.mode='weapon';setWeapon('W9000000');F.target=targets.findIndex(x=>x.id==='21200056');F.steps31=[];F.move='R1 1';F.hits33=2;fight();add31();changeStep31(0,'reps',14)")
+ print(ev("[limit33(target(),2,1),calculate31(steps31(),target()).stat[2]]"))
+ assert ev("limit33(target(),2,1)===518&&calculate31(steps31(),target()).log[2][3]===1")
+ ev("F.regen33=100;F.reset33=2;changeStep31(0,'gap',8)")
+ assert ev("calculate31(steps31(),target()).log[2][3]===0 && calculate31(steps31(),target()).breaks===0")
+ ev("audit29();dlg.close();validate32({...snapshot32(),appVersion:'3.0.0'})&&true")
+ p.click('#lang30');p.wait_for_selector('#lang30');ev("audit29()")
+ assert 'Earlier discrepancies' in p.locator('dialog').inner_text()
+ assert not errors, errors
+ print('PASS')
+ br.close()
+""")

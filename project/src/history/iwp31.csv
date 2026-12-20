@@ -1,0 +1,36 @@
+Weapon,1H R1,1H R2,1H Charged R2,1H Running R1,1H Running R2,1H Roll/Crouch R1,1H Jump R1,1H Jump R2,2H R1,2H R2,2H Charged R2,2H Running R1,2H Running R2,2H Roll/Crouch R1,2H Jump R1,2H Jump R2
+Greatswords,-,-,-,-,-,-,-,-,59,59,118,44.25,59,44.25,44.25,59
+Colossal Swords,90,90,180,67.5,90,67.5,67.5,90,90,90,180,67.5,90,67.5,67.5,90
+Curved Greatswords,-,-,-,-,-,-,-,-,59,59,118,44.25,59,44.25,44.25,59
+Longhaft Axe,-,-,-,-,-,-,-,-,70,70,140,52.5,70,52.5,52.5,70
+Other Greataxes,-,-,-,-,-,-,-,-,59,59,118,44.25,59,44.25,44.25,59
+Great Hammers,-,-,-,-,-,-,-,-,77,77,154,57.75,77,57.75,57.75,77
+Giant-Crusher,99,99,198,74.25,99,74.25,74.25,99,99,99,198,74.25,99,74.25,74.25,99
+Ghiza's Wheel,99,198,198,74.25,99,74.25,74.25,99,99,198,198,74.25,99,74.25,74.25,99
+Other Colossal Weapons,99,99,198,74.25,99,74.25,74.25,99,99,99,198,74.25,99,74.25,74.25,99
+Great Spears,-,-,-,-,-,-,59,-,59,59,118,44.25,59,44.25,44.25,59
+Halberds,-,-,-,-,-,-,-,-,52,52,104,39,52,39,39,52
+Mace,-,52,104,-,-,-,-,-,52,52,104,39,52,39,39,52
+Other Hammers,,,,,,,,,52,52,104,39,52,39,39,52
+,,,,,,,,,,,,,,,,
+No innate poise:,,"As of 1.10, your total effective poise is calculated by adding your armor poise to the innate poise of the attack you're using, then multiplying the result by 2.",,,,,,,,,,,,,,
+Reapers*,,"This is done because when innate poise (hyper armor) is active, all incoming poise damage now receives a 0.5 multiplier.",,,,,,,,,,,,,,
+Daggers,,Note that some ashes of war and all magic do not take your armor poise into consideration. Attacks with this behavior are highlighted green on this sheet.,,,,,,,,,,,,,,
+Straight Swords,,"Bull-Goat Talisman works by applying an additional 0.75 multiplier to incoming poise damage. To factor this into your effective poise calculation, just divide your normal result by 0.75.",,,,,,,,,,,,,,
+Thrusting Swords,,,,,,,,,,,,,,,,
+Heavy Thrusting Swords,,"Great Spears have innate poise on an offhand L1, the value of which is the same as the 2H R1.",,,,,,,,,,,,,,
+Curved Swords,,Note that this sheet does not list any attacks that have Super Armor instead of innate poise. Please see this sheet for a list of attacks that have Super Armor.,,,,,,,,,,,,,,
+Katanas,,"See this site for in-depth info on how poise is calculated, as well as other great resources.",,,,,,,,,,,,,,
+Twinblades,,Colossal Swords and Colossal Weapons have innate poise when dual-wielding / powerstancing. Values are the same as 1H.,,,,,,,,,,,,,,
+Axes,,"*Reapers have no innate poise, but they'll ignore certain levels of stagger if hit while attacking.",,,,,,,,,,,,,,
+Hammers (besides Mace),,See this sheet for more info on this particular effect.,,,,,,,,,,,,,,
+Flails,,See the DamageLevel tab of this sheet for info on stagger levels of each attack.,,,,,,,,,,,,,,
+Spears,,See this link for 1.07 values.,,,,,,,,,,,,,,
+Whips,,,,,,,,,,,,,,,,
+Fists,,,,,,,,,,,,,,,,
+Claws,,,,,,,,,,,,,,,,
+Light Bows,,,,,,,,,,,,,,,,
+Bows,,,,,,,,,,,,,,,,
+Greatbows,,,,,,,,,,,,,,,,
+Crossbows,,,,,,,,,,,,,,,,
+Ballistas,,,,,,,,,,,,,,,,
