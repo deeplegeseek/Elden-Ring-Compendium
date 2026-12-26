@@ -3,7 +3,7 @@ import shutil,sys,os
 base=Path(__file__).resolve().parents[1]
 dist=base/'安装包工程'
 work=base.parents[1]/'work'
-stage=Path(os.environ.get('RING_STAGE',work/'release100')).resolve()
+stage=Path(os.environ.get('RING_STAGE',work/'release101public')).resolve()
 def emit(name,s):
  compile(s,name,'exec')
  (stage/name).write_text(s,'utf8')
@@ -15,7 +15,7 @@ s=splice(s,'APP_HOME =','CREATE_NO_WINDOW =','''APP_HOME = Path(sys.executable).
 SCRIPT = APP_HOME / "resources" / "refresh.py"
 SERVICE = APP_HOME / "RingDeskService.exe"
 ''')
-s=s.replace('图鉴与配装 · 1.0','图鉴与配装 · 1.0 安装版').replace('启动后自动打开物品图鉴。配装无需存档，交界地拾遗模块沿用本机高清地图。','内置图鉴、配装、四层高清地图与存档查漏。仅重新提取点位时需要选择游戏目录。').replace('游戏 Game 文件夹','游戏目录（可选）').replace('更新存档点位库','重新提取点位')
+s=s.replace('图鉴与配装 · 1.01','图鉴与配装 · 1.01 安装版').replace('启动后自动打开物品图鉴。配装无需存档，交界地拾遗模块沿用本机高清地图。','内置图鉴、配装、四层高清地图与存档查漏。仅重新提取点位时需要选择游戏目录。').replace('游戏 Game 文件夹','游戏目录（可选）').replace('更新存档点位库','重新提取点位')
 s=s.replace('self.python = installed_python()','self.python = [str(SERVICE)] if SERVICE.is_file() else None')
 s=splice(s,'    def ready(self):','    def set_buttons','''    def ready(self):
         return (APP_HOME / "resources/markers/items.json").is_file() and (APP_HOME / "atlas.pack").is_file()
@@ -34,19 +34,15 @@ s=s.replace('SITE=Path(__file__).resolve().parent/"site"','''if sys.stdout is no
     sys.stderr.reconfigure(encoding='utf-8',line_buffering=True)
 INSTALL=Path(sys.executable).resolve().parent
 SITE=INSTALL/"resources/site"''')
+s=s.replace('PACKAGED_MARKERS = None', 'PACKAGED_MARKERS = INSTALL/"resources/markers"')
 s=s.replace("atlas=(ROOT/'atlas').resolve()", """atlas=(INSTALL/'resources/atlas').resolve()
-    archive=zipfile.ZipFile(INSTALL/'atlas.pack')
-    pointdir=INSTALL/'resources/markers'
     try:
-        if load_json(READY).get('commit')==COMMIT and (ENGINE/'data/items.json').is_file() and (ENGINE/'data/eventflag_bst.txt').is_file():
-            pointdir=ENGINE/'data'
-    except (OSError,ValueError,AttributeError):
-        pass""")
-s=splice(s,'        if not READY.exists()', '        tr=load_json', '''        import er_save as er
-        markers=load_json(pointdir/"items.json")["markers"]
-''')
-s=s.replace('er.load_flag_groups(ENGINE/"data/eventflag_bst.txt")','er.load_flag_groups(pointdir/"eventflag_bst.txt")')
+        archive=zipfile.ZipFile(INSTALL/'atlas.pack')
+    except (OSError,zipfile.BadZipFile):
+        archive=None""")
 s=s.replace('            elif route == "/__health":','''            elif route.startswith(("/tiles/","/assets/")):
+                if archive is None:
+                    return self.send_error(404)
                 try:
                     data=archive.read(route[1:])
                 except KeyError:

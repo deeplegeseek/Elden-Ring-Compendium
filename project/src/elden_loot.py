@@ -31,6 +31,7 @@ from urllib.parse import unquote, urlsplit
 
 
 SITE=Path(__file__).resolve().parent/"site"
+PACKAGED_MARKERS = None
 ROOT=Path(os.environ["LOCALAPPDATA"])/"EldenLoot"
 WORK = ROOT / "loot_checker_data"
 ENGINE = WORK / "engine"
@@ -331,6 +332,12 @@ async function reload() {
     const data = await res.json();
     if (!res.ok) throw Error(data.error || `HTTP ${res.status}`);
     doc = data;
+    if(!data.profiles.length){
+      doc=null;visible=[];selected=-1;char.replaceChildren();renderList();map?.requestDraw()
+      summary.textContent=localStorage.getItem('desk.locale')==='en'?'Choose a save or copy above.':'请在上方选择存档或副本'
+      return
+    }
+    if(data.snapshot)btn.textContent=localStorage.getItem('desk.locale')==='en'?'Reload copy':'重读所选副本'
     const oldCategory = category.value;
     const cats = [...new Set(data.markers.map(m => m.cat).filter(Boolean))].sort();
     category.replaceChildren(new Option("全部", ""), ...cats.map(c => new Option(categoryNames[c] || c, c)));
@@ -607,11 +614,64 @@ def selftest():
     print(f"{len(tests)} 项三态判定测试通过。此测试不验证游戏版本兼容性。")
 
 
-def scan_save(er, path, markers, counts, groups):
+def build_inventory101(pay, ch):
+    """Held inventory only. Layout follows er_save and ClayAmore/ER-Save-Lib
+    (src/save/user_data_x.rs, src/api/inventory.rs). Never infer from loot flags.
+    """
+    import struct
+    g = ch["_player_game_data_offset"]
+    stats = [ch[key] for key in ("vigor", "mind", "endurance", "strength",
+                                 "dexterity", "intelligence", "faith", "arcane")]
+    if any(not 1 <= n <= 99 for n in stats) or sum(stats) != ch["level"] + 79:
+        return {}
+    origin = pay[g + 0xB7]
+    if origin > 9:
+        return {}
+    result = dict(stats=stats, origin=origin)
+    ids = {}
+    cursor = 0x20
+    while cursor < g:
+        handle, item = struct.unpack_from("<II", pay, cursor)
+        cursor += 8 + {8:13, 9:8}.get(handle >> 28, 0)
+        if handle and item != 0xFFFFFFFF:
+            ids[handle] = item & 0x0FFFFFFF
+    if cursor != g:
+        return result
+    cursor = g + 0x1B0 + 13*16 + 3*0x58 + 0x1C
+    owned = set()
+    for capacity in (2688, 384):
+        count, = struct.unpack_from("<I", pay, cursor)
+        if count > capacity:
+            return result
+        cursor += 4
+        used = 0
+        for _ in range(capacity):
+            handle, quantity, _ = struct.unpack_from("<III", pay, cursor)
+            cursor += 12
+            if not quantity or not handle:
+                continue
+            used += 1
+            kind = handle >> 28
+            n = ids.get(handle) if kind in (8,9,12) else handle & 0x0FFFFFFF
+            if n is None or kind not in (8,9,10,11,12):
+                continue
+            if kind == 8:
+                n -= n % 10000  # group upgrades and affinities by weapon
+            owned.add({8:"W",9:"P",10:"A",11:"G",12:"J"}[kind] + str(n))
+        if used != count:
+            return result
+    result["owned"] = sorted(owned)
+    return result
+
+
+def scan_save(er, path, markers=(), counts=None, groups=None):
     # 先做大小和容器边界检查，再让解析器走角色槽的变长结构。
-    if path.stat().st_size > 64 * 1024 * 1024:
+    if isinstance(path, bytes):
+        data = path
+    elif path.stat().st_size > 64 * 1024 * 1024:
         raise ValueError("文件过大，不是支持的原版 PC 存档。")
-    data = path.read_bytes()
+    else:
+        data = path.read_bytes()
     if len(data) < 448 or data[:4] != b"BND4":
         raise ValueError("文件不是支持的 PC BND4 存档。")
 
@@ -619,7 +679,7 @@ def scan_save(er, path, markers, counts, groups):
     if len(entries) != 12 or any(
         off < 448 or size < 16 or off + size > len(data)
         for off, size in entries
-    ):
+    ) or any(off + size > following[0] for (off, size), following in zip(entries, entries[1:])):
         raise ValueError("存档条目越界或格式不匹配。")
     if not er.verify_checksums(data):
         raise ValueError("存档校验失败。请等游戏保存完毕，或改选正常退出后的副本。")
@@ -628,17 +688,27 @@ def scan_save(er, path, markers, counts, groups):
     for pr in er.read_profiles(data)["profiles"]:
         if not pr["active"]:
             continue
+        build_data = {}
+        states = [UNKNOWN] * len(markers)
+        map_error = ""
         try:
             pay = er.slot_payload(data, pr["index"])
             ch = er.read_character(pay)
             if ch["name"] != pr["name"] or ch["level"] != pr["level"]:
                 raise ValueError("角色槽与角色摘要不一致")
-            flags = er.EventFlags(pay, groups)
-            states = [classify(m, counts, flags.get) for m in markers]
             error = ""
+            try:
+                build_data = build_inventory101(pay, ch)
+            except (IndexError, ValueError, KeyError, ArithmeticError):
+                pass  # Unsupported inventory never affects verified pickup flags.
+            if markers:
+                try:
+                    flags = er.EventFlags(pay, groups)
+                    states = [classify(m, counts, flags.get) for m in markers]
+                except Exception:
+                    map_error = "该角色的拾取标记无法读取，所有点位按未知处理。"
         except (AssertionError, ValueError, IndexError, KeyError,
                 OverflowError, ArithmeticError) as exc:
-            states = [UNKNOWN] * len(markers)
             error = f"该角色解析失败：{exc or type(exc).__name__}"
         except Exception as exc:
             # 不支持的结构同样不能当成全图未拾取。
@@ -648,37 +718,66 @@ def scan_save(er, path, markers, counts, groups):
             "slot": pr["index"] + 1,
             "name": pr["name"],
             "level": pr["level"],
+            **build_data,
             "states": states,
             "error": error,
+            **({"map_error": map_error} if map_error else {}),
         })
     if not profiles:
         raise ValueError("没有找到使用中的角色槽。")
     return profiles
 
 
+def point_inputs(er, atlas):
+    pointdir = PACKAGED_MARKERS
+    try:
+        if (load_json(READY).get("commit") == COMMIT and
+                (ENGINE/"data/items.json").is_file() and
+                (ENGINE/"data/eventflag_bst.txt").is_file()):
+            pointdir = ENGINE/"data"
+    except (OSError, ValueError, AttributeError):
+        pass
+    if pointdir is None:
+        raise ValueError("请先初始化存档点位库")
+    markers = load_json(pointdir/"items.json")["markers"]
+    if not markers:
+        raise ValueError("存档点位库为空")
+    tr = load_json(atlas/'coords.json')
+    for m in markers:
+        k="C" if m["map"].startswith("m11_05") else {"M00":"A","M01":"B","M10":"D","M11":"D"}[m["master"]]
+        scale,u,v=tr["B2" if k=="B" and m["px"]+m["py"]>=9120 else k]
+        m.update(master=k,px=m["px"]*scale*2+8*u,py=m["py"]*scale*2+8*v)
+    return markers, Counter(m["flag"] for m in markers), er.load_flag_groups(pointdir/"eventflag_bst.txt")
+
+
 def serve(save_path=None, guide=False):
     import mimetypes
     atlas=(ROOT/'atlas').resolve()
-    path=Path(save_path) if save_path else None
-    js=(atlas/'viewer.js').read_bytes()
-    map_js=js
+    # The desktop launcher passes str(Path("")) == "." for an empty field.
+    path=Path(save_path) if save_path and str(save_path) != "." else None
     manifest=json.dumps(dict(format="png",tileSize=256,masters={k:dict(width=16384,height=16384,nativeZoom=6) for k in "ABCD"})).encode()
-    def scan():
-        if not path or not path.is_file(): raise ValueError("请在应用窗口选择存档，再打开查漏模式")
-        if not READY.exists() or load_json(READY).get("commit")!=COMMIT or sys.flags.optimize:raise ValueError("请先初始化存档点位库")
-        if str(ENGINE/"tools") not in sys.path:sys.path.insert(0,str(ENGINE/"tools"))
+    uploaded = None
+    select_lock = threading.Lock()
+    def scan(source, characters_only=False):
+        if sys.flags.optimize:
+            raise ValueError("存档校验需要启用 Python 断言")
+        if PACKAGED_MARKERS is None and str(ENGINE/"tools") not in sys.path:
+            sys.path.insert(0, str(ENGINE/"tools"))
         import er_save as er
-        markers=load_json(ENGINE/"data/items.json")["markers"]
-        tr=load_json(atlas/'coords.json')
-        for m in markers:
-            k="C" if m["map"].startswith("m11_05") else {"M00":"A","M01":"B","M10":"D","M11":"D"}[m["master"]]
-            scale,u,v=tr["B2" if k=="B" and m["px"]+m["py"]>=9120 else k]
-            m.update(master=k,px=m["px"]*scale*2+8*u,py=m["py"]*scale*2+8*v)
-        groups=er.load_flag_groups(ENGINE/"data/eventflag_bst.txt")
-        return dict(markers=markers,profiles=scan_save(er,path,markers,Counter(m["flag"] for m in markers),groups))
+        inputs = ()
+        if not characters_only:
+            try:
+                inputs = point_inputs(er, atlas)
+            except (OSError, ValueError, KeyError, IndexError, TypeError, AttributeError, AssertionError):
+                pass  # Character data remains available without a working point database.
+        return dict(markers=inputs[0] if inputs else [], profiles=scan_save(er,source,*inputs))
     page = HTML.encode("utf-8")
 
     class Handler(BaseHTTPRequestHandler):
+        def allowed_host(self):
+            port = self.server.server_port
+            return self.headers.get("Host") in {f"127.0.0.1:{port}", f"localhost:{port}"}
+
         def snapshots(self):
             folder=ROOT/'RingDesk'/'Backups3'
             folder.mkdir(parents=True,exist_ok=True)
@@ -691,9 +790,34 @@ def serve(save_path=None, guide=False):
             self.send_bytes(200,json.dumps([x.name for x in entries]).encode(),'application/json')
 
         def do_POST(self):
+            nonlocal uploaded
             import datetime, tempfile
-            host=self.headers.get('Host')
-            if self.path!='/desk-snapshots' or host!=f"127.0.0.1:{self.server.server_port}" or self.headers.get('Origin')!='http://'+host or self.headers.get('Content-Type')!='application/json':
+            if (not self.allowed_host() or self.headers.get('Origin') != 'http://' + self.headers['Host']
+                    or self.headers.get('Transfer-Encoding') is not None):
+                return self.send_error(403)
+            if self.path=='/api/select-save':
+                if self.headers.get('Content-Type')!='application/octet-stream':
+                    return self.send_error(403)
+                if not select_lock.acquire(blocking=False):
+                    return self.send_error(409)
+                try:
+                    size = int(self.headers.get('Content-Length','0'))
+                    if not 448 <= size <= 64 * 1024 * 1024:
+                        return self.send_error(413)
+                    self.connection.settimeout(30)
+                    content = self.rfile.read(size)
+                    if len(content) != size:
+                        return self.send_error(400)
+                    candidate = scan(content)
+                    if not any(not p['error'] for p in candidate['profiles']):
+                        raise ValueError('No valid slot')
+                    uploaded = candidate  # Keep the parsed result only, never archive the file.
+                except Exception:
+                    return self.send_bytes(422,b'{"error":"Invalid or unsupported save"}','application/json')
+                finally:
+                    select_lock.release()
+                return self.send_bytes(200,b'{}','application/json')
+            if self.path!='/desk-snapshots' or self.headers.get('Content-Type')!='application/json':
                 return self.send_error(403)
             try:
                 size=int(self.headers.get('Content-Length','0'))
@@ -728,31 +852,46 @@ def serve(save_path=None, guide=False):
 
         def do_GET(self):
             # 只接受从本机这个端口访问，服务不对局域网开放。
-            if self.headers.get("Host") not in {
-                f"127.0.0.1:{self.server.server_port}",
-                f"localhost:{self.server.server_port}",
-            }:
+            if not self.allowed_host():
                 self.send_error(403)
                 return
             route = unquote(urlsplit(self.path).path)
 
             if route=="/desk-snapshots":
                 return self.snapshots()
-            if route in ("/book","/book/","/book/index.html","/book/ui.js","/book/logic.js","/book/ui.css","/book/data.json","/book/link.js","/book/battle.json","/book/battle.js"):
+            if route in ("/book","/book/","/book/index.html","/book/ui.js","/book/logic.js","/book/ui.css","/book/data.json","/book/link.js","/book/battle.json","/book/battle.js","/book/planner101.js","/book/changes101.css","/book/saves101.js"):
                 name=route.split("/")[-1] if route not in ("/book","/book/") else "index.html"
                 self.send_bytes(200,(SITE/name).read_bytes(),{".html":"text/html; charset=utf-8",".js":"text/javascript",".json":"application/json",".css":"text/css"}[Path(name).suffix])
             elif route == "/loot":
                 self.send_bytes(200, page.replace(b"</body>",b'<script src="/book/link.js"></script></body>'), "text/html; charset=utf-8")
             elif route == "/map.js":
-                self.send_bytes(200, map_js, "text/javascript; charset=utf-8")
+                try:
+                    self.send_bytes(200, (atlas/"viewer.js").read_bytes(), "text/javascript; charset=utf-8")
+                except OSError:
+                    self.send_error(404)
             elif route == "/manifest":
                 self.send_bytes(200, manifest, "application/json")
-            elif route == "/scan":
+            elif route in ("/scan", "/api/save/characters"):
+                current = uploaded
+                characters = route == "/api/save/characters"
                 try:
-                    result = scan()
                     status = 200
-                except Exception as exc:
-                    result = {"error": str(exc) or type(exc).__name__}
+                    result = current
+                    if current is None and path is not None:
+                        result = scan(path, characters)
+                    if result is None:
+                        result = {"profiles":[], "markers":[], "snapshot":False}
+                    elif characters:
+                        result = {"profiles":[{k:v for k,v in p.items() if k not in ('states','map_error')} for p in result['profiles']],
+                                  "snapshot":current is not None}
+                    elif not result['markers']:
+                        status = 422
+                        result = {"error":"角色已读取。查漏需要先初始化点位库，再重新选择存档副本。"}
+                    else:
+                        profiles = [dict(p, error=p.get('map_error') or p['error']) for p in result['profiles']]
+                        result = dict(result, profiles=profiles, snapshot=current is not None)
+                except Exception:
+                    result = {"error": "存档不可用，请选有效的原版 PC 存档副本。"}
                     status = 422
                 self.send_bytes(
                     status,

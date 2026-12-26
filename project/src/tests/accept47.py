@@ -13,7 +13,7 @@ def run(log,*args):
   proc=subprocess.run([sys.executable,'-B','-X','utf8',*args],cwd=build.root,stdout=f,stderr=subprocess.STDOUT)
  print((folder/log).read_text('utf8',errors='replace')[-900:],flush=True)
  proc.check_returncode()
-run('desktop.log','history/desktop100.py')
+run('desktop.log','history/desktop102.py')
 try:
  run('installed.log','tests/installed.py')
 finally:

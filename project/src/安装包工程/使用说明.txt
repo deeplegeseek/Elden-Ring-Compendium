@@ -1,4 +1,4 @@
-法环研习录 1.0　Windows 64 位离线安装版
+法环研习录 1.01　Windows 64 位离线安装版
 
 一、安装与启动
 适用于 Windows 10 / 11 x64。安装到当前用户目录即可，不需要管理员权限。
@@ -10,7 +10,8 @@
 二、存档查漏
 支持 Windows / Steam 原版 ER0000.sl2 或其备份。请待游戏保存完成后使用，推荐选副本。
 自动识别到多个存档时，请核对路径，选择自己要查的角色存档。
-若本地服务已启动，先停止服务，再更换存档并点击“存档查漏”。
+打开“配装模拟 → 从存档导入角色”或“存档查漏 → 换存档”即可选择文件，不必重启服务。网页选择的副本只在本机解析，游戏进度变化后请重新选取文件。
+导入角色时替换出身和八项属性，保留当前模拟装备。战斗推荐可限于该角色已识别的随身物品种类，不计仓库、数量及实际强化。随身清单仅当前页面有效。地图手动清单按浏览器保存，独立于角色拾取状态。
 程序读取存档，不会改写存档。没有存档也能使用图鉴、模拟和攻略地图。
 内置 3,347 个固定拾取点。无独立标记的点位可能显示未知，不代表未拾取。
 战斗模拟中的“参数与核验”会标出未确认机制及资料来源差异。
@@ -37,7 +38,8 @@ Python 运行环境的许可见 resources\Python-LICENSE.txt。
 
 图鉴提供数值范围筛选与大卢恩试算。点击顶部 English 切换网页。启动窗口单独切换。游戏内说明使用本机双语文本，部分社区原文、核查笔记与日志保留原语言。
 
-Elden Ring Compendium 1.0 · Windows x64
+Elden Ring Compendium 1.01 · Windows x64
+Use Build → Import character or Loot → Select save without restarting. The local service reads a snapshot. Select the file again after changes. Import replaces origin and stats while keeping your loadout. Battle suggestions can filter by recognized bag types for this page only, excluding storage, counts and actual upgrades. Manual checklists are shared across characters on this browser profile.
 Launch from Start. Keep the launcher open. Use English in the top bar of the compendium or the map. The launcher has a separate language control. No Python required for ordinary use. To scan loot, select a copy of ER0000.sl2. User progress is stored in the browser. Some community notes and diagnostics retain their source language. Figures marked partial or unverified are estimates. This build is unsigned.
 
 选单可输入名称或编号，点击带 ⓘ 的指标查看解释。战斗模拟可添加动作组合并在本机保存。出手韧性为参数核对结果，未实测。
@@ -77,8 +79,8 @@ Projectile counts assume each link triggers once. They do not guarantee hits. Re
 Combat > Consumables defaults to one hit. Combine branches manually up to 200 hits per segment. Repeat windows start at zero and exclude expiry. Eternal sleep supports cloud or impact plus cloud. Reselect low FP branches with unknown cost. Last-hit options appear in skill or combo results. Missing attacks are marked by the move selector.
 
 
-战斗模拟 · 1.0
-支持导入 3.15、3.16、3.17、3.18、3.19 备份。3.16 及以前导入时未记录的爆发选项沿用仅修正百分比。3.17 起默认整笔修正，已保存的选择优先。无版本的本地状态以结果栏显示为准。
+战斗模拟 · 1.01
+支持导入 3.15、3.16、3.17、3.18、3.19 和 1.0.0 备份。恢复时仍须匹配游戏规则文件的 SHA-256。单套分享码只含配装和条件，不含角色名、存档或随身清单。导入前可预览，确认后替换当前配装。3.16 及以前导入时未记录的爆发选项沿用仅修正百分比。3.17 起默认整笔修正，已保存的选择优先。无版本的本地状态以结果栏显示为准。
 重力石共享波对单个目标只计算一次，旧组合自动重算。鱼叉未填距离的旧步骤按 30 米内计算。连续接触时点和自然恢复为估算。睡眠护符需手动开启附近假设，7 米为弹道半径。永眠保护实验不会自动判定处决资格。
-Combat · 1.0
-Backups through 3.16 retain HP-only burst scaling when unset. 3.17 and later default to whole scaling. Saved choices take priority. Shared gravity waves count once per target. Legacy harpoons assume within 30 m. Cloud timing and recovery are estimates. Sleep proximity requires opt-in. The wake experiment does not grant critical eligibility.
+Combat · 1.01
+1.0.0 backups require the same regulation SHA-256. A build code omits names, save files and inventory. Preview before replacing your build. Backups through 3.16 retain HP-only burst scaling when unset. 3.17 and later default to whole scaling. Saved choices take priority. Shared gravity waves count once per target. Legacy harpoons assume within 30 m. Cloud timing and recovery are estimates. Sleep proximity requires opt-in. The wake experiment does not grant critical eligibility.

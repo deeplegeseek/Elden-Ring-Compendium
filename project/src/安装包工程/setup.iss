@@ -1,12 +1,12 @@
 #ifndef PackageRoot
-#define PackageRoot "..\..\..\work\release100"
+#define PackageRoot "..\..\..\work\release101public"
 #endif
 [Setup]
 AppId={{10C170A9-3980-4FB8-AD56-34CC70B9F9E0}
 AppName=法环研习录
-AppVersion=1.0.0
-AppVerName=法环研习录 1.0
-VersionInfoVersion=1.0.0.0
+AppVersion=1.01
+AppVerName=法环研习录 1.01
+VersionInfoVersion=1.1.0.0
 DefaultDirName={localappdata}\Programs\RingDesk
 DefaultGroupName=法环研习录
 PrivilegesRequired=lowest
@@ -19,7 +19,7 @@ DisableDirPage=no
 UninstallDisplayIcon={app}\法环研习录.exe
 SetupIconFile=..\elden_loot.ico
 OutputDir=..\..
-OutputBaseFilename=法环研习录-1.0.0-Windows-x64-安装包
+OutputBaseFilename=法环研习录-1.01-Windows-x64-安装包
 WizardStyle=modern
 Compression=lzma2/fast
 SolidCompression=no

@@ -67,22 +67,33 @@ with tempfile.TemporaryDirectory() as td:
  m['tools'].update(pyinstaller='fixture',iscc='fixture',iscc_sha256=build.sha(Path(shutil.which('node'))))
  build.seal(stage,m);verify()
  folder=stage.with_name(stage.name+'-smoke');folder.mkdir()
- exe=base/'desk100/dist/法环研习录.exe';exe.parent.mkdir(parents=True);exe.write_bytes(b'fixture')
+ exe=base/'desk101public/dist/法环研习录.exe';exe.parent.mkdir(parents=True);exe.write_bytes(b'fixture')
  def smoke(token):
-  for n,v in {'install.log':'install','uninstall.log':'uninstall','desktop.log':'Verified executable and site '+build.sha(exe)+' 1.0 installed site PASS '+token,'installed.log':'Clean profile smoke tests passed','remove.log':'Uninstall verified'}.items():
+  for n,v in {'install.log':'install','uninstall.log':'uninstall','desktop.log':'Verified executable and site '+build.sha(exe)+' 1.01 installed site PASS '+token,'installed.log':'Clean profile smoke tests passed','remove.log':'Uninstall verified'}.items():
    (folder/n).write_text(v,'utf8')
   record=dict(installer=m['installer'],site=m['site'],suite=build.sha(build.root/'tests/installed.py'),result='PASS')
   (folder/'acceptance.json').write_text(json.dumps(record),'utf8')
   (folder/'acceptance47.json').write_text(json.dumps(build.receipt47(stage,m)),'utf8')
  smoke('first');attach=lambda:build.attach47(stage,out)
- attach();verify();smoke('second');reject(verify);attach();verify()
+ pinned=base/'AI 项目'/'法环研习录.exe'
+ pinned.parent.mkdir();pinned.write_bytes(b'previous')
+ reject(lambda:build.sync_launchers(stage,out,pinned))
+ assert pinned.read_bytes()==b'previous'
+ attach();verify()
+ build.sync_launchers(stage,out,pinned)
+ assert pinned.read_bytes()==(out/'法环研习录.exe').read_bytes()==exe.read_bytes()
+ exe.write_bytes(b'untested')
+ reject(lambda:build.sync_launchers(stage,out,pinned))
+ assert pinned.read_bytes()==b'fixture'
+ exe.write_bytes(b'fixture')
+ smoke('second');reject(verify);attach();verify()
  exe.write_bytes(b'changed');reject(verify);reject(attach);exe.write_bytes(b'fixture')
  proof=folder/'acceptance47.json';saved=proof.read_bytes();proof.write_bytes(b'{}');reject(verify);reject(attach);proof.write_bytes(saved);verify()
  before=build.sha(stage/'manifest.json')
  for case in ['tamper','failed','missing']:
   path=folder/'desktop.log'
   if case=='missing':path.unlink()
-  else:path.write_text('1.0 installed site PASS changed' if case=='tamper' else 'failed','utf8')
+  else:path.write_text('1.01 installed site PASS changed' if case=='tamper' else 'failed','utf8')
   reject(attach)
   assert build.sha(stage/'manifest.json')==before
   smoke('second')

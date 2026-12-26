@@ -1,0 +1,33 @@
+ print(ev("""()=>{
+ const check=(v,k)=>{if(!v)throw Error(k)},near=(a,b)=>Math.abs(a-b)<1e-8
+ const e=target(),axe='W14100000',death=['P5200000','P5200100','P5200200','P5200300']
+ const setup=(w='W11010000',off='',armor=['','','',''])=>({...init(),...bare39(w),stats:Array(8).fill(60),spares:['','',off,'',''],left39:bare39(off),armor})
+ const fx=(c,hit)=>bonus41(c,e,{},[hit])
+ const x=setup('W11010000',axe),storm=setup('W11010000','',['P5252000','','',''])
+ check(near(fx(x,300000840).pre,1.1)&&near(fx(x,302400950).pre,1.1),'Highland Axe 106 and 116')
+ check(near(fx({...x,two:true},300000840).pre,1.1)&&near(fx(setup(axe,axe),300000840).pre,1.1),'active slot and duplicate axe')
+ check(near(fx(setup(axe),300000840).pre,1.1)&&near(fx({...x,spares:[axe,'','','','']},300000840).pre,1),'main vs reserve')
+ check(near(fx(x,300405910).pre,1)&&near(fx(x,300405900).pre,1.1),'separate Starcaller hits')
+ check(near(fx(storm,300000460).pre,1.04)&&fx(storm,300000460).ids.length===1,'storm helm')
+ check(near(fx({...storm,armor:['P5290000','','','']},300000460).pre,1.05),'storm head')
+ check(near(fx({...storm,tal:['A8180','','','']},300000460).post,1.1),'storm talisman separate multiplier')
+ const knight=setup('W14510000','W34030000',death)
+ for(const art of [4130,5130,5140])for(const z of B.skills[art][2]){
+  check(B.tags41[z[1]].includes(133)&&!B.tags41[z[1]].includes(22),'Blinkbolt actual tag')
+  check(near(fx(knight,z[1]).pre,1.02**4)&&fx(knight,z[1]).ids.length===4,'Death Knight per piece, no gravel bonus')
+ }
+ const spell=castSpell(knight,e,0,1,{spell:'G6900',cast:'W34030000',castHand101:'L',up:0})
+ check(near(spell.factor,1.02**4*1.15)&&bonus41(knight,e,{spell42:true,spell:'G6900'},[210690000]).pre===1,'spell counted once')
+ const z=B.skills[5130][2][2],plain=setup('W14510000')
+ const damageOf=c=>skillAttack(c,compute({...c,action:-1,segment41:true}),z,e)
+ const a=damageOf(knight),d=damageOf(plain)
+ check(a.hit>d.hit&&a.stance===d.stance,'attack rate changes damage only')
+ check(fx(setup('W42000000'),5104870).physicalOnly===1.2&&fx(setup('W42000000'),5104870).pre===1,'physical-only arrow')
+ check(fx({...x,armor:['P130000','','','']},300405910).magicOnly===1.02,'Spellblade magic only')
+ check(fx(setup('W8510000'),300300820).post===1.1,'Freyja post-defense')
+ for(const [hit,tags] of Object.entries(B.tags41)){
+  check(near(fx(x,hit).pre,tags.some(t=>t===106||t===116)?1.1:1),'axe category '+hit)
+  check(near(fx(storm,hit).pre,tags.includes(124)?1.04:1),'storm category '+hit)
+ }
+ return '1.0.2 equipment per hit, damage channels, stacked armor and spell separation PASS'
+ }"""))

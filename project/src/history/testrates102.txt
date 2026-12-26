@@ -1,0 +1,29 @@
+ print(ev("""()=>{
+  const check=(ok,k)=>{if(!ok)throw Error(k)},cloak=DB.items.P310100
+  for(const o of Object.values(DB.items))for(const [key,v] of Object.entries(o.effect||{})){
+   if(key.endsWith('Rate'))check(Number.isFinite(v)&&v>0,'invalid rate '+o.id+' '+key)
+  }
+  check(!Object.hasOwn(cloak.effect,'equipWeightChangeRate')&&!effect(cloak).includes('-100%'),'Gravekeeper Cloak')
+  const x={...init(),armor:['P5180000','P310100','',''],tal:['A1032','','','']}
+  const orig=cloak.effect
+  try{
+   for(const value of [0,-1,NaN,Infinity]){
+    cloak.effect={equipWeightChangeRate:value}
+    check(Math.abs(compute(x).mul.equipWeightChangeRate-1.045*1.19)<1e-8,'invalid rate changed weight')
+   }
+  }finally{cloak.effect=orig}
+  const panel=d=>{const c={...init(),...d};return defensePanel101(c,compute(c)).res}
+  const base=panel({}),gain=d=>panel(d).map((v,i)=>v-base[i]).join()
+  const tear={mix:['G11006',''],tal:['A3060','','','']}
+  check(gain({...tear,time:179.99})==='90,90,90,90'&&gain({...tear,time:180})==='0,0,0,0','Speckled Hardtear timer')
+  const left={spares:['W19010000','','W32240000','','W30140000']}
+  check(gain(left)==='50,50,50,0'&&gain({...left,two:true})==='50,50,50,0','active shield and reserve exclusion')
+  check(gain({...left,weapon:'W32240000'})==='50,50,50,0','duplicate resistance effect')
+  check(gain({...tear,...left,weapon:'W19010000'})==='140,140,140,125','weapon, shield and tear')
+  check(gain({body:'G3520',time:39.99})==='45,45,45,45'&&gain({body:'G3520',time:40,tal:['A3060','','','']})==='0,0,0,0','consumable duration')
+  check(Object.keys(B.resistGear102).length===13,'resistance coverage')
+  for(const [id,u] of Object.entries(B.resistGear102))if(id.startsWith('W')){
+   check(gain({weapon:id})===u.res.join()&&gain({spares:['','',id,'','']})===u.res.join(),'resistance in either hand: '+id)
+  }
+  return '1.0.2 resistance and load checks PASS'
+ }"""))

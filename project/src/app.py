@@ -74,7 +74,7 @@ class App:
         self.status = tk.StringVar(value="正在检查环境……")
         self.summary = tk.StringVar(value="")
 
-        root.title("法环研习录 · 图鉴与配装 · 1.0")
+        root.title("法环研习录 · 图鉴与配装 · 1.01")
         root.geometry("950x680")
         root.minsize(730, 540)
         root.configure(bg="#1c211e")
@@ -141,7 +141,7 @@ class App:
     def toggle_language(self):
         self.eng=not self.eng
         self.langbtn.configure(text='简体中文' if self.eng else 'English')
-        self.root.title('Elden Ring Compendium 1.0' if self.eng else '法环研习录 1.0')
+        self.root.title('Elden Ring Compendium 1.01' if self.eng else '法环研习录 1.01')
         words={'法环研习录':'Elden Ring Compendium','游戏 Game 文件夹':'Game folder','存档或备份文件':'Save or backup','浏览…':'Browse…','更新存档点位库':'Refresh pickups','存档查漏':'Check save','打开研习录':'Open compendium','返回主页':'Home','停止本地服务':'Stop service','运行记录':'Activity log'}
         for child,t in self.captions:
             en=words.get(t,t)
@@ -297,7 +297,7 @@ class App:
                 elif kind == "map_url":
                     self.home_url=value
                     self.reopen.configure(state="normal")
-                    self.status.set("主页 " + value + "book/　请保持本窗口运行。换存档前先停止本地服务。")
+                    self.status.set("主页 " + value + "book/　请保持窗口运行。可在配装或存档查漏页切换存档。")
                     if self.process and "guide" not in self.process.args: threading.Thread(target=self.fetch_summary, args=(value,), daemon=True).start()
                 elif kind == "summary":
                     self.summary.set(value)

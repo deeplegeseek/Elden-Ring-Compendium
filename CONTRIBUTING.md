@@ -43,4 +43,4 @@ python ../../verify_runtime.py
 python -B -X utf8 build.py --assets ../../runtime --iscc "C:/Program Files (x86)/Inno Setup 6/ISCC.exe" --pyinstaller (Get-Command pyinstaller).Source
 ```
 
-安装包输出到 project 目录，构建暂存位于 work/release100。需要安装和卸载验收时请用独立测试环境和自己的存档副本，详见 [BUILD.md](project/src/BUILD.md)。打包依赖校验的是 runtime 目录。仓库未附带个人环境、历史抓取的网页缓存、游戏原始二进制文件和本机验收日志。
+安装包输出到 project 目录，构建暂存位于 work/release101public。需要安装和卸载验收时请用独立测试环境和自己的存档副本，详见 [BUILD.md](project/src/BUILD.md)。打包依赖校验的是 runtime 目录。仓库未附带个人环境、历史抓取的网页缓存、游戏原始二进制文件和本机验收日志。

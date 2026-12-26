@@ -71,7 +71,7 @@ for mode in ['guide','check']:
    page.wait_for_selector('#lang30')
    assert ev("all.every(o=>o.n&&o.en&&(o.info||o.desc)&&(o.infoEN||o.descEN)) && targets.every(e=>e.z&&e.n&&e.place30)")
    assert ev("b.weapon==='W11010000' && !compute(b).lack.length && document.title.includes(B.meta.appVersion.split('.').slice(0,2).join('.'))")
-   assert ev("""()=>{Object.assign(F,{mode:'goods',goods44:'G360',cycle:1,proc43:true,target:targets.findIndex(t=>+t.id===21300014)});go('fight');advanced44('a858_040000');const linked=dlg.innerText.includes('600000130');dlg.close();const x=calculate31([draft31],target());F.mode='weapon';F.proc43=false;return linked&&x.built43[3]===380&&x.proc43.burst===313&&B.meta.appVersion==='1.0.0'&&branches47(B.goods44.G3011,B.goods44.G3011.alts[0]).reduce((a,x)=>a+x.count,0)===14&&branches47(B.goods44.G3051,B.goods44.G3051).reduce((a,x)=>a+x.count,0)===14&&B.goods44.G3000.graph[10300002].isEndlessHit===0&&B.goods44.G2001710&&discount43(15,'skill',0)===15&&B.goods44.G340.source[0][2]===70&&calculate31([{...draft31,reps:3}],target()).stat[3].n===1}""")
+   assert ev("""()=>{Object.assign(F,{mode:'goods',goods44:'G360',cycle:1,proc43:true,target:targets.findIndex(t=>+t.id===21300014)});go('fight');advanced44('a858_040000');const linked=dlg.innerText.includes('600000130');dlg.close();const x=calculate31([draft31],target());F.mode='weapon';F.proc43=false;return linked&&x.built43[3]===380&&x.proc43.burst===313&&B.meta.appVersion==='1.01'&&branches47(B.goods44.G3011,B.goods44.G3011.alts[0]).reduce((a,x)=>a+x.count,0)===14&&branches47(B.goods44.G3051,B.goods44.G3051).reduce((a,x)=>a+x.count,0)===14&&B.goods44.G3000.graph[10300002].isEndlessHit===0&&B.goods44.G2001710&&discount43(15,'skill',0)===15&&B.goods44.G340.source[0][2]===70&&calculate31([{...draft31,reps:3}],target()).stat[3].n===1}""")
    print('1.0 throw and animation lookup PASS',flush=True)
    ev("go('fight');add31();store()")
    ev("write32(snapshot32())")
@@ -204,6 +204,30 @@ for mode in ['guide','check']:
     print("2.7 phase / 64 weapons / 68 ammo / recovery PASS",flush=True)
 
     page.click('[data-page=fight]');ev('audit28()');assert ev("document.querySelectorAll('#reviewRows28 details').length")==29
+    ev("dlg.close();go('map')")
+    assert ev("checklistRows101().slice(0,2).map(g=>g.rows.reduce((n,r)=>n+r.n,0))")==[50,25]
+    ev("document.querySelector('#lists101 input').click();validate32(snapshot32())")
+    assert ev("JSON.parse(localStorage.getItem('desk.check101')).length===1")
+    ev("go('build')")
+    page.click('button[onclick="characterDialog101()"]')
+    page.wait_for_selector('#save101 input:enabled')
+    page.set_input_files('#save101 input',save)
+    page.wait_for_selector('#save101 section .primary')
+    record=next(o for o in json.loads(read('/api/save/characters'))['profiles'] if o.get('stats'))
+    assert len(record['stats'])==8 and record['level']==sum(record['stats'])-79
+    assert all(k not in record for k in ('steam_id','states','path'))
+    page.locator('#save101 section .primary').first.click()
+    assert ev("b.stats")==record['stats'] and ev("b.origin")==record['origin']
+    assert ev("owned101.size")>0 or not record.get('owned')
+    if ev("owned101.size"):
+     assert ev("""()=>{F.mode='weapon';F.move='R1 1';go('fight');onlyOwned101=true;recommend43(false);const ok=ranked.every(r=>owned101.has(r.hand.weapon));dlg.close();return ok}""")
+    assert page.request.post(root+'/api/select-save',headers={'Origin':'https://example.invalid','Content-Type':'application/octet-stream'},data=b'no').status==403
+    assert ev("""async()=>{const r=await fetch('/api/select-save',{method:'POST',headers:{'Content-Type':'application/octet-stream'},body:new Uint8Array(512)});return r.status===422}""")
+    assert record in json.loads(read('/api/save/characters'))['profiles']
+    page.goto(root+'/loot')
+    page.wait_for_function('doc?.profiles?.length && !!doc.snapshot')
+    assert ev("!!document.querySelector('#deskNav101 #selectSave101')")
+    print("Character import, local save switch, invalid save rollback, and checklist PASS",flush=True)
    assert not errs,errs[:3]
    br.close()
   print('PASS',mode,flush=True)

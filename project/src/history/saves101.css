@@ -1,0 +1,10 @@
+#lists101{margin-top:22px}
+.list101{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:8px;margin:12px auto}
+.spots101{grid-template-columns:repeat(auto-fit,minmax(116px,1fr))}
+.list101>div{display:flex;align-items:center;gap:8px;background:#101715;padding:6px;border-radius:6px}
+.list101 input{width:18px;height:18px;accent-color:#dfc487}
+.list101 label,.list101 a{display:block;cursor:pointer;margin:0}
+.list101 a{color:#e8ce99}
+#save101 section{margin-block:12px}
+#save101 label{display:flex;gap:12px;flex-wrap:wrap}
+#save101 input{max-width:100%}

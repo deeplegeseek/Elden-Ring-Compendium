@@ -145,7 +145,7 @@ with sync_playwright() as pw:
  ev("go('fight');audit28();rows28('全部')")
  assert ev("document.querySelectorAll('#reviewRows28>details').length===36")
  with p.expect_download(timeout=5000) as pending:ev('audit32();export32()')
- assert pending.value.suggested_filename=='Poise-1.0.csv' and pending.value.path().stat().st_size>100
+ assert pending.value.suggested_filename=='Poise-1.01.csv' and pending.value.path().stat().st_size>100
  print(ev("""()=>{
   const check=(v,m)=>{if(!v)throw Error(m)},old=structuredClone(b),oldF=structuredClone(F)
   b=init();b.spares=Array(5).fill('');b.stats.fill(60);b.two=false;F.mode='weapon';F.steps31=[];F.cycle=1
@@ -600,7 +600,7 @@ with sync_playwright() as pw:
  check(part.crit41===100&&part[6][1].length===1&&part[6][1][0][1].join()==='400,400,400,400,400'&&calculate31([draft31],e).st===0,'critical')
  F.steps31=[structuredClone(draft31)];saveFight()
  const fresh=snapshot32()
- check(fresh.appVersion==='1.0.0','release version')
+ check(fresh.appVersion==='1.01','release version')
  const cf=JSON.parse(fresh.state['desk.combat2']);delete cf.whole44;fresh.state['desk.combat2']=JSON.stringify(cf)
  check(validate32(fresh)['desk.combat2'].whole44!==false,'1.0 is newer than 3.16')
  for(let n=5;n<=19;n++){
@@ -625,6 +625,260 @@ with sync_playwright() as pw:
  assert p.locator('.maps51 .tile').count()==8
  print('1.0 menus, sequence interval and maps PASS')
 
+ print(ev("""()=>{
+ const check=(v,k)=>{if(!v)throw Error(k)},near=(a,b)=>Math.abs(a-b)<1e-8
+ const old=structuredClone(b),prev=structuredClone(F)
+ try{
+  b=init();syncGear();b.stats.fill(45);F.steps31=[];F.mode='spell';F.castHand101='auto'
+  const test=(spell,cast,part=0)=>castSpell(b,target(),part,1,{spell,cast,up:0})
+  for(const hood of ['P120000','P121000']){
+   b.armor=[hood,'P120100','P120200','']
+   check(near(test('G2004910','W33000000').factor,1.06**3),'thorn hood '+hood)
+   check(near(test('G2004910','W33260000').factor,1.2*1.06**3),'thorn staff')
+   check(test('G4000','W33000000').factor===1,'unrelated magic')
+  }
+  b.armor=['','P121100','','']
+  check(test('G4900','W33000000').factor===1,'altered robe')
+  b.armor=['','','','']
+  check(test('G4600','W33280000').factor===1,'Ambush Shard lacks tag 12')
+  check(test('G4610','W33280000').factor===1.3,'Night Shard')
+  assign39('R',bare39('W33280000'));assign39('L',bare39('W33240000'))
+  check(near(test('G4620','W33240000').factor,1.3),'left cast, actual right passive')
+  assign39('L',bare39('W33280000'))
+  check(near(test('G4620','W33280000').factor,1.69),'two staffs')
+  b.two=true
+  check(near(test('G4620','W33280000').factor,1.3),'no phantom offhand')
+  assign39('L',bare39(''))
+  for(const k of ['W34040000','W34090000']){
+   assign39('R',bare39(k));b.two=false
+   const first=test('G6800',k).res.spell[0]
+   b.two=true;check(test('G6800',k).res.spell[0]>first,'two-hand STR '+k)
+  }
+  b.two=false;assign39('R',bare39('W33240000'));b.tal[0]='A3080'
+  const cost=(spell,cast)=>fpModel45(20,'spell',0,b,null,{spell,cast}).raw
+  check(cost('G4000','W33240000')===22.5,'Lusat staff × blade')
+  check(cost('G4000','W33230000')===18,'Azur staff × blade')
+  b.armor[0]='P581000'
+  check(cost('G4000','W33230000')===20.7,'Azur crown')
+  check(cost('G6800','W34040000')===15,'blade applies to incantations')
+  b.armor[0]='P1901000';check(cost('G6800','W34040000')===12.75,'incantation scarab')
+  b.armor[0]='';assign39('L',bare39('W34040000'))
+  check(cost('G6800','W34040000')===15,'staff does not tax incantations')
+  F.spell='G4000';F.cast='W33240000';F.count=1;F.part=0;F.up=0;go('fight')
+  const saved=structuredClone(draft31),expected=Math.ceil(book.G4000.spell[3]*1.125)
+  check(fp33(saved)===expected&&!!document.querySelector('.cast101'),'FP preview')
+  F.cast='W33230000';check(fp33(saved)===expected,'step local FP')
+  F.steps31=[saved];saveFight()
+  for(const bad of [{cast:'W34000000'},{level:99},{castHand101:'bad'}]){
+   const doc=snapshot32(),c=JSON.parse(doc.state['desk.combat2'])
+   Object.assign(c.steps31[0],bad);doc.state['desk.combat2']=JSON.stringify(c)
+   let denied=false;try{validate32(doc)}catch{denied=true}
+   check(denied,'invalid spell backup')
+  }
+  validate32(snapshot32())
+  return 'Spell tags, dual catalysts, STR, FP, snapshot validation PASS'
+ }finally{b=old;F=prev;saveFight()}
+ }"""))
+ print(ev("""async()=>{
+ const check=(a,k)=>{if(!a)throw Error(k)},near=(a,b)=>Math.abs(a-b)<1e-6
+ b=init();syncGear();go('build');store()
+ const snap=snapshot32()
+ snap.appVersion='1.0.0'
+ validate32(snap)
+ for(const diff of [{appVersion:'1.1.0'},{sha256:'00'},{schemaVersion:999}]){
+  let denied=false;try{validate32({...snap,...diff})}catch{denied=true}
+  check(denied,'backup mismatch')
+ }
+ check(B.enemies.every(e=>e.res.length===7&&e.res.every((r,j)=>r!==''&&((r==='Immune')===!!e.immune101[j]))),'immunity flags')
+ check(B.enemies.reduce((n,e)=>n+e.res.filter(r=>r==='Immune').length,0)===11117,'immunity count')
+ check(B.bless.length===21&&[6,13,15,17,19].map(i=>B.bless[i]).join()==='1.425,1.875,1.925,1.975,2.025','DLC precision')
+ check(compute({...b,rune30:'G190'}).hp===Math.floor(compute(b).hp*1.1),'Rune Arc')
+ check(checklistRows101()[3].rows.length===51&&Object.values(B.remembrance101).flat().some(([id,items])=>id===101932&&items.join()==='W3500000,J400000'),'remembrance rewards')
+ check(!B.combatModes101.pvp.enabled&&B.combatModes101.pvp.pvpScale===null,'PvE')
+ check(Object.keys(B.buffCatalog).length===24,'aura/body catalog')
+ for(const [id,u] of Object.entries(B.buffCatalog)){
+  const x={...b,[u.group]:id}
+  check(compute(x).active101.includes(id)&&!compute({...x,time:u.duration}).active101.includes(id),'duration '+id)
+ }
+ const x=compute({...b,aura:'G2003170',body:'G7330'})
+ check(near(x.post101[0],1.127*1.25)&&x.active101.length===2,'aura and body')
+ const z=defensePanel101({...b,tal:['A3070','','',''],spares:['','','W33230000','','']},compute(b))
+ check(z.dex===70&&z.flat.length===5&&z.res.length===4&&[...z.flat,...z.res].every(Number.isFinite),'defense and cast cap')
+ check(origins101().length===10&&origins101()[0].level===1&&origins101()[0].i===9,'Wretch')
+ b.stats.fill(60);b.tal[0]='A2050';b.full=true;b.aura='G6600';b.body='G7330'
+ assign39('L',bare39('W33230000'));update()
+ check(document.querySelectorAll('.main101>div').length===8&&document.querySelectorAll('.gain101').length===8,'gains')
+ const p={...armorPref101,goal:101}
+ check(!solveArmor101(panel40(b),p),'armor alone cannot reach 101')
+ b.tal[1]='A1210'
+ const a=solveArmor101(panel40(b),p)
+ check(a&&a.r.poise>=101&&a.r.ratio<.7,'101 poise')
+ const y=solveArmor101({...panel40(b),armor:a.armor},{...p,goal:51,lock:[true,false,false,true]})
+ check(y.r.poise>=51&&y.armor[0]===a.armor[0]&&y.armor[3]===a.armor[3],'51 poise locks')
+ const share=await pack101({...b,name:'dont export',owned:['test']}),v=await unpack101(share)
+ check(v.left39.weapon===b.left39.weapon&&v.full&&v.stats.join()===b.stats.join()&&!v.name&&!v.owned,'share whitelist')
+ for(const code of ['ER1.D.abc',share.slice(0,-10),'ER1.J.'+btoa(JSON.stringify([B.meta.sha256,{...v,time:'100'}])).replaceAll('+','-').replaceAll('/','_').replaceAll('=','')]){
+  let denied=false;try{await unpack101(code)}catch{denied=true}
+  check(denied,'bad share')
+ }
+ b=init();syncGear();go('build')
+ await share101();document.querySelector('#code101').value=share;await preview101()
+ check(b.stats[0]===10,'preview only');document.querySelector('#preview101 button').click();check(b.stats[0]===60,'apply')
+ for(const [kind,k] of [['武器','ar'],['武器','critical'],['防具','ratio'],['魔法','fp']]){
+  const arr=all.filter(o=>o.t===kind);sort101=k;const scores=rankList101(arr)
+  check(scores.size>10&&scores.get(arr[0].id)===(k==='fp'?Math.min:Math.max)(...scores.values()),'rank '+k)
+ }
+ sort101=''
+ return '1.01 data, legacy SHA, buffs, defensive stats, progression, optimizer, share and sort PASS'
+ }"""))
+ with p.expect_download() as d:
+  ev('card101()')
+ assert d.value.path().read_bytes().startswith(bytes.fromhex('89504e470d0a1a0a'))
+ for width in (1440,768):
+  p.set_viewport_size({'width':width,'height':900})
+  for route in ('book','build','fight','enemy','map'):
+   ev('route=>go(route)',route)
+   assert ev('document.documentElement.scrollWidth<=innerWidth'),(width,route)
+ print('Build PNG and desktop/tablet widths PASS')
+ print(ev("""()=>{
+  const check=(ok,k)=>{if(!ok)throw Error(k)},cloak=DB.items.P310100
+  for(const o of Object.values(DB.items))for(const [key,v] of Object.entries(o.effect||{})){
+   if(key.endsWith('Rate'))check(Number.isFinite(v)&&v>0,'invalid rate '+o.id+' '+key)
+  }
+  check(!Object.hasOwn(cloak.effect,'equipWeightChangeRate')&&!effect(cloak).includes('-100%'),'Gravekeeper Cloak')
+  const x={...init(),armor:['P5180000','P310100','',''],tal:['A1032','','','']}
+  const orig=cloak.effect
+  try{
+   for(const value of [0,-1,NaN,Infinity]){
+    cloak.effect={equipWeightChangeRate:value}
+    check(Math.abs(compute(x).mul.equipWeightChangeRate-1.045*1.19)<1e-8,'invalid rate changed weight')
+   }
+  }finally{cloak.effect=orig}
+  const panel=d=>{const c={...init(),...d};return defensePanel101(c,compute(c)).res}
+  const base=panel({}),gain=d=>panel(d).map((v,i)=>v-base[i]).join()
+  const tear={mix:['G11006',''],tal:['A3060','','','']}
+  check(gain({...tear,time:179.99})==='90,90,90,90'&&gain({...tear,time:180})==='0,0,0,0','Speckled Hardtear timer')
+  const left={spares:['W19010000','','W32240000','','W30140000']}
+  check(gain(left)==='50,50,50,0'&&gain({...left,two:true})==='50,50,50,0','active shield and reserve exclusion')
+  check(gain({...left,weapon:'W32240000'})==='50,50,50,0','duplicate resistance effect')
+  check(gain({...tear,...left,weapon:'W19010000'})==='140,140,140,125','weapon, shield and tear')
+  check(gain({body:'G3520',time:39.99})==='45,45,45,45'&&gain({body:'G3520',time:40,tal:['A3060','','','']})==='0,0,0,0','consumable duration')
+  check(Object.keys(B.resistGear102).length===13,'resistance coverage')
+  for(const [id,u] of Object.entries(B.resistGear102))if(id.startsWith('W')){
+   check(gain({weapon:id})===u.res.join()&&gain({spares:['','',id,'','']})===u.res.join(),'resistance in either hand: '+id)
+  }
+  return '1.01 resistance and load checks PASS'
+ }"""))
+ print(ev("""()=>{
+ const check=(v,k)=>{if(!v)throw Error(k)},near=(a,b)=>Math.abs(a-b)<1e-8
+ const e=target(),axe='W14100000',death=['P5200000','P5200100','P5200200','P5200300']
+ const setup=(w='W11010000',off='',armor=['','','',''])=>({...init(),...bare39(w),stats:Array(8).fill(60),spares:['','',off,'',''],left39:bare39(off),armor})
+ const fx=(c,hit)=>bonus41(c,e,{},[hit])
+ const x=setup('W11010000',axe),storm=setup('W11010000','',['P5252000','','',''])
+ check(near(fx(x,300000840).pre,1.1)&&near(fx(x,302400950).pre,1.1),'Highland Axe 106 and 116')
+ check(near(fx({...x,two:true},300000840).pre,1.1)&&near(fx(setup(axe,axe),300000840).pre,1.1),'active slot and duplicate axe')
+ check(near(fx(setup(axe),300000840).pre,1.1)&&near(fx({...x,spares:[axe,'','','','']},300000840).pre,1),'main vs reserve')
+ check(near(fx(x,300405910).pre,1)&&near(fx(x,300405900).pre,1.1),'separate Starcaller hits')
+ check(near(fx(storm,300000460).pre,1.04)&&fx(storm,300000460).ids.length===1,'storm helm')
+ check(near(fx({...storm,armor:['P5290000','','','']},300000460).pre,1.05),'storm head')
+ check(near(fx({...storm,tal:['A8180','','','']},300000460).post,1.1),'storm talisman separate multiplier')
+ const knight=setup('W14510000','W34030000',death)
+ for(const art of [4130,5130,5140])for(const z of B.skills[art][2]){
+  check(B.tags41[z[1]].includes(133)&&!B.tags41[z[1]].includes(22),'Blinkbolt actual tag')
+  check(near(fx(knight,z[1]).pre,1.02**4)&&fx(knight,z[1]).ids.length===4,'Death Knight per piece, no gravel bonus')
+ }
+ const spell=castSpell(knight,e,0,1,{spell:'G6900',cast:'W34030000',castHand101:'L',up:0})
+ check(near(spell.factor,1.02**4*1.15)&&bonus41(knight,e,{spell42:true,spell:'G6900'},[210690000]).pre===1,'spell counted once')
+ const z=B.skills[5130][2][2],plain=setup('W14510000')
+ const damageOf=c=>skillAttack(c,compute({...c,action:-1,segment41:true}),z,e)
+ const a=damageOf(knight),d=damageOf(plain)
+ check(a.hit>d.hit&&a.stance===d.stance,'attack rate changes damage only')
+ check(fx(setup('W42000000'),5104870).physicalOnly===1.2&&fx(setup('W42000000'),5104870).pre===1,'physical-only arrow')
+ check(fx({...x,armor:['P130000','','','']},300405910).magicOnly===1.02,'Spellblade magic only')
+ check(fx(setup('W8510000'),300300820).post===1.1,'Freyja post-defense')
+ for(const [hit,tags] of Object.entries(B.tags41)){
+  check(near(fx(x,hit).pre,tags.some(t=>t===106||t===116)?1.1:1),'axe category '+hit)
+  check(near(fx(storm,hit).pre,tags.includes(124)?1.04:1),'storm category '+hit)
+ }
+ return '1.01 equipment per hit, damage channels, stacked armor and spell separation PASS'
+ }"""))
+ print(ev("""()=>{
+  const check=(v,msg)=>{if(!v)throw Error(msg)}
+  b=init();syncGear();F.mode='weapon';F.steps31=[];go('build')
+  const prep=()=>Object.assign(b,{coat:'G4460',coatCast101:'W33090000',coatLevel101:7,correction:240})
+  const cleared=g=>g.coatCast101===''&&g.coatLevel101===0&&g.correction===100
+  prep();check(validCoatTool102(b),'Carian tool')
+  selected='G6960';applyCoating();check(cleared(b)&&b.coat==='G6960','catalog spell switch')
+  prep();setWeapon('W1000000');check(cleared(b)&&!b.coat,'catalog weapon switch')
+  prep();rank();dlg.querySelector('button[onclick*="b.aff="]').click()
+  check(cleared(b)&&!b.coat,'affinity compare')
+  setWeapon('W11010000');prep()
+  const ash=ashes(book[b.weapon])[0].id
+  changeAsh41('R',ash);check(cleared(b)&&!b.coat&&b.ash===ash,'combat ash')
+  b=init();syncGear();prep();go('build')
+  assign39('L',{...copy39(b)})
+  edit39('L','coat','G6960')
+  check(cleared(b.left39)&&b.coatCast101==='W33090000','left-hand reset isolated')
+  const valid=cleanBuild101(panel40(b));checkBuild101(valid)
+  for(const diff of [{coat:''},{coat:'G6960'},{coatCast101:''},{coatLevel101:999}]){
+   let failed=false
+   try{checkBuild101({...valid,...diff})}catch{failed=true}
+   check(failed,'stale coating in share code')
+  }
+  checkBuild101({...valid,coat:'G6960',coatCast101:'W34040000',coatLevel101:0})
+  const old=snapshot32();old.appVersion='1.0.1'
+  const stale={...valid,coat:'G6960'}
+  old.state['desk.b']=JSON.stringify(stale);old.state['desk.plans']=JSON.stringify([{name:'old',b:stale}])
+  const migrated=validate32(old)
+  check(cleared(migrated['desk.b'])&&cleared(migrated['desk.plans'][0].b)&&migrated['desk.b'].coat==='G6960','old build retains coating and drops incompatible tool')
+  const savedSteps=normalizeSaved102('chains31',[{steps:[stale,valid]}])[0].steps
+  check(savedSteps.length===2&&cleared(savedSteps[0])&&savedSteps[1].coatLevel101===7,'step migration')
+  b=init();syncGear();b.stats[3]=80;go('build')
+  const pool=all.filter(o=>o.t==='武器'),r=compute(panel40(b)),names=new Map()
+  sort101='ar';const scores=rankList101(pool,names)
+  let improved=0
+  for(const o of pool){
+   const ws=variants(o),values=ws.map(w=>weaponStats(w,DB.reg.reinforceTypes[w.reinforceTypeId].length-1,r.stats,false).ar)
+   check(scores.get(o.id)===Math.max(...values)&&!!names.get(o.id),'best affinity '+o.id)
+   if(scores.get(o.id)>values[0])improved++
+  }
+  check(improved>0,'best beats base')
+  sort101='baseAR';const plain=rankList101(pool)
+  check(pool.every(o=>plain.get(o.id)===weaponStats(variants(o)[0],99,r.stats,false).ar),'base affinity')
+  sort101='';b.armor[0]='P120000';owned101=new Set(['P120100','P120200','W11010000'])
+  const pref={...armorPref101,bag:true,goal:0,lock:[true,false,false,false]}
+  const allowed=armorPool102(b,pref)
+  check(allowed.length===3&&armorPool102(b,{...pref,bag:false})===all,'bag and currently worn')
+  const set=solveArmor101(panel40(b),pref,allowed)
+  check(set.armor[0]==='P120000'&&!set.armor[3]&&set.armor.every(id=>!id||allowed.includes(book[id])),'limited armor set')
+  b.tal[0]='A8220';update();check(!!document.querySelector('.bag102 input')&&(EN30?['Unsheathe','Square Off','Night-and-Flame Stance','Transient Moonlight','Muleta','Overhead Stance','Wing Stance','Moon-and-Fire Stance']:stanceArts102.map(id=>B.skills[id][0])).every(name=>document.querySelector('.triggers101 label[title]').title.includes(name)),'stance and bag')
+  owned101.clear();update();check(!document.querySelector('.bag102')&&armorPool102(b,pref)===all,'bag cleared')
+  {
+   cat='武器';term='';sub101='';go('book')
+   const sort=document.querySelector('.filter101 label:last-of-type select')
+   sort.value='ar';sort.dispatchEvent(new Event('change'))
+   check(document.querySelector('#results button').classList.contains('on'),'first sorted result visible')
+  }
+  return ['1.01 coating, backup, inventory, best affinity and stance PASS',pool.length,improved]
+ }"""))
+ for width in (1440,774):
+  p.set_viewport_size(dict(width=width,height=900))
+  for route in ('book','build','fight','enemy','map'):
+   ev("""route=>{if(route==='fight'){F.mode='spell';F.target=targets.findIndex(e=>e.place.includes('[DLC]'))}go(route);refresh31()}""",route)
+   assert ev("""()=>Array.from(document.querySelectorAll('select')).filter(s=>s.offsetWidth).every(s=>{
+    const css=getComputedStyle(s)
+    return s.offsetHeight===36&&css.appearance==='none'&&css.whiteSpace==='nowrap'&&css.backgroundImage.includes('svg')
+   })"""),(width,route)
+   assert ev('document.documentElement.scrollWidth<=innerWidth'),(width,route)
+   if route=='build':
+    assert ev("""()=>{const inputs=[...document.querySelectorAll('.stat input')]
+     const rune=document.querySelector('.buffInputs101 label'),text=document.createRange()
+     text.selectNodeContents(rune.firstChild)
+     return inputs.length===8&&new Set(inputs.map(x=>x.getBoundingClientRect().left)).size===1&&text.getClientRects().length===1&&!!document.querySelector('#right39 select[data-plain]:not([hidden])')&&!!document.querySelector('#right39 .picker31')
+    }""")
+   if route=='fight':
+    assert ev("""['F.up=+','F.cycle=+','F.bless=+'].every(k=>[...document.querySelectorAll('select[data-plain]')].some(s=>s.getAttribute('onchange').startsWith(k)&&!s.hidden))""")
+ print('1.01 desktop and narrow Edge layout PASS')
  assert not errors,errors
  br.close()
 server.shutdown()

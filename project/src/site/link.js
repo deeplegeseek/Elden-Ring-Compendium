@@ -15,7 +15,7 @@ function mount30(data,atlas=false){
   document.body.append(button)
  }else{
   document.querySelector('header').append(button)
-  document.title=tx30('法环研习录','Elden Ring Compendium')+' 1.0'
+  document.title=tx30('法环研习录','Elden Ring Compendium')+' 1.01'
  }
  const labels=Object.fromEntries(WORDS30.trim().split('\n').map(s=>s.split('=')))
  labels['四层统计']='All layers';const exact=new Map(),reverse=new Map(),key=s=>s.trim().replace(/\s+/g,' ')
@@ -70,10 +70,58 @@ const WORDS30="法环研习录=Elden Ring Compendium\n物品图鉴=Items\n配装
 fetch('/book/data.json').then(r=>r.json()).then(d=>mount30(d,true));
 (()=>{
  const q=new URLSearchParams(location.search),dest=q.get('target')
- const home=document.createElement('a')
- home.href='/book/';home.textContent='‹  研习录'
- home.style.cssText='position:fixed;z-index:17;right:16px;top:calc(50% - 20px);font:14px Microsoft YaHei;background:#181818;color:#e0c284;border:1px solid #555;border-radius:8px;padding:10px;text-decoration:none'
- document.body.append(home)
+ const t=tx30,loot=location.pathname==='/loot',bar=document.createElement('nav'),style=document.createElement('style')
+ bar.id='deskNav101';bar.setAttribute('data-native','');bar.setAttribute('aria-label',t('研习录导航','Compendium'))
+ style.textContent=`
+ :root{--panel:#101715;--gold:#e6c489}
+ #deskNav101{position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:16;max-width:calc(100% - 660px);white-space:nowrap;overflow:auto;display:flex;align-items:center;background:#101715f5;border:1px solid #4c5b50;border-radius:9px;font:13px/1.5 "Microsoft YaHei",sans-serif;scrollbar-width:thin}
+ #deskNav101 a,#deskNav101 button{display:inline-flex;align-items:center;min-height:32px;padding:4px 9px;border:none;font:inherit;background:none;color:#e6e4dd;text-decoration:none;cursor:pointer}
+ #deskNav101 a[aria-current],#deskNav101 button,#deskNav101 a:hover{color:#e6c489;background:#29372e}
+ #deskNav101 input[hidden]{display:none!important}
+ #chrome #fex-top{top:48px}
+ .loot #summary{top:108px}
+ @media(max-width:999px){
+ #deskNav101{left:6px;right:6px;max-width:none;transform:none}
+ #chrome #filters,.atlas:not(.fold) #chrome #filters,.loot:not(.fold) #chrome #filters{top:48px}
+ .loot #summary,.atlas #card{top:96px}
+ .loot #side{top:98px}
+ }`
+ document.head.append(style)
+ for(const [page,z,en] of [['book','图鉴','Items'],['build','配装','Build'],['fight','战斗','Combat'],['enemy','敌人','Enemies'],['guide','全图攻略','Guide'],['loot','存档查漏','Loot']]){
+  const a=document.createElement('a')
+  a.textContent=t(z,en)
+  if(['guide','loot'].includes(page)){
+   const isLoot=page==='loot'
+   const path=()=> (isLoot?'/loot':'/')+'?layer='+(new URLSearchParams(location.search).get('layer')||'A')
+   a.href=path();a.onclick=()=>{a.href=path()}
+   if(loot===isLoot)a.setAttribute('aria-current','page')
+  }else{
+   a.href='/book/?page='+page
+   a.onclick=()=>sessionStorage.setItem('page30',page)
+  }
+  bar.append(a)
+ }
+ if(loot){
+  const select=document.createElement('input'),button=document.createElement('button')
+  select.type='file';select.hidden=true;select.accept='.sl2,.bak';select.id='selectSave101'
+  button.textContent=t('换存档','Select save')
+  button.onclick=()=>select.click()
+  select.onchange=async()=>{
+   const file=select.files[0]
+   if(!file)return
+   button.disabled=true
+   try{
+    if(!file.size||file.size>64*1024*1024)throw Error()
+    const res=await fetch('/api/select-save',{method:'POST',headers:{'Content-Type':'application/octet-stream'},body:file})
+    if(!res.ok)throw Error()
+    char.replaceChildren();await reload()
+   }catch{
+    alert(t('未切换，当前结果未变。请选择有效的原版 PC 存档副本。','Save unchanged. Choose a valid PC save copy.'))
+   }finally{select.value='';button.disabled=false}
+  }
+  bar.prepend(select,button)
+ }
+ document.body.append(bar)
  if(!dest)return
  if(location.pathname==='/loot'){
   let tries=0

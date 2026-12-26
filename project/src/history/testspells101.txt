@@ -1,0 +1,54 @@
+ print(ev("""()=>{
+ const check=(v,k)=>{if(!v)throw Error(k)},near=(a,b)=>Math.abs(a-b)<1e-8
+ const old=structuredClone(b),prev=structuredClone(F)
+ try{
+  b=init();syncGear();b.stats.fill(45);F.steps31=[];F.mode='spell';F.castHand101='auto'
+  const test=(spell,cast,part=0)=>castSpell(b,target(),part,1,{spell,cast,up:0})
+  for(const hood of ['P120000','P121000']){
+   b.armor=[hood,'P120100','P120200','']
+   check(near(test('G2004910','W33000000').factor,1.06**3),'thorn hood '+hood)
+   check(near(test('G2004910','W33260000').factor,1.2*1.06**3),'thorn staff')
+   check(test('G4000','W33000000').factor===1,'unrelated magic')
+  }
+  b.armor=['','P121100','','']
+  check(test('G4900','W33000000').factor===1,'altered robe')
+  b.armor=['','','','']
+  check(test('G4600','W33280000').factor===1,'Ambush Shard lacks tag 12')
+  check(test('G4610','W33280000').factor===1.3,'Night Shard')
+  assign39('R',bare39('W33280000'));assign39('L',bare39('W33240000'))
+  check(near(test('G4620','W33240000').factor,1.3),'left cast, actual right passive')
+  assign39('L',bare39('W33280000'))
+  check(near(test('G4620','W33280000').factor,1.69),'two staffs')
+  b.two=true
+  check(near(test('G4620','W33280000').factor,1.3),'no phantom offhand')
+  assign39('L',bare39(''))
+  for(const k of ['W34040000','W34090000']){
+   assign39('R',bare39(k));b.two=false
+   const first=test('G6800',k).res.spell[0]
+   b.two=true;check(test('G6800',k).res.spell[0]>first,'two-hand STR '+k)
+  }
+  b.two=false;assign39('R',bare39('W33240000'));b.tal[0]='A3080'
+  const cost=(spell,cast)=>fpModel45(20,'spell',0,b,null,{spell,cast}).raw
+  check(cost('G4000','W33240000')===22.5,'Lusat staff × blade')
+  check(cost('G4000','W33230000')===18,'Azur staff × blade')
+  b.armor[0]='P581000'
+  check(cost('G4000','W33230000')===20.7,'Azur crown')
+  check(cost('G6800','W34040000')===15,'blade applies to incantations')
+  b.armor[0]='P1901000';check(cost('G6800','W34040000')===12.75,'incantation scarab')
+  b.armor[0]='';assign39('L',bare39('W34040000'))
+  check(cost('G6800','W34040000')===15,'staff does not tax incantations')
+  F.spell='G4000';F.cast='W33240000';F.count=1;F.part=0;F.up=0;go('fight')
+  const saved=structuredClone(draft31),expected=Math.ceil(book.G4000.spell[3]*1.125)
+  check(fp33(saved)===expected&&!!document.querySelector('.cast101'),'FP preview')
+  F.cast='W33230000';check(fp33(saved)===expected,'step local FP')
+  F.steps31=[saved];saveFight()
+  for(const bad of [{cast:'W34000000'},{level:99},{castHand101:'bad'}]){
+   const doc=snapshot32(),c=JSON.parse(doc.state['desk.combat2'])
+   Object.assign(c.steps31[0],bad);doc.state['desk.combat2']=JSON.stringify(c)
+   let denied=false;try{validate32(doc)}catch{denied=true}
+   check(denied,'invalid spell backup')
+  }
+  validate32(snapshot32())
+  return 'Spell tags, dual catalysts, STR, FP, snapshot validation PASS'
+ }finally{b=old;F=prev;saveFight()}
+ }"""))

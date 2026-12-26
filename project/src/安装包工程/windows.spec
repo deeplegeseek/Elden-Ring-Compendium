@@ -1,6 +1,6 @@
 from pathlib import Path
 import os
-root=Path(os.environ.get('RING_STAGE',Path(SPECPATH).parents[2]/'work/release100')).resolve()
+root=Path(os.environ.get('RING_STAGE',Path(SPECPATH).parents[2]/'work/release101public')).resolve()
 def build(name,script,console):
     a=Analysis([str(root/script)],pathex=[str(root)],binaries=[],datas=[],hiddenimports=[],excludes=[],optimize=0)
     pyz=PYZ(a.pure)

@@ -17,8 +17,10 @@ inputs+=['history/'+k for k in ['data43.py','upgrade43.py','combat43.js','check4
 inputs+=['localmotion.py','battle_data.py','extract.py','history/AttackElementCorrectParam.xml','history/base43','history/base44','history/deployed43.py','history/upgrade44.py','history/combat44.js','history/data44.py','history/check44.txt']
 inputs+=['history/base45','history/upgrade45.py','history/data45.py','history/combat45.js','history/check45.txt','history/baseline.json','history/origdata.json','history/frame.json','history/moves','defs']+['cache/'+p.name for p in sorted((root/'cache').glob('*.xml'))]
 inputs+=['history/base46','history/desktop314.py','history/data46.py','history/upgrade46.py','history/combat46.js','history/check46.txt','history/twins46.json']
-inputs+=['history/base47','history/desktop315.py','history/desktop316.py','history/desktop317.py','history/desktop318.py','history/desktop319.py','history/desktop100.py','history/base100','history/release100.py','history/base51','history/upgrade51.py','history/layout51.css','history/check51.txt','history/base50','history/status50.js','history/combat50.js','history/upgrade50.py','history/check50.txt','history/base49','history/data49.py','history/upgrade49.py','history/combat49.js','history/check49.txt','history/base48','history/data48.py','history/upgrade48.py','history/combat48.js','history/check48.txt','history/data47.py','history/upgrade47.py','history/combat47.js','history/check47.txt','history/receipt47.txt','history/testbuild47.txt','tests/accept47.py']
-suites=['tests/run.py','tests/extra36.py','tests/build_test.py']
+inputs+=['history/base47','history/desktop315.py','history/desktop316.py','history/desktop317.py','history/desktop318.py','history/desktop319.py','history/desktop100.py','history/desktop101.py','history/audit101.py','history/SpEffectParam.json','history/buffs101.json','history/spells101.json','history/base100','history/release100.py','history/base51','history/upgrade51.py','history/layout51.css','history/check51.txt','history/base50','history/status50.js','history/combat50.js','history/upgrade50.py','history/check50.txt','history/base49','history/data49.py','history/upgrade49.py','history/combat49.js','history/check49.txt','history/base48','history/data48.py','history/upgrade48.py','history/combat48.js','history/check48.txt','history/data47.py','history/upgrade47.py','history/combat47.js','history/check47.txt','history/receipt47.txt','history/testbuild47.txt','tests/accept47.py']
+inputs+=['history/buffs101.py','history/spells101.py','history/testspells101.txt']
+inputs+=['history/desktop102.py','history/atk41.xml','history/tags102.py','history/tags102.json','history/rates102.py','history/rates102.json','history/update102.py','tests/save102.py']
+suites=['tests/run.py','tests/extra36.py','tests/save102.py','tests/build_test.py']
 def run_suites(folder):
  folder.mkdir()
  results={}
@@ -34,15 +36,33 @@ def run_suites(folder):
  return results
 def inventory(stage):
  return sorted(p.relative_to(stage).as_posix() for p in stage.rglob('*') if p.relative_to(stage).as_posix() not in ('manifest.json','manifest.sha256'))
+def desktop_path(stage):
+ return Path(os.environ.get('RING_DESKTOP',stage.parent/'desk101public/dist/法环研习录.exe'))
+def sync_launchers(stage,out,pinned):
+ # A failed or partial build must never replace either working launcher.
+ m=read_manifest(stage)
+ if not m.get('acceptance') or not m.get('desktop'):raise ValueError('Missing desktop acceptance')
+ source=desktop_path(stage)
+ if sha(source)!=m['desktop']:raise ValueError('Unverified desktop launcher')
+ for dest in [out/'法环研习录.exe',pinned]:
+  if not dest.parent.is_dir():continue
+  if dest.exists() and sha(dest)==m['desktop']:continue
+  with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
+   candidate=Path(tmp)/dest.name
+   shutil.copy2(source,candidate)
+   if sha(candidate)!=m['desktop']:raise ValueError('Launcher staging failure')
+   candidate.replace(dest)
+  if sha(dest)!=m['desktop']:raise ValueError('Launcher sync failed')
+  print('Verified launcher',dest)
 def desktop48(stage):
- exe=Path(os.environ.get('RING_DESKTOP',stage.parent/'desk100/dist/法环研习录.exe'))
+ exe=desktop_path(stage)
  if not exe.is_file():raise ValueError('Desktop executable missing')
  return sha(exe)
 def receipt47(stage,m):
  folder=stage.with_name(stage.name+'-smoke')
  try:
   logs=logs46(stage)
-  for filename,token in [('desktop.log','1.0 installed site PASS'),('installed.log','Clean profile smoke tests passed'),('remove.log','Uninstall verified')]:
+  for filename,token in [('desktop.log','1.01 installed site PASS'),('installed.log','Clean profile smoke tests passed'),('remove.log','Uninstall verified')]:
    content=(folder/filename).read_text('utf8')
    if token not in content or 'Traceback (most recent call last)' in content:raise ValueError('Failed run '+filename)
   if any(not (folder/name).stat().st_size for name in logs):raise ValueError('Empty log')
@@ -51,7 +71,7 @@ def receipt47(stage,m):
  if record!=dict(installer=m['installer'],site=m['site'],suite=sha(root/'tests/installed.py'),result='PASS'):raise ValueError('Acceptance mismatch')
  exe=desktop48(stage)
  if 'Verified executable and site '+exe not in (folder/'desktop.log').read_text('utf8'):raise ValueError('Desktop hash mismatch')
- return dict(desktop=exe,record=record,logs=logs,inputs=m['inputs']['tests/accept47.py'],desktopTest=m['inputs']['history/desktop100.py'])
+ return dict(desktop=exe,record=record,logs=logs,inputs=m['inputs']['tests/accept47.py'],desktopTest=m['inputs']['history/desktop102.py'])
 def attach47(stage,out,source=None):
  # Refresh ignores superseded smoke hashes only. Everything else must still match.
  verify(stage,out,source,refresh=True)
@@ -185,7 +205,7 @@ def publish(a):
 def main():
  ap=argparse.ArgumentParser()
  ap.add_argument('--assets',type=Path)
- ap.add_argument('--stage',type=Path,default=root.parents[1]/'work/release100')
+ ap.add_argument('--stage',type=Path,default=root.parents[1]/'work/release101public')
  ap.add_argument('--iscc',type=Path)
  ap.add_argument('--pyinstaller',default='pyinstaller')
  ap.add_argument('--test',action='store_true',help='Run regression suites only when no packaging paths are provided. Packages always run suites.')
@@ -193,7 +213,10 @@ def main():
  ap.add_argument('--attach-acceptance',action='store_true')
  a=ap.parse_args();a.stage=a.stage.resolve()
  if a.attach_acceptance:
-  attach47(a.stage,root.parent,a.assets);print('Verified with acceptance');return
+  attach47(a.stage,root.parent,a.assets)
+  pinned=Path(os.environ.get('RING_PINNED',Path.home()/'Desktop/AI 项目/法环研习录.exe'))
+  sync_launchers(a.stage,root.parent,pinned)
+  print('Verified with acceptance');return
  if a.test and not a.assets and not a.iscc and not a.verify:
   for suite in suites:run(sys.executable,"-B","-X","utf8",suite)
   return

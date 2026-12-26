@@ -19,6 +19,9 @@ const eternal=id=>['W2510000','W21500000','G2001450','G2001550','G2000740'].incl
 const amount=(v,id)=>v.map((x,j)=>x?(j===9&&eternal(id)?'永眠':elements[j])+' '+round(x):'').filter(Boolean).join('　')
 const bodyIds=['G6050','G820','G1210','G6060','G6260','G6330','G6340','G6450','G6460','G6470','G6480','G6490','G7903']
 function prepare(){
+ for(const u of Object.values(B.buffCatalog))if(u.skill){
+  B.buffs41[u.skill]={...B.buffs41[u.skill],id:u.id,group:u.group,post:u.post[0],duration:u.duration,holy:u.holy||0,phys:1}
+ }
  for(const id of bodyIds.slice(3)){
   const e=Object.values(B.items[id].effects||{}).find(e=>Object.keys(e).some(k=>k.endsWith('承伤')))
   if(!e)continue
@@ -46,7 +49,7 @@ function details(o){
  let h=[o.alias29,o.detail29].filter(Boolean).map(t=>'<p class="gold">'+esc(t)+'</p>').join('')+Object.entries(x.check29||{}).map(([a,t])=>'<p>'+esc(friendly(a)+' · '+t)+'</p>').join('')
  if(x.types){
    const ok=ashes(book[b.weapon]).some(y=>y.id===id)
-   h+='<p>质变范围　'+x.affs.map(i=>affinities[i]).filter(Boolean).join(' / ')+'</p>'+(ok?btn('为当前右手武器装入战灰','b.ash=selected;b.aff=affList(book[b.weapon])[0].affinityId;b.coat=null;go("build")'):'<small>当前主手不匹配该战灰。</small>')
+   h+='<p>质变范围　'+x.affs.map(i=>affinities[i]).filter(Boolean).join(' / ')+'</p>'+(ok?btn('为当前右手武器装入战灰','b.ash=selected;b.aff=affList(book[b.weapon])[0].affinityId;clearCoat101(b);go("build")'):'<small>当前主手不匹配该战灰。</small>')
   }
  if(x.localMax)h+='<p>满强化基础攻击　'+amount(x.localMax,id)+'</p>'
  if(x.procs)h+='<p class="gold">命中效果包（每段）　'+x.procs.map(v=>amount(v,id)).join(' / ')+'</p>'
@@ -93,7 +96,7 @@ function details(o){
 function segments(x){return x.segments.map(z=>B.localDiff[z[0]]?'<small>#'+z[0]+' 削韧显示精度差　社区表 '+B.localDiff[z[0]][0][1]+'，本机 '+z[2]+'</small>':'').join('')+table(['攻击编号','物','魔','火','雷','圣','削韧'],x.segments.map(a=>[a[0],...a[1],a[2]]))+'<small>各属性为单段倍率 %。不同编号可能对应蓄力、爆炸或持续段，不能直接相加。</small>'}
 function syncGear(){
  b.spares??=Array(5).fill('');sync39()
- b.stack??=0;b.ash??='';b.coat??=''
+ b.stack??=0;b.ash??='';b.coat??='';normalizeCoats102(b)
  if(b.ash&&!ashes(book[b.weapon]).some(o=>o.id===b.ash))b.ash=''
 }
 function ashes(o){
@@ -101,12 +104,22 @@ function ashes(o){
  return x.gem?all.filter(y=>y.t==='战灰'&&B.items[y.id].types.includes(x.typ)&&variants(o).some(w=>B.items[y.id].affs.includes(w.affinityId===-1&&[50,51,53,89].includes(B.items[o.id].typ)?0:w.affinityId))):[]
 }
 function affList(o){return variants(o).filter(w=>!b.ash||B.items[b.ash].affs.includes(w.affinityId===-1&&[50,51,53,89].includes(B.items[o.id].typ)?0:w.affinityId))}
-function coatValues(c,warnings){
+function coatScale101(c,stats,warnings=[]){
+ const o=book[c.coat],cast=book[c.coatCast101],channel=B.items[c.coat]?.enchant?.slice(0,5).findIndex(v=>v>0)
+ if(!o?.spell||!cast?.w||!(channel>=0))return c.correction||100
+ const w=variants(cast)[0],magic=o.t==='魔法'
+ if(!w?.[magic?'sorceryTool':'incantationTool'])return c.correction||100
+ const stat=magic?2:3,tool=weaponStats(w,c.coatLevel101||0,stats,false)
+ if(tool.lack.length||o.spell.slice(0,3).some((v,i)=>v>stats[i+5]))warnings.push(tx30('附魔需求不足，按施放成功预览','Coating requirements unmet, assuming success'))
+ return Math.floor(100*(1+tool.coeff[stat]*interpolate(stats[stat+3],DB.reg.calcCorrectGraphs[w.calcCorrectGraphIds?.[channel]??0])))
+}
+function coatValues(c,warnings,stats=c.stats){
  const x=B.items[c.coat],id=c.coat
  if(!x||!B.items[c.weapon].enh.includes(Math.max(0,c.aff)))return
  const time=(x.duration||x.raw?.['时长（秒）']||0)*(x.enchant&&c.tal.includes('A3060')?1.3:1)
  if(c.time>=time){warnings.push('附魔已结束');return}
- const vals=x.enchant?x.enchant.map((v,i)=>i<5?v*(c.correction||100)/100:v):x.values
+ const scale=x.enchant?coatScale101(c,stats,warnings):100
+ const vals=x.enchant?x.enchant.map((v,i)=>i<5?v*scale/100:v):x.values
  warnings.push('附魔 '+amount(vals,id)+' · 剩余 '+round(time-c.time)+' 秒')
  return vals
 }
@@ -121,32 +134,34 @@ function target(){
 }
 function pickTarget(i){F.target=i;saveFight();go(page)}
 function enemy(){
- app.innerHTML='<div class="library"><section class="catalog"><div class="search"><h2>敌人图鉴</h2><input id="q" type="search" placeholder="名称、地区、NPC 或配置编号" value="'+esc(F.q||'')+'"><label><input id="boss" type="checkbox" '+(F.boss?'checked':'')+'> 只看标为 Boss 的记录</label><small id="count"></small></div><div id="results"></div></section><section id="detail"></section></div>'
+ app.innerHTML='<div class="library"><section class="catalog"><div class="search"><h2>敌人图鉴</h2><input id="q" type="search" placeholder="'+tx30('敌人、地区或编号','Enemy, area or ID')+'"  value="'+esc(F.q||'')+'"><label><input id="boss" type="checkbox" '+(F.boss?'checked':'')+'> 只看标为 Boss 的记录</label><small id="count"></small></div><div id="results"></div></section><section id="detail"></section></div>'
  function listEnemies(){
   F.q=$('#q').value;F.boss=$('#boss').checked
   const a=targets.filter(e=>(!safe32||F.q||!e.n.includes('[Boss]'))&&e.search.includes(fmt(F.q))&&(!F.boss||/\[boss\]/i.test(e.n)))
   if(F.q)a.sort((l,r)=>Number(r.z?.endsWith(F.q))-Number(l.z?.endsWith(F.q))||Number(r.n.includes('[Boss]'))-Number(l.n.includes('[Boss]')))
   $('#count').textContent=a.length+' 条地区及阶段记录'
-  $('#results').innerHTML=a.map(e=>btn(esc(tx30(e.z||e.n,e.n))+'<small>'+esc(e.place+enemy28(e))+'</small>','selectEnemy('+e.i+')')).join('')
+  $('#results').innerHTML=a.map(e=>'<button id="enemy101-'+e.i+'" onclick="selectEnemy('+e.i+')">'+esc(tx30(e.z||e.n,e.n))+'<small>'+esc(e.place)+' · HP '+esc(e.hp)+' · #'+e.id+'</small></button>').join('')
   if(a.length)selectEnemy(document.activeElement===$('#q')?a[0].i:a.some(e=>e.i===F.target)?F.target:a[0].i)
   else $('#detail').textContent='未找到匹配记录'
+  locate101($('#results .on'))
  }
  $('#q').oninput=listEnemies;$('#boss').onchange=listEnemies;listEnemies()
 }
 function selectEnemy(i){
  F.target=i;saveFight()
  const e=target()
- $('#detail').innerHTML=btn(tx30('用此敌人模拟','Simulate against this enemy'),"go('fight')",'primary')+enemyPanel(e)+table(['毒','腐败','出血','冻伤','睡眠','发狂','咒死'],[e.res.map(v=>esc(v==='Immune'?'免疫':v||'—'))])+'<p>此表为一周目基准，组合按周目修正。不同阶段分列。</p>'
+ $('#results .on')?.classList.remove('on');$('#enemy101-'+i)?.classList.add('on')
+ $('#detail').innerHTML=enemyPanel(e);$('#detail').scrollTop=0
 }
 function enemyPanel(e,compact=false,info=false){
- const stats51= sel('周目',Array.from({length:8},(_,i)=>opt(i+1,'第 '+(i+1)+' 周目',F.cycle)).join(''),'F.cycle=+this.value;go(page)')+ (e.place.includes('[DLC]')?sel('幽影树庇佑',B.bless.map((v,i)=>opt(i,i+' 级 ×'+v,F.bless)).join(''),'F.bless=+this.value;go(page)'):'')+ (F.cycle>1&&!e.ng?'<p class="warn">未匹配周目系数，显示一周目基准。</p>':'')+ '<div class="metrics">'+metric(e.phase29?'试算生命':'生命',e.hp)+metric('失衡阈值',e.saLabel??e.poise??'未知')+metric('恢复延迟（秒）',e.delay||'—')+'</div>'
+ const stats51= sel('周目',Array.from({length:8},(_,i)=>opt(i+1,'第 '+(i+1)+' 周目',F.cycle)).join(''),'F.cycle=+this.value;go(page)',true)+ (e.place.includes('[DLC]')?sel('幽影树庇佑',B.bless.map((v,i)=>opt(i,i+' 级 ×'+v,F.bless)).join(''),'F.bless=+this.value;go(page)',true):'')+ (F.cycle>1&&!e.ng?'<p class="warn">未匹配周目系数，显示一周目基准。</p>':'')+ '<div class="metrics">'+metric(e.phase29?'试算生命':'生命',e.hp)+metric('失衡阈值',e.saLabel??e.poise??'未知')+metric('恢复延迟（秒）',e.delay||'—')+'</div>'
  if(compact)return (e.part32?'<small>'+tx30('当前阶段 ','Current phase ')+e.part32+'</small>':'')+stats51
- return badge34(e)+source32(e)+(e.part32?'<p data-native>'+tx30('当前剩余量采用阶段 ','Remaining HP uses phase ')+e.part32+tx30(' 的防御参数',' defenses')+'</p>':'')+'<small>'+esc(e.place)+'　/　'+e.id+esc(enemy28(e))+'</small><h2>'+esc(tx30(e.z||e.n,e.n))+'</h2><p data-native>'+esc(tx30(e.n,e.z))+'</p>'+
+ return (info?'':'<div class="between"><h2 data-native>'+esc(tx30(e.z||e.n,e.n))+'</h2>'+btn(tx30('用此敌人模拟','Simulate against this enemy'),"go('fight')",'primary')+'</div><small data-native>'+esc(tx30(e.n,e.z))+' · '+esc(e.place)+' · #'+e.id+'</small>')+
  (info?'':stats51)+
 
 
 
- table(['属性',...channels],[['防御',...e.d],['减伤 %',...e.cut]])+evidence29(e)+gear28(e)
+ enemyTables101(e)
 }
 function mitigate(a,d){
  if(a<=0)return 0
@@ -156,10 +171,10 @@ function mitigate(a,d){
  if(r<2.5)return a*(.7-.3*((r-2.5)/1.5)**2)
  return a*(.9-.2*(Math.max(0,8-r)/5.5)**2)
 }
-function damage(e,vec,kind){
+function damage(e,vec,kind,r){
  return vec.map((v,i)=>{
   const k=i?i+3:kind
-  return mitigate(v*e.bless,e.d[k])*(1-e.cut[k]/100)*(e.factor41||1)*([1,4].includes(i)?e.magic41||1:1)
+  return mitigate(v*e.bless,e.d[k])*(1-e.cut[k]/100)*(e.factor41||1)*([1,4].includes(i)?e.magic41||1:1)*(r?.post101?.[i]??1)
  })
 }
 function friendly(n){if(/Left|Right|Crouch|Mounted|Shieldpoke|Riposte|Backstab|Feint/.test(n))return label41(n);if(n.includes('L1'))return EN30?'Dual · '+n:n===jump39?'双持跳劈 · 跳跃 L1':'双持 · '+n.replace('Running','跑动').replace('Rolling','翻滚').replace('Backstep','后撤');if(n==='Shot')return '射击 · 单发';return n.replace('1h ','单手 ').replace('2h ','双手 ').replace('Landing','落地判定').replace('Charged','蓄满').replace('Running','跑动').replace('Rolling','翻滚').replace('Backstep','后撤').replace('Jumping','跳跃').replace('Guard Counter','防御反击').replace('R1','轻击').replace('R2','重击')}
@@ -185,11 +200,54 @@ function tools(o){
 function chooseSpell(id){
  F.mode='spell';F.spell=id;F.part=0;F.count=id==='G4710'?3:1;F.charged=false
  const arr=tools(book[id])
- if(!arr.some(o=>o.id===F.cast)){F.cast=book[id].t==='魔法'?'W33000000':'W34000000';F.up=0}
+ if(!arr.some(o=>o.id===F.cast)){
+  const left=left39(b),gear=(leftGrip42(b)?[left,b]:[b,left]).find(g=>arr.some(o=>o.id===g.weapon))
+  F.cast=gear?.weapon||(book[id].t==='魔法'?'W33000000':'W34000000');F.up=gear?.up||0
+ }
+}
+function spellGrip101(c,cast){
+ if(['R','L','both'].includes(cast.castHand101))return cast.castHand101
+ if(leftGrip42(c)||c.two)return 'both'
+ return c.weapon!==cast.cast&&left39(c).weapon===cast.cast?'L':'R'
+}
+function spellHands101(c,cast){
+ const grip=spellGrip101(c,cast)
+ return [cast.cast,grip==='both'?'':grip==='L'?c.weapon:left39(c).weapon]
+}
+function spellRate101(c,cast,hit){
+ const tags=new Set([...(B.spellCategories[cast.spell]||[]),...(B.spellHitCategories[hit]||[])])
+ const ids=[...spellHands101(c,cast),...c.armor]
+ const applied=[]
+ let rate=1
+ for(const id of ids){
+  const rules=B.catalystPassives[id]||B.armorSpellPassives[id]||[]
+  for(const rule of rules)if(rule.tags.some(t=>tags.has(t))){
+   rate*=rule.rate
+   applied.push([id,rule.rate])
+  }
+ }
+ return {rate,applied}
+}
+function spellCost101(g,cast){
+ const index=book[cast.spell]?.t==='祷告'?1:0
+ const gear=cast.kind==='spell'&&cast.weapon?cast:g
+ return [...spellHands101(gear,cast),...g.tal,...g.armor].reduce((mult,id)=>mult*(B.spellFPCosts[id]?.[index]||1),1)
+}
+function spellPanel101(calc){
+ const t=tx30,hands=spellHands101(b,F),grip=spellGrip101(b,F)
+ const cost=book[F.spell].spell[3],model=fpModel45(cost,'spell',+b.time||0,b,null,F)
+ const side=grip==='both'?t('双手共握','Two-handed'):grip==='L'?t('左手施法','Cast left'):t('右手施法','Cast right')
+ const bonus=(calc.passive?.applied||[]).map(([id,rate])=>esc(item31(id))+' ×'+rate)
+ const dex=castDex101(b,calc.r.stats,hands)
+ return '<div data-native class="cast101"><small>'+side+(hands[1]?t(' · 另一手 ',' · Other hand ')+esc(item31(hands[1])):'')+'</small>'+
+  '<div class="metrics">'+metric(t('预计消耗 FP','Est. FP'),cost===model.rounded?cost:cost+' → '+model.rounded)+metric(t('施法灵巧','Cast DEX'),dex)+
+  (bonus.length?metric(t('装备法术增伤','Gear spell boost'),'×'+Number(calc.passive.rate.toFixed(5))):'')+'</div>'+
+  (bonus.length?'<small>'+bonus.join(' · ')+'</small>':'')+
+  (model.raw!==model.rounded?'<small>'+t('FP 按合并倍率向上取整试算','FP rounded up after combined modifiers (estimate)')+'</small>':'')+'</div>'
 }
 function castSpell(c,e,part=F.part,count=F.count,cast=F){
  const o=book[cast.spell],x=B.items[o.id],s=x.segments[part]
- const r=compute({...c,casting49:true}),tool=variants(book[cast.cast])[0],res=weaponStats(tool,cast.up,r.stats,false)
+ const r=compute({...c,casting49:true}),tool=variants(book[cast.cast])[0],res=weaponStats(tool,cast.up,r.stats,spellGrip101(c,cast)==='both')
  const lack=o.spell.slice(0,3).some((v,i)=>v>r.stats[i+5])||res.lack.length
  if(!s)return {r,res,hits:[],lack}
  let factor=c.full&&c.tal.includes('A2050')?1.1:1
@@ -197,15 +255,12 @@ function castSpell(c,e,part=F.part,count=F.count,cast=F){
   if((o.t==='魔法'?['A3000','A3001']:['A3040','A3050']).includes(id))factor*=book[id].effect.atk0
   if(id==='A3090'&&cast.charged&&B.tags41[s[0]]?.includes(110))factor*=1.15
  }
- for(const id of [cast.cast,c.two?'':c.spares?.[2]]){
-  if(id==='W33250000'&&x.school==='Gravity')factor*=1.3
-  if(id==='W33280000'&&['G4620','G4610'].includes(o.id))factor*=1.3
- }
- for(const id of c.armor)if(id&&((id.startsWith('P5200')&&x.school==='Dragon Cult')||(id.startsWith('P120')&&x.school==='Aberrant')||(book[id].en.startsWith('Crucible')&&o.en.startsWith('Aspects of the Crucible'))))factor*=book[id].effect.atk0||1
- const fx=bonus41({...c,tal:c.tal.filter(id=>!['A8230','A2060'].includes(id))},e,{spell42:true},[s[0]])
+ const passive=spellRate101(c,cast,s[0])
+ factor*=passive.rate
+ const fx=bonus41({...c,armor:c.armor.filter(id=>!B.armorSpellPassives[id]),tal:c.tal.filter(id=>!['A8230','A2060'].includes(id))},e,{spell42:true,spell:cast.spell},[s[0]])
  const vec=s[1].map((v,i)=>v*.01*(res.spell[i]||0)*r.atk[i]*factor*fx.pre)
- const hit=damage(e,vec,[3,1,2,0][s[3]]??0).map(v=>v*fx.post)
- return {hits:Array(count).fill(hit),st:stance43(s[2]*count*(r.mul.saAttackPowerRate||1),e),r,res,lack,factor}
+ const hit=damage(e,vec,[3,1,2,0][s[3]]??0,r).map(v=>v*fx.post)
+ return {hits:Array(count).fill(hit),st:stance43(s[2]*count*(r.mul.saAttackPowerRate||1),e),r,res,lack,factor,passive}
 }
 const sumHits=hits=>hits.reduce((sum,h)=>sum+Math.floor(h.reduce((s,x)=>s+x,0)),0)
 function hitReport(e,calc){
@@ -239,15 +294,17 @@ function fight(){
   const w=variants(book[F.cast])[0],max=DB.reg.reinforceTypes[w.reinforceTypeId].length-1
   F.up=Math.min(max,F.up)
   input=sel('法术',choices(all.filter(o=>o.spell),F.spell,false),'chooseSpell(this.value);fight()')+
-   sel('施法工具',choices(arr,F.cast,false),'F.cast=this.value;fight()')+
-   sel('强化',Array.from({length:max+1},(_,i)=>opt(i,'+'+i,F.up)).join(''),'F.up=+this.value;fight()')
+   sel('施法工具',choices(arr,F.cast,false),'F.cast=this.value;F.up=(b.weapon===F.cast?b.up:left39(b).weapon===F.cast?left39(b).up:F.up);fight()')+
+   sel(tx30('施法手','Casting hand'),[['auto','自动识别','Auto'],['R','右手','Right'],['L','左手','Left'],['both','双手共握','Two-handed']].map(([key,zh,en])=>opt(key,tx30(zh,en),F.castHand101||'auto')).join(''),'F.castHand101=this.value;fight()')+
+   sel('强化',Array.from({length:max+1},(_,i)=>opt(i,'+'+i,F.up)).join(''),'F.up=+this.value;fight()',true)
   if(x.segments.length)input+=sel('独立攻击段',x.segments.map((s,i)=>opt(i,'#'+s[0]+' · '+amount(s[1],o.id)+'%',F.part)).join(''),'F.part=+this.value;F.count=1;fight()')+
    '<label>该段命中数<input type="number" min="1" max="99" value="'+F.count+'" onchange="F.count=Math.max(1,Math.min(99,Math.trunc(+this.value)));fight()"></label><label>可蓄力且已蓄满（葛孚雷肖像）<input type="checkbox" '+(F.charged?'checked':'')+' onchange="F.charged=this.checked;fight()"></label>'
   calc=castSpell(b,e)
-  details=(healing(o).length?'<h3>信仰补正 '+round(faithScale(calc))+'</h3><p>恢复段预估　'+healing(o).map(v=>Math.floor(v*faithScale(calc)/100)+' HP').join(' / ')+'</p>':'')+'<p>'+esc(o.info)+'</p>'+table(['智','信','感','FP','普通精力','记忆格'],[o.spell])+'<p>施法补正（物 / 魔 / 火 / 雷 / 圣）　'+calc.res.spell.join(' / ')+'</p>'+
+  input+=spellPanel101(calc)
+  details=(healing(o).length?'<h3>信仰补正 '+round(faithScale(calc))+'</h3><p>恢复段预估　'+healing(o).map(v=>Math.floor(v*faithScale(calc)/100)+' HP').join(' / ')+'</p>':'')+'<p>'+esc(o.info)+'</p>'+table(['智','信','感',tx30('基础 FP','Base FP'),'普通精力','记忆格'],[o.spell])+'<p>施法补正（物 / 魔 / 火 / 雷 / 圣）　'+calc.res.spell.join(' / ')+'</p>'+
    (x.segments.length?segments(x):'<p>未解析到直接伤害段。请按效果说明使用，不以零伤害代替。</p>')+
    '<p>'+esc(specials[o.id]||'')+'</p>'+Object.values(x.effects||{}).map(e=>'<p>'+infoValues(e)+'</p>').join('')+
-   '<small>施法工具单独选择，不自动变更配装负重。只支持部分流派被动。命中数按当前攻击编号计算，持续、分裂和爆炸需按阶段分别查看。</small>'
+   '<small data-native>'+tx30('施法工具与握持可单独试算，不改变负重。命中数只计所选段。','Tool and grip are previewed without changing load. Hit count applies to the selected segment.')+'</small>'
  }else{
   const list=available(b)
   const selectedMove42=list.find(m=>m[0]===F.move)||list[0],move=partial42(selectedMove42,mask42(selectedMove42))||selectedMove42
@@ -286,11 +343,11 @@ function fight(){
  if(magic)details+=note28(x.audit28)+cyclePanel(e,calc.r)+spellGroup(e,x)
  const t51=tx30
  const audit51='<details class="audit51" data-native onfocusout="if(event.relatedTarget&&!this.contains(event.relatedTarget))this.open=false" onkeydown="if(event.key===\'Escape\'){this.open=false;this.firstElementChild.focus()}"><summary>'+t51('参数与核验','Data & checks')+'</summary><div>'+btn(t51('查 DLC 动画参数','DLC animation lookup'),'advanced44()')+btn(t51('查看核验结果','View data audit'),'audit32()')+btn(t51('查看争议记录','Review disputed entries'),'audit28()')+btn(t51('对比历版规则','Compare patches'),'auditBook25()')+'</div></details>'
- app.innerHTML='<div class="between title"><h2>战斗模拟　<small>'+t51('PvE 单目标试算','PvE single target')+'</small></h2><div class="tools51">'+btn(t51('调整配装','Edit build'),"go('build')")+btn(t51('浏览敌人图鉴','Browse enemies'),"go('enemy')")+audit51+'</div></div>'+warnings42()+'<div class="pair combat51"><section class="controls"><h3>'+t51('选择动作','Choose action')+'</h3>'+sel('攻击类型',opt('weapon','武器攻击',F.mode)+opt('skill',tx30('战技及派生','Skills and follow-ups'),F.mode)+opt('spell','魔法与祷告',F.mode)+opt('goods',tx30('消耗道具攻击','Consumable attacks'),F.mode),'F.mode=this.value;F.buff41=false;fight()')+(skills?skillHint42():'')+input+stateUI41()+withSkill41(()=>setup31(calc))+
+ app.innerHTML='<div class="between title"><h2>战斗模拟　<small>'+t51('PvE 单目标试算','PvE single target')+'</small></h2><div class="tools51">'+btn(t51('连招时间轴','Sequence')+' ('+steps31().length+')','document.getElementById("chain31").scrollIntoView()','timeline101')+btn(t51('调整配装','Edit build'),"go('build')")+btn(t51('浏览敌人图鉴','Browse enemies'),"go('enemy')")+audit51+'</div></div>'+warnings42()+'<div class="pair combat51"><section class="controls"><h3>'+t51('选择动作','Choose action')+'</h3>'+sel('攻击类型',opt('weapon','武器攻击',F.mode)+opt('skill',tx30('战技及派生','Skills and follow-ups'),F.mode)+opt('spell','魔法与祷告',F.mode)+opt('goods',tx30('消耗道具攻击','Consumable attacks'),F.mode),'F.mode=this.value;F.buff41=false;fight()')+(skills?skillHint42():'')+input+stateUI41()+withSkill41(()=>setup31(calc))+
  (details&&F.mode==='weapon'&&!calc?.parry41&&calc?.hits?.length&&!/class="warn"|<input|<select/.test(details)?'<details><summary>'+t51('动作倍率、削韧与命中段','Motion values, stance and hits')+'</summary>'+details+'</details>':details)+
- (goods||skills&&(!draft31?.parts?.length||F.mode==='events')||calc?.parry41?'':'<details><summary>'+t51('推荐加点与装备','Build suggestions')+'</summary><label data-native>'+tx30('全库推荐 · 武器按满强化','All gear · max weapons')+'<input type="checkbox" '+(F.full32?'checked':'')+' onchange="F.full32=this.checked;saveFight()"></label><label>追加点数<input type="number" min="1" max="80" value="'+F.stat+'" onchange="F.stat=Math.min(80,Math.max(1,Math.floor(+this.value)));saveFight()"></label>'+btn('按当前目标推荐加点','optimize()')+' '+btn('推荐护符与灵药','gearSuggest()')+' '+candidateButtons43()+
+ (goods||skills&&(!draft31?.parts?.length||F.mode==='events')||calc?.parry41?'':'<details><summary>'+t51('推荐加点与装备','Build suggestions')+'</summary>'+ownedFilter101()+'<label>追加点数<input type="number" min="1" max="80" value="'+F.stat+'" onchange="F.stat=Math.min(80,Math.max(1,Math.floor(+this.value)));saveFight()"></label>'+btn('按当前目标推荐加点','optimize()')+' '+btn('推荐护符与灵药','gearSuggest()')+' '+candidateButtons43()+
  '<small>'+t51('按当前目标的直伤逐点推荐。','Based on direct damage to this target.')+'</small></details>')+'</section><section class="controls"><h3>'+t51('目标与伤害','Target & damage')+'</h3>'+pick32(e)+enemyPanel(e,true)+
- (!calc?.parry41&&calc?.hits?.length?hitReport(e,calc)+ '<label data-native>'+t51('重复同一动作的间隔（秒）','Repeat interval (s)')+'<input type="number" min=".05" step=".05" value="'+F.gap+'" onchange="F.gap=Math.max(.05,+this.value);fight()"></label>' +estimate51+encounter29(e):'')+'<details><summary>'+t51('敌人防御、抗性与阶段','Defenses, resistances and phases')+'</summary>'+enemyPanel(e,false,true)+'</details><details><summary>'+t51('试算范围与限制','Estimate assumptions')+'</summary>'+limits42()+'</details></section></div><section id="chain31" data-native></section>'
+ (!calc?.parry41&&calc?.hits?.length?hitReport(e,calc)+ '<div class="repeat101"><label data-native>'+t51('重复同一动作的间隔（秒）','Repeat interval (s)')+'<input type="number" min=".05" step=".05" value="'+F.gap+'" onchange="F.gap=Math.max(.05,+this.value);fight()"></label>' +estimate51+'</div>'+encounter29(e):'')+'<details><summary>'+t51('敌人防御、抗性与阶段','Defenses, resistances and phases')+'</summary>'+enemyPanel(e,false,true)+'</details><details><summary>'+t51('试算范围与限制','Estimate assumptions')+'</summary>'+limits42()+'</details></section></div><section id="chain31" data-native></section>'
  render31()
 }
 let proposed,ranked
@@ -309,7 +366,7 @@ function optimize(){
    v=Math.max(v,lw?.requirements[keys[j]]||0)
   }
   if(magic&&j>=2)v=Math.max(v,book[F.spell].spell[j-2])
-  if(!magic&&!j&&(skill?draft31.two:move?.two41??c.two)&&!w.paired)v=Math.ceil(v/1.5)
+  if(!j&&(magic?spellGrip101(c,F)==='both':skill?draft31.two:move?.two41??c.two)&&!w.paired)v=Math.ceil(v/1.5)
   const n=Math.max(0,v-stats[j+3])
   if(n>left)return toast('追加点数不足以满足需求')
   c.stats[j+3]+=n;left-=n
@@ -348,7 +405,7 @@ function faithScale(calc){
 function statusReport(e,r){
  const a=r.data.slice(5).map((v,j)=>{
   const raw=e.res[j],th=limit33(e,j,0)
-  return v?[j===4&&eternal(b.weapon)?'永眠':elements[j+5],round(v),raw==='Immune'?'免疫':th??'—',th>0?Math.ceil(th/v):'—']:[]
+  return v?[j===4&&eternal(b.weapon)?'永眠':elements[j+5],round(v),raw==='Immune'?'免疫':th??tx30('待核','Unknown'),th>0?Math.ceil(th/v):'—']:[]
  }).filter(v=>v.length)
  return a.length?table(['异常','面板','首轮阈值','参考命中'],a)+'<small>按当前周目、每次 100% 状态倍率、不衰减估算。实际多段招式倍率及触发后的抗性会变化。</small>':''
 }
@@ -357,9 +414,27 @@ function triggerChecks(){
 }
 
 
+// Coating, catalyst, upgrade and manual scaling belong to the same selection.
+function clearCoat101(g,coat=''){
+ Object.assign(g,{coat,coatCast101:'',coatLevel101:0,correction:100})
+ return g
+}
+function validCoatTool102(g){
+ const tool=g.coatCast101,level=g.coatLevel101??0
+ if(!tool)return level===0
+ const o=book[g.coat]
+ if(!o?.spell||!B.items[g.coat]?.enchant?.slice(0,5).some(Boolean)||!book[tool]?.w)return false
+ const w=variants(book[tool])[0]
+ return !!w?.[o.t==='魔法'?'sorceryTool':'incantationTool']&&Number.isInteger(level)&&level>=0&&level<DB.reg.reinforceTypes[w.reinforceTypeId].length
+}
+function normalizeCoats102(c){
+ for(const g of [c,c.left39,...Object.values(c.reserve39||{})]){
+  if(g&&!validCoatTool102(g))clearCoat101(g,g.coat||'')
+ }
+}
 function applyCoating(){
  if(!B.items[b.weapon].enh.includes(Math.max(0,b.aff)))return toast('当前武器或质变不接受附魔')
- b.coat=selected;go('build')
+ clearCoat101(b,selected);go('build')
 }
 function gearSuggest(){
  const c=structuredClone(b),e=target41(target(),F)
@@ -369,7 +444,7 @@ function gearSuggest(){
  }
  const before=score(c)
  for(const [key,t,n] of [['tal','护符',4],['mix','灵药',2]]){
-  const list=all.filter(o=>o.t===t),saved=list.filter(o=>fav.includes(o.id)),pool=F.full32?list:list.filter(o=>fav.includes(o.id)||b[key].includes(o.id))
+  const list=all.filter(o=>o.t===t),pool=onlyOwned101?list.filter(o=>owned101.has(o.id)):F.full32?list:list.filter(o=>fav.includes(o.id)||b[key].includes(o.id))
   c[key]=Array(n).fill('')
   for(let i=0;i<n;i++){
    let best=score(c),pick=''
@@ -386,7 +461,7 @@ function gearSuggest(){
  const after=score(c)
  if(after<0)return toast('当前能力或负重不满足条件，请先调整装备与加点')
  proposed=c
- pop('<h2>护符与灵药建议</h2><p>按本次动作、当前触发条件和增益时间逐槽筛选，要求负重低于 70%。默认仅比较已装备与收藏，勾选全库时包含未拥有的装备。只选能继续提升预估直伤的物品，未优化生存能力和副作用。</p><p>'+[...c.tal,...c.mix].filter(Boolean).map(k=>esc(book[k].n)).join('　')+'</p><h3>预计直伤 '+(before<0?'条件不足':before)+' → '+after+'</h3>'+btn('采用建议','b=proposed;dlg.close();fight()','primary'))
+ pop('<h2>护符与灵药建议</h2><p>'+poolNote101()+'</p><p>'+[...c.tal,...c.mix].filter(Boolean).map(k=>esc(book[k].n)).join('　')+'</p><h3>预计直伤 '+(before<0?'条件不足':before)+' → '+after+'</h3>'+btn('采用建议','b=proposed;dlg.close();fight()','primary'))
 }
 Object.assign(specials,{
  W8030000:'部分跳跃攻击倍率高于同类大曲剑。展开逐段表可分别核对两种握持。',
@@ -541,10 +616,10 @@ function skillAttack(c,r,z,e,boost=1){
  })
  if(!B.tags41[aid]?.some(k=>k===112||k===111))boost=1
  const f42=bonus41(c,e,{},[aid,null,null,type===3?'pierce':''])
- const vec=mv.map((m,i)=>(hand.dmg[i]*m*.01+power[i]*r.atk[i])*boost*f42.pre*(i===0?f42.physicalOnly:1))
+ const vec=mv.map((m,i)=>(hand.dmg[i]*m*.01+power[i]*r.atk[i])*boost*f42.pre*(i===0?f42.physicalOnly:i===1?f42.magicOnly:1))
  const note=B.specialNotes[aid]||(!direct?'':!grid?'补正缺行，按无额外补正预览':source===1?'特殊来源，补正为估算':w.reinforceTypeId===8600?'本机强化曲线异常':'')
  const valid=(!vec[0]||type!=null)&&(!direct||rate0>0)&&vec.some(x=>x>0)
- return {firePower:valid?damage(e,vec,type??0)[2]*f42.post:0,fire:valid&&vec[2]>0,power,rate0,correction,note,hit:!mv.some(Boolean)&&!base.some(Boolean)?0:valid?sumHits([damage(e,vec,type??0).map(v=>v*f42.post)]):null,stance:stance43((sa*rate*.01+flat)*(r.mul.saAttackPowerRate||1),e)}
+ return {firePower:valid?damage(e,vec,type??0,r)[2]*f42.post:0,fire:valid&&vec[2]>0,power,rate0,correction,note,hit:!mv.some(Boolean)&&!base.some(Boolean)?0:valid?sumHits([damage(e,vec,type??0,r).map(v=>v*f42.post)]):null,stance:stance43((sa*rate*.01+flat)*(r.mul.saAttackPowerRate||1),e)}
 }
 
 
@@ -765,13 +840,14 @@ function setup31(calc){
  const t=tr31
  const {weapon,up,aff,two,ash,coat,correction}=b
  const data={aim42:!!F.aim42,side41:activeLeft42?'L':'R',leftTwo42:leftGrip42(b),state41:F.state41||'normal',factor41:target41({},F).factor41,weapon,up,aff,two,ash,coat,correction,left39:copy39(left39(b)),spares:[...b.spares],kind:F.mode,reps:1,gap:Math.max(.05,Math.min(60,+F.nextGap32||1))}
+ data.coatCast101=b.coatCast101||'';data.coatLevel101=b.coatLevel101||0
  draft31=null
  if(F.mode==='goods')draft31={...data,goods44:F.goods44,...(F.goods44==="G2001710"?{quick49:!!F.quick49,distance49:F.distance49??30}:{}),more46:{...F.more46},bullet45:good45(F).bullet,contacts45:F.contacts45||1}
  else if(F.mode==='weapon'&&calc?.hits?.length){
   const m=available(b).find(x=>x[0]===F.move)
   if(m)draft31={...data,move:F.move,ammo:m.ammo,omit42:mask42(m)}
  }else if(F.mode==='spell'&&calc?.hits?.length){
-  draft31={...data,spell:F.spell,part:F.part,count:F.count,charged:F.charged,cast:F.cast,level:F.up}
+  draft31={...data,spell:F.spell,part:F.part,count:F.count,charged:F.charged,cast:F.cast,level:F.up,castHand101:spellGrip101(b,F)}
  }else if(skill31){
   const parts=skill31.rows.map((z,i)=>[z,scenario[i]??0]).filter(z=>z[1]>0)
   if(parts.length)draft31={...data,parts,art33:skill31.id,low33:skill31.low,title:skill31.title,ammo:skill31.ammo,flat:skill31.flat}
@@ -808,6 +884,7 @@ function roll31(s,e,time){
  e=target41(e,s)
  e.magic41=s.effects41?.magic41;e.auraPost41=s.effects41?.auraPost41||1;e.factor41*=e.auraPost41
  const c={...b,aim42:!!s.aim42,leftTwo42:!!s.leftTwo42,...s.effects41,left39:s.left39||bare39(''),spares:s.spares||['','','','',''],factors36:s.factors36,stack:s.stack32>=0?s.stack32:b.stack,weapon:s.weapon,up:s.up,aff:s.aff,two:s.two,ash:s.ash,coat:s.coat,correction:s.correction,time,action:-1}
+ c.coatCast101=s.coatCast101||'';c.coatLevel101=s.coatLevel101||0
  if(s.kind==='goods'){
   const v=batch46(c,e,s)
   return [v.hp,v.st,false,true,v.r,null,v.hits.some(x=>x[1]>0),v.hits,v.oil]
@@ -820,7 +897,7 @@ function roll31(s,e,time){
   return [sumHits(a.hits),a.st,a.r.lack.length>0,uncertain32(c,m),a.r,a.rows39,a.hits.some(x=>x[2]>0),a.hits.map(x=>[sumHits([x]),x[2]])]
  }
  if(s.kind==='spell'){
-  const a=castSpell(c,e,s.part,s.count,{spell:s.spell,cast:s.cast,up:s.level,charged:s.charged})
+  const a=castSpell(c,e,s.part,s.count,{...s,up:s.level})
   return [sumHits(a.hits),a.st,a.lack,true,a.r,null,a.hits.some(x=>x[2]>0),a.hits.map(x=>[sumHits([x]),x[2]])]
  }
  if(staleWheel45(s))return [null,null,false,true,compute(c)]
@@ -874,6 +951,7 @@ function render31(){
  }
  panel.innerHTML=html+(arr.length?timeline32(arr,e,a):'')+compare32(saved,e)
  const link=document.querySelector('.add31 button:last-child')
+ if($('.timeline101'))$('.timeline101').textContent=t('连招时间轴','Sequence')+' ('+arr.length+')'
  if(link)link.textContent=t('查看组合','View sequence')+' ('+arr.length+')'
  saveFight()
 }
@@ -922,7 +1000,8 @@ function stack32(i,s){
 function timerPanel32(){
  const t=tx30,items=[...b.armor,...b.tal,...b.mix,b.aura,b.body,b.coat].filter(Boolean)
  const out=items.map(id=>{
- const o=book[id],x=B.items[id],seconds=['A8230','P680000'].includes(id)?20:o.effect?.effectEndurance||x?.duration
+ const o=book[id],x=B.items[id],seconds=B.buffCatalog[id]?.duration??(['A8230','P680000','P2010000'].includes(id)?20:id==='P2020000'?60:o.effect?.effectEndurance||x?.duration)
+ if(id==='P2010000'&&!b.rot||id==='P2020000'&&!b.madness)return ''
  if(!seconds||id==='A8230'&&!b.crit||id==='P680000'&&!b.blood)return ''
  const remain=round(seconds*(b.tal.includes('A3060')&&(o.spell||x?.enchant)?1.3:1)-b.time)
  return esc(item31(id))+' · '+(remain>0?remain+' s':t('已结束','Expired'))
@@ -933,7 +1012,7 @@ function timerPanel32(){
 
 function fp33(s,time=+b.time||0){
  const cost=baseFP42(s)
- return cost==null?null:fpModel45(cost,s.kind,time,b,s.art33).rounded
+ return cost==null?null:fpModel45(cost,s.kind,time,b,s.art33,s).rounded
 }
 function discount43(cost,kind,time=+b.time||0){
  return fpModel45(cost,kind,time).rounded
@@ -1026,7 +1105,7 @@ function calculate31(arr,e){
   if(k===4)u.sleep48=(u.sleep48||0)|(eternal50?2:1)
   u.at=at
   const limit=limit33(phase,k,u.n)
-  if(!limit){if(hit===1)trace50.push([at,t('免疫或阈值不明，仅计毛累积','Immune or unknown threshold. Gross only.')]);return}
+  if(!limit){if(hit===1)trace50.push([at,phase.res[k]==='Immune'?t('免疫，未累积','Immune, no buildup'):t('阈值待核，仅列原始累积','Unknown threshold, gross only')]);return}
   u.v+=amount
   if(u.v+1e-7<limit)return
   const name=k===4?sleep48(u):t('中毒','Poison')
@@ -1061,7 +1140,7 @@ function calculate31(arr,e){
    const f=fp33(s,(+b.time||0)+elapsed);if(f==null)partialFP=true;else fp+=f
    const notes=[]
    const cost45=baseFP42(s)
-   if(cost45!=null){const z=fpModel45(cost45,s.kind,(+b.time||0)+elapsed,b,s.art33);if(z.raw!==z.rounded)notes.push('FP '+cost45+' → '+z.raw+' ≈ '+z.rounded+t(' 向上取整估算',' ceiling estimate'))}
+   if(cost45!=null){const z=fpModel45(cost45,s.kind,(+b.time||0)+elapsed,b,s.art33,s);if(z.raw!==z.rounded)notes.push('FP '+cost45+' → '+z.raw+' ≈ '+z.rounded+t(' 向上取整估算',' ceiling estimate'))}
    if(s.art33===1002&&b.mix.includes('G11025')&&(+b.time||0)+elapsed<B.fp43[1])notes.push(t('火焰舌柱按不免耗估算','Tongues of Fire assumed not free'))
    if(staleWheel45(s))notes.push(wheelHint47(s));else if(s.low33)notes.push(t('FP 不足，实际扣费未知','Low FP, cost unknown'))
    if(s.art33===103&&s.parts?.some(([z])=>z[0]===301811901))notes.push(t('旧版误配龙戟专属段，请重选','Old Dragon Halberd hit, reselect'))
@@ -1254,7 +1333,7 @@ function calculate31(arr,e){
 
 
 
-       if(!limit){notes.push((k===4?sleep48(u):t(elements[k+5],names33[k]))+t(' · 免疫或阈值缺失，仅列原始累积 ',' · immune or unknown threshold, raw only ')+round(added));continue}
+       if(!limit){notes.push((k===4?sleep48(u):t(elements[k+5],names33[k]))+(phase.res[k]==='Immune'?t(' · 免疫，原始值 ',' · immune, raw '):t(' · 阈值待核，原始值 ',' · unknown threshold, raw '))+round(added));continue}
        u.v+=added
        if(u.v>=limit){
         if(k<4){
@@ -1439,7 +1518,7 @@ function limits36(e){
 const jump39='Jumping L1'
 function name39(id){return book[id]?.[EN30?'en':'n']||tx30('空位','Empty')}
 function bare39(id){return {weapon:id,up:0,aff:id?variants(book[id])[0].affinityId:0,ash:id==='W9010000'?'J10200':'',coat:'',correction:100}}
-function copy39(o){const {weapon,up,aff,ash='',coat='',correction=100}=o;return {weapon,up,aff,ash,coat,correction}}
+function copy39(o){const {weapon,up,aff,ash='',coat='',correction=100,coatCast101='',coatLevel101=0}=o;return {weapon,up,aff,ash,coat,correction,coatCast101,coatLevel101}}
 function left39(c){
  const id=c.spares?.[2]||''
  return c.left39?.weapon===id?c.left39:bare39(id)
@@ -1516,9 +1595,11 @@ function edit39(side,k,v){
   assign39(side,bare39(v))
  }else{
   g[k]=v
+  if(k==='coatCast101'){g.correction=100;g.coatLevel101=v?([b,left39(b)].find(x=>x.weapon===v)?.up||0):0}
+  if(k==='coat')clearCoat101(g,v)
   if(k==='ash'||k==='aff'){
    if(!aff39(g).some(w=>w.affinityId===g.aff))g.aff=aff39(g)[0].affinityId
-   g.coat='';g.up=Math.min(g.up,max39(g))
+   clearCoat101(g);g.up=Math.min(g.up,max39(g))
   }
   assign39(side,g)
  }
@@ -1543,18 +1624,26 @@ function handCard39(side){
  const left=side==='L',g=left?left39(b):b,t=tx30,id=g.weapon,o=book[id],shield=shield39(id)
  const weapons=all.filter(y=>y.w)
  const opts=(a,val,empty)=> (empty?opt('',t('未装备','Empty'),val):'')+a.map(y=>opt(y.id,name39(y.id),val)).join('')
- const input=(k,title,options,num=false)=>sel(title,options,"edit39('"+side+"','"+k+"',"+(num?'+':'')+"this.value)")
+ const input=(k,title,options,num=false)=>sel(title,options,"edit39('"+side+"','"+k+"',"+(num?'+':'')+"this.value)",k==='up'||k==='coatLevel101')
  let h='<section class="hand39" data-native id="'+(left?'left39':'right39')+'"><div class="between"><h3>'+t(left?'左手 · 副手':'右手 · 主手',left?'Left hand':'Right hand')+'</h3>'+
  '</div>'
  h+=input('weapon',t('装备','Equipment'),opts(weapons,id,left))
- if(!o)return h+'</section>'
+ if(!o)return h+'<small>'+t('可选择武器、盾牌或施法工具','Select a weapon, shield or catalyst')+'</small></section>'
  const v=aff39(g),max=max39(g),list=ashes(o),x=B.items[id]
  const r=compute(left?{...leftBuild39(b),two:leftGrip42(b)}:panel40(b))
  h+='<div class="fields39">'+input('up',t('强化','Upgrade'),Array.from({length:max+1},(_,i)=>opt(i,'+'+i,g.up)).join(''),true)+input('aff',t('质变','Affinity'),v.map(w=>opt(w.affinityId,t(affinities[w.affinityId]||'固有',['Standard','Heavy','Keen','Quality','Fire','Flame Art','Lightning','Sacred','Magic','Cold','Poison','Blood','Occult'][w.affinityId]||'Unique'),g.aff)).join(''),true)+'</div>'
  h+=input('ash',t('战灰','Ash of War'),opt('',t(!o.art||/dummy/i.test(o.art)?'原配 · 未装战灰':o.art,Object.keys(DB.dict30).find(k=>DB.dict30[k]===o.art)||'Default skill'),g.ash)+opts(list,g.ash,false))
  if(x.enh.includes(Math.max(0,g.aff)))h+=input('coat',t('附魔','Coating'),opts(all.filter(y=>B.items[y.id]?.grease||B.items[y.id]?.enchant),g.coat,true))
  else h+='<label>'+t('附魔','Coating')+'<span class="locked39">'+t('当前装备或质变不适用','Unavailable with this affinity or equipment')+'</span></label>'
- if(B.items[g.coat]?.enchant)h+='<label>'+t('单属性补正','Single-stat scaling')+'<input type="number" min="100" max="999" value="'+(+g.correction||100)+'" onchange="edit39(\''+side+'\',\'correction\',Math.min(999,Math.max(100,+this.value)))"></label>'
+ if(B.items[g.coat]?.enchant?.slice(0,5).some(Boolean)){
+  const options=tools(book[g.coat]),tool=options.find(o=>o.id===g.coatCast101)
+  h+=input('coatCast101',t('附魔触媒','Coating tool'),opt('',t('手动输入补正','Manual scaling'),g.coatCast101)+opts(options,g.coatCast101,false))
+  if(tool){
+   const max=DB.reg.reinforceTypes[variants(tool)[0].reinforceTypeId].length
+   h+=input('coatLevel101',t('触媒强化','Tool upgrade'),Array.from({length:max},(_,i)=>opt(i,'+'+i,g.coatLevel101||0)).join(''),true)
+   h+='<small>'+t('单属性补正估算 ','Estimated single-stat scaling ')+coatScale101(g,r.stats)+'</small>'
+  }else h+='<label>'+t('单属性补正','Single-stat scaling')+'<input type="number" min="100" max="999" value="'+(+g.correction||100)+'" onchange="edit39(\''+side+'\',\'correction\',Math.min(999,Math.max(100,+this.value)))"></label>'
+ }
  h+='<div class="stats39"><span>'+t('攻击力','Attack')+' <b>'+r.ar+'</b></span><span>'+t('增益后','Buffed')+' <b>'+r.power+'</b></span><span>'+t('重量','Weight')+' <b>'+o.weight+'</b></span></div>'
  if(r.lack.length)h+='<p class="warn">'+t('需求不足 ','Requires ')+r.lack.map(k=>t(attributes[3+keys.indexOf(k)],k.toUpperCase())+' '+r.w.requirements[k]).join(' · ')+'</p>'
  if(shield)h+=guard39(g)
@@ -1581,6 +1670,7 @@ function swap39(){
 
 
 // 3.9 — action metadata lives on reconstructed moves, never on imported steps.
+const stanceArts102=[114,115,1019,1178,1200,4110,4120,5170]
 function art41(c){return (B.items[c.ash]||B.items[c.weapon])?.skillId}
 function artName41(c){const n=B.skills[art41(c)]?.[0];return n?(EN30?Object.keys(DB.dict30).find(k=>DB.dict30[k]===n)||book[c.ash]?.en||n:n):'—'}
 function label41(k){
@@ -1615,8 +1705,33 @@ function extras41(c){
  return out
 }
 function bonus41(c,e,m,z){
- const ids=[],cats=B.tags41[z?.[0]]||[]
- let pre=(m.crit41||100)/100,post=smileRate49(c),physicalOnly=1
+ const ids=[],cats=m.spell42?[...(B.spellCategories[m.spell]||[]),...(B.spellHitCategories[z?.[0]]||[])]:B.tags41[z?.[0]]||[]
+ let pre=(m.crit41||100)/100,post=smileRate49(c),physicalOnly=1,magicOnly=1
+ if(!m.spell42&&cats.length){
+  // Resident effects belong to the two active slots, including the stowed
+  // weapon in a two-hand grip. Slot 2 alone is the current offhand.
+  const seen=new Set()
+  for(const id of [c.weapon,c.spares?.[2],...c.armor]){
+   for(const rule of B.attackPassives102[id]||[]){
+    if(!rule.tags.some(t=>cats.includes(t)))continue
+    // Count category-0 duplicates once (Highland Axe); identical category-10
+    // residents on distinct armor pieces, e.g. Death Knight, each contribute.
+    if(rule.category===0&&seen.has(rule.id))continue
+    seen.add(rule.id)
+    pre*=rule.pre;post*=rule.post
+    physicalOnly*=rule.physical;magicOnly*=rule.magic
+    const channel=rule.physical!==1?tx30('物理','physical'):rule.magic!==1?tx30('魔力','magic'):''
+    const stowed=c.two&&id===c.spares?.[2]||leftGrip42(c)&&id===c.weapon
+    ids.push(item31(id)+' '+channel+'×'+(rule.pre*rule.post*rule.physical*rule.magic)+(stowed?tx30('（背负效果估算）',' (stowed, estimated)'):''))
+   }
+  }
+ }
+ const leda=B.equipment101[6500010]
+ if(c.armor.includes('P5000100')&&leda.tags.some(t=>cats.includes(t))){post*=leda.post[0];ids.push(item31('P5000100')+' ×'+leda.post[0])}
+ if(!m.spell42&&c.stance101&&c.tal.includes('A8220')&&stanceArts102.includes(+art41(c))&&cats.some(t=>t===111||t===112)){
+  const rate=B.equipment101[20382204].post[0]
+  post*=rate;ids.push(item31('A8220')+' ×'+rate)
+ }
  for(const id of new Set([...c.tal,...c.mix,...c.armor])){
   const f=B.fx41[id];if(!f||f[0]===112||id==='G11014'&&c.time>=180)continue
   const plus=B.resident43[id]
@@ -1628,15 +1743,15 @@ function bonus41(c,e,m,z){
   if(id==='A2060')physicalOnly*=f[1];else if(f[2])post*=f[1];else pre*=f[1]
   ids.push(item31(id)+' ×'+f[1])
  }
- return {pre,post,ids,physicalOnly}
+ return {pre,post,ids,physicalOnly,magicOnly}
 }
 function strike41(c,e,m,r,j,ammo=0){
  const z=m[6]?.[1]?.[j],f=bonus41(c,e,m,z)
  const u=r.coating41
  if(u?.once&&(!F.last45||j===(m.hands39?m.hands39.lastIndexOf(m.hands39[j]):m[1].length-1)))f.post*=u.once*(m.crit41?u.crit:1)
  f.post*=u?.post||1
- const vec=r.dmg.map((v,i)=>(v+(ammo?book[ammo].base[i]*r.atk[i]:0))*(z?.[1][i]??m[1][j])*.01*r.extra[i]*f.pre*(i===0?f.physicalOnly:1)*(c.factors36?.[j]??1))
- return damage(m.crit41?{...e,factor41:e.auraPost41||1}:e,vec,phys(z?.[3]??m[2])).map(x=>x*f.post)
+ const vec=r.dmg.map((v,i)=>(v+(ammo?book[ammo].base[i]*r.atk[i]:0))*(z?.[1][i]??m[1][j])*.01*r.extra[i]*f.pre*(i===0?f.physicalOnly:i===1?f.magicOnly:1)*(c.factors36?.[j]??1))
+ return damage(m.crit41?{...e,factor41:e.auraPost41||1}:e,vec,phys(z?.[3]??m[2]),r).map(x=>x*f.post)
 }
 function info41(m,e){
  const t=tx30
@@ -1686,7 +1801,7 @@ function ashUI41(){
 }
 function changeAsh41(side,value){
  const g=copy39(side==='L'?left39(b):b)
- g.ash=value;g.coat=''
+ g.ash=value;clearCoat101(g)
  const variants=aff39(g)
  if(!variants.length)return
  if(!variants.some(w=>w.affinityId===g.aff))g.aff=variants[0].affinityId
@@ -1975,18 +2090,18 @@ function skillSide43(){
 }
 function recommend43(left=!!skillSide43()){
  const t=tx30,e=target41(target(),F),slot=left?left39(b):b,isSkill=F.mode==='skill'
- const pool=all.filter(o=>o.w&&(F.full32||fav.includes(o.id)||o.id===slot.weapon))
+ const pool=all.filter(o=>o.w&&(onlyOwned101?owned101.has(o.id):F.full32||fav.includes(o.id)||o.id===slot.weapon))
  ranked=[]
  for(const o of pool){
   const g=bare39(o.id)
   g.ash=''
   if(isSkill&&art41(g)!==draft31?.art33){
-   const found=ashes(o).find(z=>B.items[z.id].skillId===draft31?.art33)
+   const found=ashes(o).find(z=>B.items[z.id].skillId===draft31?.art33&&(!onlyOwned101||owned101.has(z.id)))
    if(!found)continue
    g.ash=found.id
   }
   for(const w of aff39(g)){
-   const a={...g,aff:w.affinityId,up:Math.min(F.full32?99:slot.up,DB.reg.reinforceTypes[w.reinforceTypeId].length-1)}
+   const a={...g,aff:w.affinityId,up:Math.min(F.full32&&!onlyOwned101?99:slot.up,DB.reg.reinforceTypes[w.reinforceTypeId].length-1)}
    const c=left?{...b,left39:a,spares:b.spares.map((k,j)=>j===2?o.id:k)}:{...b,...a}
    if(compute(c).ratio>=.7)continue
    const v=compareResult42(c,e)
@@ -1994,7 +2109,7 @@ function recommend43(left=!!skillSide43()){
   }
  }
  ranked.sort((a,b)=>b.hit-a.hit)
- pop('<div data-native><h2>'+t(left?'左手候选':'右手候选',left?'Left candidates':'Right candidates')+'</h2><p>'+t('固定另一手和当前动作。默认当前武器与收藏，全库按满强化。候选不带临时附魔，战技须兼容，负重低于 70%。','Other hand and action fixed. Favorites or full database at maximum level. No temporary coatings. Compatible skills only. Load below 70%.')+'</p>'+(ranked.length?table([t('装备','Equipment'),t('直伤','Direct'),t('削韧','Stance'),''],ranked.slice(0,10).map((v,i)=>[gear42(v.hand),v.hit+(v.estimate?' ≈':''),v.st??'—',btn(t('采用','Use'),'b=ranked['+i+'].c;dlg.close();fight()')])):t('无符合条件的候选','No matching candidates'))+'</div>')
+ pop('<div data-native><h2>'+t(left?'左手候选':'右手候选',left?'Left candidates':'Right candidates')+'</h2><p>'+poolNote101()+'</p>'+(ranked.length?table([t('装备','Equipment'),t('直伤','Direct'),t('削韧','Stance'),''],ranked.slice(0,10).map((v,i)=>[gear42(v.hand),v.hit+(v.estimate?' ≈':''),v.st??'—',btn(t('采用','Use'),'b=ranked['+i+'].c;dlg.close();fight()')])):t('无符合条件的候选','No matching candidates'))+'</div>')
 }
 function candidateButtons43(){
  if(F.mode==='spell')return ''
@@ -2013,11 +2128,13 @@ function advanced44(key){
 function throw44(c,e,key,g=B.goods44[key],step={}){
  const r=compute({...c,stack:0,action:-1,segment41:true,two:false,buffData41:null,over41:true})
  const [tag,base]=B.main44.A2210,[,tag2,extra]=B.resident43.A2210
- const jar=c.tal.includes('A2210')?(g.cats.includes(tag)?base:g.cats.includes(tag2)?extra:1):1
+ const helm=B.equipment101[({P1120000:6112000,P5320000:6532000})[c.armor[0]]]
+ const helmRate=helm?.tags.some(t=>g.cats.includes(t))?helm.magic:1
+ const jar=(c.tal.includes('A2210')?(g.cats.includes(tag)?base:g.cats.includes(tag2)?extra:1):1)*helmRate
  const vec=g.vec.map((x,j)=>x*jar*r.atk[j]*r.extra[j]*(1+g.scales[j].reduce((a,[i,m,k])=>a+m*interpolate(r.stats[i],DB.reg.calcCorrectGraphs[k]),0)))
  const [cat,boost]=B.fx41.A8110,smith=c.tal.includes('A8110')&&g.cats.includes(cat)?boost:1
  const h=key==='G2001710'?spear49(step):null
- const hit=damage(e,h?vec.map(x=>x*h.attack):vec,g.type).map(x=>x*smith*smileRate49(c)*(h?(e.harpoon47||1):1))
+ const hit=damage(e,h?vec.map(x=>x*h.attack):vec,g.type,r).map(x=>x*smith*smileRate49(c)*(h?(e.harpoon47||1):1))
  return {hp:sumHits([hit]),st:stance43(g.sa*(h?(h.expired?0:h.rate):1)*(r.mul.saAttackPowerRate||1),e),r,jar,smith,fire:hit[2]>0,firePower:hit[2]}
 
 }
@@ -2054,9 +2171,9 @@ function goodsUI44(e){
  return h+'<small>'+t('默认命中一次。发射数不等于实际命中数，仅计已填命中段。一次使用只扣一次 FP。未计库存、鱼叉以外道具精力、自身异常、异常感应补正及未列出的种族加成。','One hit by default. Volley size does not guarantee hits. Only entered hits count. FP charged once. Inventory, non-harpoon stamina, self-buildup, Arcane status scaling and unlisted species bonuses excluded.')+'</small><details><summary>'+t('弹道参数 · 负数编号未指定，半径和距离为原始值，非实测范围','Projectile data · negative IDs unset, radius and distance are raw parameters')+'</summary>'+
  table(['Bullet','Atk',t('共享命中记录','Shared hit list'),t('连续命中标志','Repeated hit flag'),t('附加效果编号','Effect IDs'),t('生成数','Spawn count'),t('半径 / 最大值','Radius / max'),t('距离参数','Distance'),t('寿命 s','Life s'),t('记录保留 s','Record life s'),t('命中生成','On hit'),t('周期生成','Periodic'),t('生成间隔','Interval'),t('角度 / 间距','Angle / spread')],graph.map(([id,x])=>[id,x.atkId_Bullet,x.shared49,x.isEndlessHit,x.effects47.join(', ')||'—',x.numShoot,x.hitRadius+' / '+(x.hitRadiusMax===-1?t('同初始值','Same'):x.hitRadiusMax),x.dist,x.life===-1?'∞':x.life,x.dmgHitRecordLifeTime<=0?'∞':x.dmgHitRecordLifeTime,x.HitBulletID,x.intervalCreateBulletId,x.intervalCreateTimeMin+'–'+x.intervalCreateTimeMax,x.shootAngle+' / '+x.shootAngleInterval]))+'</details></div>'
 }
-function fpModel45(cost,kind,time,g=b,art=null){
+function fpModel45(cost,kind,time,g=b,art=null,cast=F){
  const free=art!==1002&&g.mix.includes('G11025')&&time<B.fp43[1]
- const raw=free?0:['spell','goods'].includes(kind)?cost:cost*(g.tal.includes('A6020')?B.crest42:1)*(g.armor.includes('P1900000')?B.fp43[0]:1)
+ const raw=free?0:kind==='spell'?cost*spellCost101(g,cast):kind==='goods'?cost:cost*(g.tal.includes('A6020')?B.crest42:1)*(g.armor.includes('P1900000')?B.fp43[0]:1)
  return {raw:round(raw),rounded:Math.ceil(raw-1e-8)}
 }
 function ledger45(hp,entries,events,end){

@@ -15,7 +15,7 @@ function mount30(data,atlas=false){
   document.body.append(button)
  }else{
   document.querySelector('header').append(button)
-  document.title=tx30('法环研习录','Elden Ring Compendium')+' 1.0'
+  document.title=tx30('法环研习录','Elden Ring Compendium')+' 1.01'
  }
  const labels=Object.fromEntries(WORDS30.trim().split('\n').map(s=>s.split('=')))
  Object.assign(labels,{'四层统计':'All layers','已结束':'expired','原始战技':'Default skill','未触发':'inactive','整场试算 · 同一攻击':'Encounter estimate · same attack','沿用当前剩余生命，按阶段门槛分摊。':'Uses remaining HP split at phase thresholds.','候选武器':'Weapon candidates','默认限当前武器和收藏，不超过当前强化等级。全库模式按满强化比较。':'Current and favorite weapons up to your upgrade level. Full pool uses max upgrades.'})
@@ -80,9 +80,9 @@ function numbers30(o){
  if(B.goods44[o.id])s+=btn(tx30('用此道具模拟','Simulate consumable'),"F.mode='goods';delete F.more46;delete F.bullet45;F.contacts45=1;F.goods44='"+o.id+"';F.buff41=false;go('fight')")
  if(o.t==='大卢恩')s+='<small>'+tx30('装备后使用卢恩弯弧激活，死亡后失效。','Equip and use a Rune Arc. The blessing expires on death.')+'</small>'+btn(tx30('模拟已激活的恩惠','Simulate blessing'),'b.rune30=selected;go("build")')
  for(const [z,en,id,fields] of o.numbers30||[]){
-  s+='<h4>'+esc(tx30(z,en))+' · '+id+'</h4><div class="metrics">'+fields.map(([a,b,v])=>metric(esc(tx30(a,b)),esc(v))).join('')+'</div>'
+  s+='<h4>'+esc(tx30(z,en))+(research101?' · '+id:'')+'</h4><div class="metrics">'+fields.map(([a,b,v])=>metric(esc(tx30(a,b)),esc(v))).join('')+'</div>'
  }
- if(o.numbers30)s+='<small>'+tx30('本机规则 1.17.3。不同编号可能是替换或条件分支，请勿直接相加。弹道与内部效果时长不等于最终生效时长。','Local 1.17.3 parameters. Separate IDs can replace one another or require conditions. Do not sum them. Internal durations may differ from gameplay.')+'</small>'
+ if(o.numbers30&&research101)s+='<small>'+tx30('本机规则 1.17.3。不同编号可能是替换或条件分支，请勿直接相加。弹道与内部效果时长不等于最终生效时长。','Local 1.17.3 parameters. Separate IDs can replace one another or require conditions. Do not sum them. Internal durations may differ from gameplay.')+'</small>'
  if(pending)s+='<p class="warn">'+tx30('效果、条件或实际结算尚未全部核实。未列出的数值不能按零处理。','Effect coverage is incomplete. Missing values do not mean zero.')+'</p>'
 
 
@@ -90,7 +90,7 @@ function numbers30(o){
 }
 function rune30(r){
  const id=b.rune30,o=book[id]
- let s=sel(tx30('大卢恩 · 假设已使用弯弧','Great Rune · active'),opt('',tx30('不启用','Disabled'),id||'')+opt('G190',tx30('仅卢恩弯弧（估计）','Rune Arc only (estimate)'),id)+all.filter(v=>v.t==='大卢恩').map(v=>opt(v.id,v.n,id)).join(''),'b.rune30=this.value;update()')
+ let s=sel(tx30('大卢恩','Great Rune'),opt('',tx30('未启用（需用弯弧）','Inactive (Rune Arc required)'),id||'')+opt('G190',tx30('仅弯弧 · 生命 +10%','Rune Arc only · HP +10%'),id)+all.filter(v=>v.t==='大卢恩').map(v=>opt(v.id,v.n,id)).join(''),'b.rune30=this.value;update()')+(id?'<small data-native>'+tx30('按已使用卢恩弯弧计算。','Assumes an active Rune Arc.')+'</small>':'')
  if(id==='G195')s+='<p data-native class="warn">'+tx30('蒙格大卢恩的条件效果未计入面板与直伤。','Mohg’s conditional effects are excluded from attack and damage.')+'</p>'
  if(o?.hint30){
   s+='<p data-native>'+esc(tx30(...o.hint30))+'</p>'
@@ -108,34 +108,53 @@ let DB,all,book,page='book',b,plans,fav,selected='W11010000',cat='全部',term='
 const fmt=x=>String(x).normalize('NFKC').toLowerCase().replace(/[\s，！、·,!'’]/g,'')
 const types=['全部','收藏','武器','防具','护符','灵药','战灰','魔法','祷告','骨灰','弹药','强化材料','制作材料','追忆','大卢恩','道具']
 const slotNames=['头部','身体','手部','腿部'],names={A:'地表',B:'地下',C:'灰城',D:'幽影之地'}
-const load=(k,f)=>{try{return JSON.parse(localStorage.getItem('desk.'+k))??f}catch{return f}}
+// Historic builds could keep a catalyst after changing the spell. Repair the
+// equipment fields in memory without dropping the whole build or sequence.
+function normalizeSaved102(k,v){
+ if(!v||typeof v!=='object')return v
+ if(k==='b')normalizeCoats102(v)
+ if(k==='plans'&&Array.isArray(v))for(const p of v)if(p?.b)normalizeCoats102(p.b)
+ if(k==='combat2'&&Array.isArray(v.steps31))v.steps31.forEach(normalizeCoats102)
+ if(k==='chains31'&&Array.isArray(v))for(const chain of v)if(Array.isArray(chain?.steps))chain.steps.forEach(normalizeCoats102)
+ return v
+}
+const load=(k,f)=>{try{return normalizeSaved102(k,JSON.parse(localStorage.getItem('desk.'+k)))??f}catch{return f}}
 function store(){try{for(const [k,v] of Object.entries({b,plans,fav,selected,cat,term,only}))localStorage.setItem('desk.'+k,JSON.stringify(v));schedule32()}catch{toast('浏览器存储不足，无法保存')}}
 function toast(text){const o=$('output');o.textContent=text;o.hidden=false;clearTimeout(o.timer);o.timer=setTimeout(()=>o.hidden=true,3000)}
 const btn=(title,code,cls='')=> '<button '+(code==='dlg.close()'?'aria-label="'+tx30('关闭','Close')+'" ':'')+'class="'+cls+'" onclick="'+esc(code)+'">'+title+'</button>'
 const opt=(v,t,c)=>'<option value="'+esc(v)+'" '+(String(v)===String(c)?'selected':'')+'>'+esc(t)+'</option>'
-const sel=(label,html,code)=>'<label>'+label+'<select onchange="'+esc(code)+'">'+html+'</select></label>'
+const sel=(label,html,code,plain=false)=>'<label>'+label+'<select '+(plain?'data-plain ':'')+'onchange="'+esc(code)+'">'+html+'</select></label>'
 const metric=metric31
 const table=(labels,rows)=>'<div class="scroll"><table><thead><tr>'+labels.map(k=>'<th>'+k+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
 function pop(html){dlg.innerHTML=btn('×','dlg.close()','x')+html;if(!dlg.open)dlg.showModal()}
 function go(p){page=p;document.querySelectorAll('nav button').forEach(e=>e.classList.toggle('on',e.dataset.page===p));({book:library,build:build,plans:compare,map:maps,fight:fight,enemy:enemy})[p]();store();window.scrollTo(0,0)}
 function library(){
- app.innerHTML='<div class="library"><section class="catalog"><div class="search"><input id="q" type="search" placeholder="中文、英文、效果或编号" value="'+esc(term)+'">'+select30()+'<div class="between filters51">'+filter32()+btn(tx30('查战技来源','Find skill sources'),'skillIndex42()')+'</div><div class="chips">'+types.map(t=>btn(t,"cat='"+t+"';library()",t===cat?'on':'')).join('')+'</div><div class="between"><small id="count"></small><label><input type="checkbox" '+(only?'checked':'')+' onchange="only=this.checked;list()">仅看可定位</label></div></div><div id="results"></div></section><section id="detail"></section></div>'
+ app.innerHTML='<div class="library"><section class="catalog"><div class="search"><input id="q" type="search" placeholder="中文、英文、效果或编号" value="'+esc(term)+'">'+'<div class="between filters51">'+filter32()+btn(tx30('查战技来源','Find skill sources'),'skillIndex42()')+'</div><div class="chips">'+types.map(t=>btn(t,"cat='"+t+"';library()",t===cat?'on':'')).join('')+'</div>'+filters101()+'<div class="between"><small id="count"></small><label><input type="checkbox" '+(only?'checked':'')+' onchange="only=this.checked;list()">仅看可定位</label></div></div><div id="results"></div></section><section id="detail"></section></div>'
  $('#q').oninput=e=>{term=e.target.value;list()};list()
 }
 function list(){
- const q=fmt(term),matches=all.filter(o=>(status30==='all'||status30===o.state30)&&(cat==='全部'||cat===o.t||cat==='收藏'&&fav.includes(o.id))&&(!only||o.loc||o.fixed)&&matches32(o,q))
+ const q=fmt(term),matches=all.filter(o=>(status30==='all'||status30===o.state30)&&(cat==='全部'||cat===o.t||cat==='收藏'&&fav.includes(o.id))&&(!only||o.loc||o.fixed)&&(!sub101||String(o.slot??B.items[o.id]?.typ)===sub101)&&matches32(o,q))
+ const best102=new Map(),scores101=rankList101(matches,best102)
  if(q)matches.sort((a,b)=>Number(fmt(b.n)===q||fmt(b.en)===q)-Number(fmt(a.n)===q||fmt(a.en)===q))
  if(q&&matches.length&&(fmt(matches[0].n)===q||fmt(matches[0].en)===q)&&fmt(book[selected]?.n)!==q&&fmt(book[selected]?.en)!==q)selected=matches[0].id;else if(!matches.some(o=>o.id===selected))selected=matches[0]?.id||''
  $('#count').textContent=matches.length+' 条记录'
- $('#results').innerHTML=matches.map(o=>'<button id="r'+o.id+'" onclick="show(\''+o.id+'\')"><span>'+esc(tx30(o.n,o.en))+'<small data-native>'+esc(tx30(o.en,o.n))+'</small></span><small>'+(o.loc||o.fixed?'⌖　':'')+o.t+'</small></button>').join('')||'<p>未找到物品，请清空搜索或切换分类。</p>'
+ $('#results').innerHTML=matches.map(o=>'<button id="r'+o.id+'" onclick="show(\''+o.id+'\')"><span>'+itemIcon101(o)+esc(tx30(o.n,o.en))+'<small data-native>'+esc(tx30(o.en,o.n))+'</small></span><small>'+(o.loc||o.fixed?'⌖　':'')+(scores101.has(o.id)?scores101.get(o.id)+(best102.has(o.id)?' · '+esc(best102.get(o.id)):''):o.t)+'</small></button>').join('')||'<p>未找到物品，请清空搜索或切换分类。</p>'
  const buttons=$('#results').querySelectorAll('button')
  for(const x of buttons)x.tabIndex=x.id==='r'+selected?0:-1
  $('#results').onkeydown=e=>{if(!['ArrowUp','ArrowDown'].includes(e.key))return;const x=e.key==='ArrowUp'?e.target.previousElementSibling:e.target.nextElementSibling;if(x){e.preventDefault();x.focus();x.click()}}
- $('#results').scrollTop=0;show(selected);if(selected)$("#results").scrollTop=Math.max(0,$("#r"+selected).offsetTop-$("#results").offsetTop-96)
+ $('#results').scrollTop=0;show(selected);if(selected)locate101($('#r'+selected))
+}
+function resistanceNote102(o){
+ const fx=B.resistGear102?.[o.id]
+ if(!fx)return ''
+ const labels=EN30?['Immunity','Robustness','Focus','Vitality']:['免疫力','健壮度','理智度','抗死度']
+ const bonuses=fx.res.map((n,i)=>n?labels[i]+' '+(n>0?'+':'')+n:'').filter(Boolean)
+ return '<p data-native>'+esc(bonuses.join(' · '))+' · '+(fx.duration>0?fx.duration+' s':tx30('当前手持','Active hand'))+(research101?' · SpEffect '+fx.id:'')+'</p>'
 }
 function effect(o){
  const labels={maxHpRate:'生命上限',maxMpRate:'专注上限',maxStaminaRate:'精力上限',equipWeightChangeRate:'负重上限',toughnessDamageCutRate:'受到的强韧伤害',saAttackPowerRate:'削韧'}
  return Object.entries(o.extra||{}).map(([k,v])=>metric(k,v)).join('')+Object.entries(o.effect||{}).map(([k,v])=>{
+  if(k.endsWith('Rate')&&!(v>0))return ''
   if(k==='effectEndurance')return metric('持续时间',v+' 秒')
   if(k==='staminaRecoverChangeSpeed')return metric('精力恢复速度','+'+v)
   if(/^s\d$/.test(k))return metric(attributes[k[1]],(v>0?'+':'')+v)
@@ -147,23 +166,23 @@ function show(id){
  selected=id;store();const prev=$('#results .on');if(prev){prev.tabIndex=-1;prev.classList.remove('on')}if($('#r'+id))$('#r'+id).tabIndex=0
  const o=book[id],d=$('#detail');if(!o){d.innerHTML='<h2>暂无匹配条目</h2>';return}
  $('#r'+id)?.classList.add('on')
- let h='<div class="between"><small>'+o.t+'　/　'+id+(o.slot!=null?'　'+slotNames[o.slot]:'')+'</small>'+btn(fav.includes(id)?tx30('★ 取消收藏','★ Remove favorite'):'☆ 收藏','favorite()')+'</div><h1 data-native>'+esc(tx30(o.n,o.en))+'</h1><small data-native>'+esc(tx30(o.en,o.n))+'</small><p data-native class="lead">'+esc(tx30(o.info,o.infoEN))+'</p>'+numbers30(o)
+ let h='<div class="between"><small>'+o.t+(research101?'　/　'+id:'')+(o.slot!=null?'　'+slotNames[o.slot]:'')+'</small>'+btn(fav.includes(id)?tx30('★ 取消收藏','★ Remove favorite'):'☆ 收藏','favorite()')+'</div><h1 data-native>'+esc(tx30(o.n,o.en))+'</h1><small data-native>'+esc(tx30(o.en,o.n))+'</small><p data-native class="lead">'+esc(tx30(o.info,o.infoEN))+'</p>'+numbers30(o)
  if(B.items[id]?.grease||B.items[id]?.enchant)h+=btn('作为附魔加入配装','applyCoating()')
- if(o.w||o.slot!=null||['护符','灵药'].includes(o.t)||[...bodyIds,'G6600'].includes(id))h+=btn('加入配装　→','equip()','primary')
+ if(o.w||o.slot!=null||['护符','灵药'].includes(o.t)||B.buffCatalog[id])h+=btn('加入配装　→','equip()','primary')
  if(EN30&&o.fallback33)h+='<small data-native>English summary only. Full English description unavailable.</small>';h+=early32(o)
- if(o.weight||effect(o))h+='<div class="metrics">'+(o.weight?metric('重量',o.weight):'')+effect(o)+'</div>'
+ h+=summary101(o)+resistanceNote102(o);if(effect(o))h+='<div class="metrics">'+effect(o)+'</div>'
  if(effect(o))h+='<small>参数按 PvE 列示，触发条件见物品说明。只展示已识别字段。</small>'
  if(o.spell)h+=table(['智力','信仰','感应','基础 FP','精力','记忆格'],[o.spell])
- if(o.art)h+='<p data-native>'+tx30('原始战技　','Default skill · ')+esc(EN30?(Object.keys(DB.dict30).find(k=>DB.dict30[k]===o.art)||o.art):o.art)+'</p>'
+
  if(o.w){
   const w=variants(o)[0],r=weaponStats(w,0,b.stats,false)
-  h+='<h3>初始面板　·　+0</h3>'+table(['属性',...attributes.slice(3)],[['需求',...keys.map(k=>w.requirements[k]||'—')],['补正',...r.coeff.map(grade)]])+table(['类型',...elements.slice(0,5)], [['基础攻击',...o.base],['防御减伤 %',...o.guard.slice(0,5)]])
+  h+='<h3>初始面板　·　+0</h3>'+table(['属性',...attributes.slice(3)],[['需求',...keys.map(k=>w.requirements[k]||'—')],['补正',...r.coeff.map(grade)]])+table(['类型',...elements.slice(0,5).map((n,i)=>attribute101(i,n))], [['基础攻击',...o.base],['防御减伤 %',...o.guard.slice(0,5)]])
   h+='<p>防御强度 '+o.guard[5]+'　·　最高强化 +'+r.max+'　·　'+variants(o).map(v=>affinities[v.affinityId]||'固有').join(' / ')+'</p>'
   const status=r.data.slice(5).map((v,i)=>v?(i===4&&eternal(id)?'永眠':elements[i+5])+' '+Math.floor(v):'').filter(Boolean);if(status.length)h+='<p>初始异常累积（当前裸点）　'+status.join('　')+'</p>'
   if(o.pose?.some(Boolean))h+='<h3>动作削韧　·　PvE</h3>'+table(['握持',...moves],[['单手',...o.pose.slice(0,6)],['双手',...o.pose.slice(6)]])+'<small>按所列攻击段全命中合计。展开逐段表查看来源。标有候选的动作仍需核实，空白表示缺少记录。</small>'
  }
  if(o.cuts)h+='<h3>减伤率 %　·　强韧度 '+o.poise+'</h3>'+table([...elements.slice(0,5),'打击','斩击','突刺'],[o.cuts.map(x=>round(100-x*100))])+table(['毒','腐败','出血','冻伤','睡眠','发狂','咒死'],[o.res])
- h+=(simple32?'<details><summary>'+tx30('展开参数与证据','Parameters and evidence')+'</summary>'+details(o)+'</details>':details(o))+'<h3>游戏说明</h3><p class="desc">'+esc(tx30(o.desc||o.info,o.descEN||o.infoEN))+'</p>'
+ h+=(simple32||!research101?'<details><summary>'+tx30('展开参数与证据','Parameters and evidence')+'</summary>'+details(o)+'</details>':details(o))+'<h3>游戏说明</h3><p class="desc">'+esc(tx30(o.desc||o.info,o.descEN||o.infoEN))+'</p>'
  d.innerHTML=h;d.scrollTop=0
 }
 function locations(o){
@@ -173,7 +192,7 @@ function locations(o){
  return '<div class="loc">'+links.join('')+'</div><small>攻略标记与游戏固定点可能指向同一处。存档状态仅覆盖固定点。</small>'
 }
 function favorite(){fav=fav.includes(selected)?fav.filter(x=>x!==selected):[...fav,selected];list()}
-function grade(v){return DB.reg.scalingTiers.find(([t])=>v>=t)?.[1]||'—'}
+function grade(v){const g=DB.reg.scalingTiers.find(([t])=>v>=t)?.[1];return g?'<b class="grade101 g'+g+'">'+g+'</b>':'—'}
 function equip(){
  const o=book[selected]
  if(o.w){setWeapon(o.id);F.move=''}
@@ -182,14 +201,14 @@ function equip(){
   const a=o.t==='护符'?'tal':'mix',i=b[a].indexOf('')
   if(i<0){pop('<h2>选择替换位置</h2>'+b[a].map((id,j)=>btn(esc(book[id].n),"dlg.close();put('"+a+"',"+j+",selected);go('build')")).join(' '));return}
   if(!put(a,i,o.id))return
- }else if(o.id==='G6600')b.aura=o.id;else b.body=o.id
+ }else if(B.buffCatalog[o.id]?.group==='aura')b.aura=o.id;else b.body=o.id
  go('build')
 }
 function put(a,i,id){
  if(id&&b[a].some((v,j)=>j!==i&&v&&(v===id||a==='tal'&&book[v].group===book[id].group))){toast('同组护符或相同物品不能重复装备');return false}
  b[a][i]=id;return true
 }
-function setWeapon(id){b.ash=id==='W9010000'?'J10200':'';b.coat='';b.weapon=id;b.aff=variants(book[id])[0].affinityId;b.up=Math.min(b.up,compute(b).max)}
+function setWeapon(id){b.ash=id==='W9010000'?'J10200':'';clearCoat101(b);b.weapon=id;b.aff=variants(book[id])[0].affinityId;b.up=Math.min(b.up,compute(b).max)}
 function choices(arr,val,empty=true){return (empty?opt('','未装备',val):'')+arr.map(o=>opt(o.id,o.n,val)).join('')}
 function update(){const y=scrollY,opened=[...document.querySelectorAll('.build details')].map(d=>d.open);syncGear();store();build();document.querySelectorAll('.build details').forEach((d,i)=>d.open=!!opened[i]);window.scrollTo(0,y)}
 function build(){
@@ -197,14 +216,48 @@ function build(){
  const r=compute(panel40(b)),o=book[b.weapon]
  const gear=(a,i,t,arr)=>sel(t,choices(arr,b[a][i]),"put('"+a+"',"+i+",this.value);update()")
  const by=t=>all.filter(o=>o.t===t)
- app.innerHTML='<div class="between title"><h2>配装模拟　<small>Lv. '+r.level+'</small></h2><div>'+btn(tx30('重置配装','Reset build'),'if(confirm(EN30?"Reset this build?":"重置当前配装？")){b=init();update()}')+' '+btn(tx30('保存配装','Save build'),'savePlan()')+' '+btn(tx30('用此配装模拟','Simulate this build'),"go('fight')",'primary')+'</div></div><div class="build"><div class="top39">'+rack39()+'</div><section><h3>出身与加点</h3>'+sel('出身',origins.map((x,i)=>opt(i,x,b.origin)).join(''),'b.origin=+this.value;b.stats=DB.stats[b.origin].slice();update()')+
+ app.innerHTML='<div class="between title"><h2>配装模拟　<small>Lv. '+r.level+'</small></h2><div class="tools51">'+importSave101()+btn(tx30('分享与导入','Share / import'),'share101()')+btn(tx30('重置配装','Reset build'),'if(confirm(EN30?"Reset this build?":"重置当前配装？")){b=init();update()}')+' '+btn(tx30('保存配装','Save build'),'savePlan()')+' '+btn(tx30('用此配装模拟','Simulate this build'),"go('fight')",'primary')+'</div></div><div class="build"><div class="top39">'+rack39()+'</div><section><h3>出身与加点</h3>'+sel('出身',origins.map((x,i)=>opt(i,x,b.origin)).join(''),'b.origin=+this.value;b.stats=DB.stats[b.origin].slice();update()')+
  b.stats.map((v,i)=>'<label class="stat">'+attributes[i]+'<input type="number" min="'+DB.stats[b.origin][i]+'" max="99" value="'+v+'" onchange="b.stats['+i+']=Math.max(this.min,Math.min(99,Math.floor(+this.value)));update()"><b>→ '+r.stats[i]+'</b></label>').join('')+
- '<small>右列含装备和限时加成。切换出身会重置加点。</small><h3>防具</h3>'+slotNames.map((t,i)=>gear('armor',i,t,all.filter(o=>o.slot===i))).join('')+'</section>'+
+ '<small>右列含装备和限时加成。切换出身会重置加点。</small>'+statsPanel101(r)+'<h3>防具</h3>'+slotNames.map((t,i)=>gear('armor',i,t,all.filter(o=>o.slot===i))).join('')+armourControls101()+'</section>'+
  '<section>'+
  '<h3>护符</h3>'+b.tal.map((v,i)=>gear('tal',i,'护符 '+(i+1),by('护符'))).join('')+
- '<h3>灵药与增益</h3>'+rune30(r)+b.mix.map((v,i)=>gear('mix',i,'露滴 '+(i+1),by('灵药'))).join('')+
- sel('光环',choices([book.G6600],b.aura),'b.aura=this.value;update()')+sel('身体',choices(bodyIds.map(id=>book[id]),b.body),'b.body=this.value;update()')+
- '<label>经过秒数<input type="number" min="0" value="'+b.time+'" onchange="b.time=Math.max(0,+this.value);update()"></label><label>满血条件<input type="checkbox" '+(b.full?'checked':'')+' onchange="b.full=this.checked;if(b.full)b.low=false;update()"></label>'+buffExtra()+[['blood','附近出血'],['rot','附近中毒或腐败'],['bubble','泡状露滴首击']].map(([k,v])=>'<label>'+v+'<input type="checkbox" '+(b[k]?'checked':'')+' onchange="b.'+k+'=this.checked;update()"></label>').join('')+'</section><section id="output">'+report(r)+'</section></div>'
+ '<h3>灵药与增益</h3><div class="buffInputs101">'+rune30(r)+b.mix.map((v,i)=>gear('mix',i,'露滴 '+(i+1),by('灵药'))).join('')+
+ auraPicker101('aura')+auraPicker101('body')+
+ '<label>经过秒数<input type="number" min="0" value="'+b.time+'" onchange="b.time=Math.max(0,+this.value);update()"></label></div>'+tear25(b.mix,b.time)+conditions101()+'</section><section id="output">'+report(r)+'</section></div>'
+}
+function auraPicker101(group){
+ const t=tx30,cat=B.buffCatalog
+ const name=id=>({G6600:t('黄金树立誓（祷告）','Golden Vow (spell)'),G2003170:t('黄金树立誓（道具）','Golden Vow (item)'),W18040000:t('老将的军旗 · 归于麾下','Rallying Standard'),W2070000:t('黄金墓碑 · 哀悼墓碑','Last Rites')})[id]||item31(id)
+ const options=Object.keys(cat).filter(id=>cat[id].group===group).map(id=>opt(id,name(id)+' · '+cat[id].duration+'s',b[group])).join('')
+ const u=cat[b[group]]
+ let note=''
+ if(u){
+  const changes=(a,label)=>a.every(x=>x===a[0])?(a[0]===1?'':label+' ×'+a[0]):a.map((x,j)=>x===1?'':t(elements[j],['PHY','MAG','FIRE','LIT','HOLY'][j])+label+' ×'+x).filter(Boolean).join(' · ')
+  note='<small>'+[changes(u.post,t('直伤',' damage')),changes(u.taken,t('承伤',' taken')),u.holy?t('圣攻击 +','Holy +')+u.holy:'',u.sp!==1?t('精力上限 ×','Stamina ×')+u.sp:'',u.regen?t('精力恢复 +','Stamina regen +')+u.regen:'',u.res[0]?t('四抗 +45，行动受限','Resists +45, movement impaired'):''].filter(Boolean).join(' · ')+'</small>'
+ }
+ return '<div data-native>'+sel(group==='aura'?t('光环','Aura'):t('身体','Body'),opt('',t('无','None'),b[group])+options,'b.'+group+'=this.value;update()')+note+'</div>'
+}
+function stanceNames102(){
+ return stanceArts102.map(id=>{const n=B.skills[id][0];return tx30(n,Object.keys(DB.dict30).find(k=>DB.dict30[k]===n)||n)}).join(' · ')
+}
+function conditions101(){
+ const ids=new Set([...b.tal,...b.armor,...b.mix,b.aura]),hot=[],rest=[]
+ for(const [k,z,en,...needed] of [
+  ['full','满血','Full HP','A2050','A4090'],['low','低血量','Low HP','A2040','A4080'],
+  ['blood','附近出血','Bleed nearby','P680000','A2160'],['rot','附近中毒或腐败','Poison or rot nearby','A2170','P2010000'],
+  ['madness','附近发狂','Madness nearby','A8060','P2020000'],['sleep','附近睡眠或永眠','Sleep nearby','A8160'],
+  ['kill','击杀敌人','After a kill','A8050'],['spirit','召唤灵魂死亡','Spirit death','A8100'],
+  ['crit','致命一击后','After critical','A8230'],['oil','目标已沾油','Oiled','G2011040'],
+  ['bubble','泡状露滴首击','Bubble intact','G11008'],['perfume101','振奋香护盾未破（首击减伤 90%）','Aromatic shield intact (−90% once)','G3500'],
+  ['stance101','架式保持满 1 秒（已支持的战技）','Stance held 1s (supported skills)','A8220'],
+  ['zone','魔法之境内','Inside Terra Magica']
+ ]){
+  const toggle=k==='full'?'if(b.full)b.low=false;':k==='low'?'if(b.low)b.full=false;':''
+  const html='<label'+(k==='stance101'?' title="'+esc(stanceNames102())+'"':'')+'><input type="checkbox" '+(b[k]?'checked':'')+' onchange="b.'+k+'=this.checked;'+toggle+'update()">'+tx30(z,en)+'</label>'
+  ;(b[k]||needed.some(id=>ids.has(id))?hot:rest).push(html)
+ }
+ const group=arr=>'<div class="triggers101" data-native>'+arr.join('')+'</div>'
+ return group(hot)+(ids.has('A8220')?'<details data-native><summary>'+tx30('适用架式战技','Supported stance skills')+'</summary><small>'+esc(stanceNames102())+'</small></details>':'')+(rest.length?'<details data-native><summary>'+tx30('更多战场条件','More combat conditions')+'</summary>'+group(rest)+'</details>':'')
 }
 function report(r){
  const g=leftGrip42(b)?{...leftBuild39(b),two:true}:b
@@ -212,13 +265,15 @@ function report(r){
  const o=book[g.weapon]
  let h='<small data-native>'+tx30('当前武器面板 · ','Weapon stats · ')+gripLabel42(b)+'</small><h2>'+esc(o.n)+' +'+g.up+'</h2>'
  if(r.lack.length)h+='<p class="warn">需求不足　'+r.lack.map(k=>attributes[keys.indexOf(k)+3]+' '+r.w.requirements[k]).join('　')+'</p>'
- h+='<div class="metrics">'+metric('武器 AR',r.ar)+metric('增益折算',r.power)+metric('生命',r.hp)+metric('专注',r.fp)+metric('精力',r.sp)+metric('强韧度',r.poise)+metric('精力恢复加值','+'+r.regen)+'</div><small>折算值不含招式倍率或敌人防御，不等同实际伤害。</small>'
- h+='<h3>负重　'+r.weight+' / '+r.capacity+'　'+r.roll+' '+round(r.ratio*100)+'%</h3><progress max="1" value="'+r.ratio+'"></progress>'
- h+=table(['类型','武器','增益后','减伤 %'],elements.slice(0,5).map((name,i)=>[name,Math.floor(r.data[i]),Math.floor(r.dmg[i]),r.def[i]]))
+ const p=defensePanel101(b,r)
+ h+='<div class="metrics main101">'+metric('武器 AR',r.ar)+metric('增益折算',r.power)+metric('生命',r.hp)+metric('专注',r.fp)+metric('精力',r.sp)+metric('强韧度',r.poise)+metric('精力恢复加值','+'+r.regen)+metric(tx30('施法有效灵巧','Cast DEX'),p.dex+' / 70')+'</div><small>折算值不含招式倍率或敌人防御，不等同实际伤害。</small>'
+ h+='<h3>负重　'+r.weight+' / '+r.capacity+'　'+r.roll+' '+round(r.ratio*100)+'%</h3><div class="loadMeter101" data-load="'+[.3,.7,1,Infinity].findIndex(x=>r.ratio<x)+'"><progress max="1" value="'+r.ratio+'"></progress></div>'
+ h+=table(['类型','武器','增益后',tx30('防御力','Defense'),'减伤 %'],elements.slice(0,5).map((name,i)=>[attribute101(i,name),Math.floor(r.data[i]),Math.floor(r.dmg[i]*r.post101[i]),p.flat[i],r.def[i]]))
+ h+='<div data-native>'+table(EN30?['Immunity','Robustness','Focus','Vitality']:['免疫力','健壮度','理智度','抗死度'],[p.res])+'<small>'+tx30('防御与抗性按等级、属性和已收录装备估算，最终取整待核。','Defense and resistances use level, stats and modeled gear. Final rounding is provisional.')+'</small></div>'
  h+='<p>'+keys.map((k,i)=>attributes[i+3]+' '+grade(r.coeff[i])).join('　')+'</p>'
  if(r.spell.length)h+='<p>施法补正（最高通道） '+Math.max(...r.spell)+'</p>'
  h+='<p>'+r.data.slice(5).map((v,i)=>v?elements[5+i]+' '+Math.floor(v):'').join(' ')+'</p>'
- if(b.aura&&r.stats[6]<25||b.body&&r.stats[6]<(book[b.body].spell?.[1]||0))h+='<p class="warn">信仰不足，按已获得增益预览。</p>'
+ if([b.aura,b.body].some(id=>book[id]?.spell?.slice(0,3).some((v,j)=>v>r.stats[j+5])))h+='<p class="warn" data-native>'+tx30('施法属性不足，按已生效的增益预览。','Spell requirements unmet. Buff assumed active.')+'</p>'
  h+=timerPanel32()+skillBonus32()+'<details><summary>'+tx30('指标解释','Metric guide')+'</summary>'+gloss31()+'</details>';h+=benefit29(r);h+=r.warnings.map(t=>'<p class="warn">'+esc(t)+'</p>').join('')
  if(g===b&&variants(o).length>1)h+=btn('比较全部质变','rank()')
  h+='<small>计入左右手六槽、防具和护符重量。时限从同时生效起算，条件特效仅部分支持。条件恢复独立估算，未模拟持续伤害和部分露滴副作用。</small>'
@@ -234,7 +289,7 @@ function saveNow(){
 }
 function compare(){plans42()}
 function maps(){
- app.innerHTML='<h1>'+tx30('交界地拾遗','Maps & loot')+'</h1><div class="pair maps51">'+[tx30('全图攻略','Guide map'),tx30('存档查漏','Save checker')].map((t,i)=>'<section><h2>'+t+'</h2><p>'+(i?tx30('只读存档，按角色查看未拾取白点。','Open a save read-only to find uncollected items by character.'):tx30('搜索标记，手动记录进度。与存档互不影响。','Search markers and track progress independently of your save.'))+'</p>'+Object.entries(names).map(([k,n])=>'<a class="tile" href="'+(i?'/loot':'/')+'?layer='+k+'">'+n+'　→</a>').join('')+'</section>').join('')+'</div>'
+ app.innerHTML='<h1>'+tx30('交界地拾遗','Maps & loot')+'</h1><div class="pair maps51">'+[tx30('全图攻略','Guide map'),tx30('存档查漏','Save checker')].map((t,i)=>'<section><h2>'+t+'</h2><p>'+(i?tx30('只读存档，按角色查看未拾取白点。','Open a save read-only to find uncollected items by character.'):tx30('搜索标记，手动记录进度。与存档互不影响。','Search markers and track progress independently of your save.'))+'</p>'+Object.entries(names).map(([k,n])=>'<a class="tile" href="'+(i?'/loot':'/')+'?layer='+k+'">'+n+'　→</a>').join('')+'</section>').join('')+'</div>'+checklists101()
 }
 $('#about').onclick=()=>pop('<h2>数据与边界</h2><p>本机游戏文本和 regulation.bin 提供物品说明、重量、装备参数和出身曲线。图鉴包括同名条目，编号区分不同记录。</p><p>本机规则 1.17.3 校核武器基础值与强化参数。曲线与异常数据参考 <a target="_blank" rel="noopener" href="https://github.com/ThomasJClark/elden-ring-weapon-calculator">Elden Ring Weapon Calculator</a> 的 1.17 数据。动画事件参考 <a href="https://github.com/AtomechLLC/game-animation-library" target="_blank" rel="noopener">Game Animation Library</a>，倍率与削韧优先使用本机攻击参数。未匹配动作参考 <a href="https://github.com/kideuler/Elden-Ring-Calculator" target="_blank" rel="noopener">社区 1.16 动作表</a>，一周目敌人数据及未匹配动作的削韧来自此前攻略交接包。AR 按未取整分量求和后截断。</p><p>限 PvE。攻击折算只处理已识别的增益，未覆盖所有装备联动、特殊招式、套装被动及 PvP 修正。战斗页按敌人逐段估算，未覆盖全部技能和条件。</p><p>地图沿用交界地拾遗志。存档只读，固定点不包含全部任务、商人或掉落。收藏与方案保存在当前浏览器，清理站点数据会丢失。</p>')
 document.querySelectorAll('nav button').forEach(e=>e.onclick=()=>go(e.dataset.page))
@@ -247,8 +302,8 @@ Promise.all(['data','battle'].map(s=>fetch('/book/'+s+'.json').then(r=>r.json())
 
 
 function rank(){
- const o=book[b.weapon],rs=affList(o).map(w=>compute({...panel40(b),aff:w.affinityId})).sort((a,b)=>b.power-a.power)
- pop('<h2>同条件质变对比</h2><p>按增益折算排序。分属性攻击会受到不同减伤。</p>'+table(['质变',tr31('面板攻击','Attack rating'),'增益后','出血','冻伤',''],rs.map(r=>[affinities[r.w.affinityId],r.ar,r.power,Math.floor(r.data[7]),Math.floor(r.data[8]),btn('选用','b.aff='+r.w.affinityId+';b.coat=\'\';dlg.close();update()')])))
+ const o=book[b.weapon],rs=affList(o).map(w=>compute(clearCoat101({...panel40(b),aff:w.affinityId}))).sort((a,b)=>b.power-a.power)
+ pop('<h2>同条件质变对比</h2><p>'+tx30('按清除附魔后的攻击力排序。分属性攻击会受到不同减伤。','Sorted by buffed attack without a coating. Negation varies by damage type.')+'</p>'+table(['质变',tr31('面板攻击','Attack rating'),'增益后','出血','冻伤',''],rs.map(r=>[affinities[r.w.affinityId],r.ar,r.power,Math.floor(r.data[7]),Math.floor(r.data[8]),btn('选用','b.aff='+r.w.affinityId+';clearCoat101(b);dlg.close();update()')])))
 }
 
 
@@ -265,7 +320,7 @@ function close31(){
  menu.remove();open31=null
 }
 function picker31(s){
- if(s.options.length<7||s.dataset.search31||s.multiple||s.disabled||!s.options.length)return
+ if(s.hasAttribute('data-plain')||s.options.length<7||s.dataset.search31||s.multiple||s.disabled||!s.options.length)return
  s.dataset.search31='1'
  const el=document.createElement('span'),box=document.createElement('input')
  el.className='picker31'
@@ -277,7 +332,7 @@ function picker31(s){
  el.append(box);s.after(el)
  box.value=s.selectedOptions[0]?.textContent||''
  box.title=tr31('点开后直接输入中文、英文或编号','Type a Chinese or English name or ID')
- s.hidden=true
+ s.hidden=true;s.tabIndex=-1;s.setAttribute('aria-hidden','true')
  function show(){
   if(open31?.box===box)return
   close31()
@@ -346,6 +401,8 @@ function init31(){
  schedule()
 }
 const terms31={
+ '直伤 / 秒':['直伤 / 秒','Damage per second','预计直伤除以重复间隔，不含异常爆发。','Direct damage divided by the repeat interval. Excludes status bursts.'],
+ '削韧 / 秒':['削韧 / 秒','Stance per second','单次削韧除以重复间隔，未扣除架势恢复。','Stance damage divided by the repeat interval before recovery.'],
  '武器 AR':['武器面板攻击','Weapon AR','当前强化、质变和属性补正后的物理、魔力、火、雷、圣之和。尚未计入附魔、伤害增益、招式倍率和敌方防御。AR 是 Attack Rating 的缩写。','Sum of five damage types after upgrade, affinity and scaling. Excludes coating, attack buffs, motion values and target defense. AR means Attack Rating.'],
  '增益折算':['附魔与增益后攻击','Buffed attack','把可计入的附魔和通用增益分别应用到各属性，再相加取整。各属性仍会分别经过敌方防御。','Adds modeled coatings and general buffs by damage type, then sums and rounds down. Each damage type still faces defense.'],
  '动作折算':['含动作加成的攻击','Attack with move bonuses','在增益后攻击的基础上，计入仅限所选动作的加成，例如跳跃攻击护符。这里没有乘招式本身的倍率。想看敌人掉多少血，请到战斗模拟查看预计直伤。','Includes modeled bonuses specific to the selected move, such as jump attacks. Does not multiply by the motion value. See Combat for damage after defense.'],
@@ -381,7 +438,7 @@ const T32=tx30
 let field32='weight',lo32='',hi32='',simple32=load('simple32',false),safe32=load('safe32',false)
 function filter32(){
  const t=T32
- return '<details data-native class="range32"><summary>'+t('范围筛选与显示','Ranges and display')+'</summary>'+sel(t('字段','Field'),[['weight','重量','Weight'],['poise','防具强韧','Armor poise'],['str','力气需求','STR required'],['dex','灵巧需求','DEX required'],['phys','基础物理','Base physical'],['fp','法术 FP','Spell FP']].map(([k,z,en])=>opt(k,t(z,en),field32)).join(''),'field32=this.value;list()')+
+ return '<details data-native class="range32"><summary>'+t('范围筛选与显示','Ranges and display')+'</summary>'+select30()+sel(t('字段','Field'),[['weight','重量','Weight'],['poise','防具强韧','Armor poise'],['str','力气需求','STR required'],['dex','灵巧需求','DEX required'],['phys','基础物理','Base physical'],['fp','法术 FP','Spell FP']].map(([k,z,en])=>opt(k,t(z,en),field32)).join(''),'field32=this.value;list()')+
  '<div class="between">'+['lo','hi'].map((k,i)=>'<input type="number" step="any" placeholder="'+(i?t('最大','Max'):t('最小','Min'))+'" value="'+(i?hi32:lo32)+'" oninput="'+k+'32=this.value;list()">').join('')+'</div>'+
  [['simple32',t('简洁模式','Compact view'),simple32],['safe32',t('隐藏追忆、大卢恩和 Boss 列表（搜索可见）','Hide remembrances, Great Runes and boss lists until searched'),safe32]].map(([k,l,v])=>'<label>'+l+'<input type="checkbox" '+(v?'checked':'')+' onchange="'+k+'=this.checked;localStorage.setItem(&quot;desk.'+k+'&quot;,JSON.stringify(this.checked));list()"></label>').join('')+'</details>'
 }
@@ -404,7 +461,7 @@ function skillBonus32(){
 }
 function start32(){
  const header=document.querySelector('header')
- header.insertAdjacentHTML('beforeend','<span data-native>'+btn(T32('备份与恢复','Backup & restore'),'vault32()')+'</span>')
+ header.insertAdjacentHTML('beforeend',researchButton101()+'<span data-native>'+btn(T32('备份与恢复','Backup & restore'),'vault32()')+'</span>')
 
  ready32=true
 }
@@ -434,13 +491,17 @@ function rows32(offset=0){
 function download32(name,body,type){
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
-function export32(){download32('Poise-1.0.csv','\uFEFF'+auditList32.map(row=>row.map(v=>'"'+csv35(v).replaceAll('"','""')+'"').join(',')).join('\r\n'),'text/csv')}
+function export32(){download32('Poise-1.01.csv','\uFEFF'+auditList32.map(row=>row.map(v=>'"'+csv35(v).replaceAll('"','""')+'"').join(',')).join('\r\n'),'text/csv')}
 
 
 let ready32=false,timer32,last32='',backupError32=false
-const keys32=k=>/^desk\.(b|plans|fav|selected|cat|term|only|combat2|chains31|locale|safe32|simple32)$/.test(k)||/^fextralife-offline-v1:[\w-]+$/.test(k)
+const keys32=k=>/^desk\.(b|plans|fav|selected|cat|term|only|combat2|chains31|locale|safe32|simple32|check101)$/.test(k)||/^fextralife-offline-v1:[\w-]+$/.test(k)
 function snapshot32(){
- const state=Object.fromEntries(Object.keys(localStorage).filter(keys32).map(k=>[k,localStorage.getItem(k)]))
+ const state=Object.fromEntries(Object.keys(localStorage).filter(keys32).map(k=>{
+  const raw=localStorage.getItem(k)
+  if(!/^desk\.(b|plans|combat2|chains31)$/.test(k))return [k,raw]
+  return [k,JSON.stringify(normalizeSaved102(k.slice(5),JSON.parse(raw)))]
+ }))
  return {...B.meta,scope:'PvE direct + optional status estimates / 主表直伤，异常伤害另列，不含敌人行为及联机',created:new Date().toISOString(),port:location.port,state}
 }
 async function write32(doc){
@@ -481,7 +542,7 @@ async function import32(file){
 }
 function validate32(doc){
  const fail=()=>{throw Error(T32('备份版本或内容无效','Invalid backup or schema'))}
- if(!((doc?.schemaVersion===32&&['3.0.0','3.1.0','3.2.0'].includes(doc.appVersion))||(doc?.schemaVersion===33&&['3.3.0','3.4.0'].includes(doc.appVersion))||(doc?.schemaVersion===34&&['3.5.0','3.6.0','3.7.0','3.8.0','3.9.0','3.10.0','3.11.0','3.12.0','3.13.0','3.14.0','3.15.0','3.16.0','3.17.0','3.18.0','3.19.0','1.0.0'].includes(doc.appVersion)))||doc.sha256!==B.meta.sha256||!doc.state?.['desk.b'])fail()
+ if(!((doc?.schemaVersion===32&&['3.0.0','3.1.0','3.2.0'].includes(doc.appVersion))||(doc?.schemaVersion===33&&['3.3.0','3.4.0'].includes(doc.appVersion))||(doc?.schemaVersion===34&&['3.5.0','3.6.0','3.7.0','3.8.0','3.9.0','3.10.0','3.11.0','3.12.0','3.13.0','3.14.0','3.15.0','3.16.0','3.17.0','3.18.0','3.19.0','1.0.0','1.0.1','1.0.2','1.01'].includes(doc.appVersion)))||doc.sha256!==B.meta.sha256||!doc.state?.['desk.b'])fail()
  const data={}
  for(const [k,s]of Object.entries(doc.state)){
   if(!keys32(k)||typeof s!=='string')fail()
@@ -491,12 +552,16 @@ function validate32(doc){
    if(typeof val==='number'&&!Number.isFinite(val))fail()
    return val
   })
-  if(v==null)fail()
+  if(doc.appVersion!=='1.01'&&/^desk\.(b|plans|combat2|chains31)$/.test(k)){
+   normalizeSaved102(k.slice(5),v);doc.state[k]=JSON.stringify(v)
+  }
+  if(v==null||k==='desk.check101'&&!validChecklist101(v))fail()
  }
  function build(x){
   if(!book[x?.weapon]?.w||!Array.isArray(x.stats)||x.stats.length!==8||!x.stats.every(n=>Number.isInteger(n)&&n>=1&&n<=99)||!Array.isArray(x.armor)||x.armor.length!==4||x.tal?.length!==4||x.mix?.length!==2||!Number.isInteger(x.up)||!Number.isInteger(x.action))fail()
   for(const id of [...x.armor,...x.tal,...x.mix,...(x.spares||[]),x.ash,x.coat,x.aura,x.body,x.rune30])if(id&&!book[id])fail()
   if(x.spares&&(!Array.isArray(x.spares)||x.spares.length!==5||x.spares.some(id=>id&&!book[id]?.w)))fail()
+  if(doc.appVersion==='1.01'&&[x,x.left39,...Object.values(x.reserve39||{})].some(g=>g&&!validCoatTool102(g)))fail()
   if(x.left39&&(x.left39.weapon!==x.spares?.[2]||!valid39(x.left39)))fail()
   for(const [i,g] of Object.entries(x.reserve39||{}))if(!['0','1','3','4'].includes(i)||x.spares?.[i]!==g.weapon||!valid39(g))fail()
   const r=compute(x);if(!Number.isFinite(r.power)||x.up<0||x.up>r.max)fail()
@@ -516,10 +581,16 @@ function validate32(doc){
   for(const s of a.steps){
    if((reps36+=s.reps)>100000)fail()
    if(!['weapon','spell','skill','events','goods'].includes(s.kind)||!book[s.weapon]?.w||!Number.isInteger(s.reps)||s.reps<1||s.reps>99||!(s.gap>=.05&&s.gap<=60)||!Number.isInteger(s.up))fail()
+   if(doc.appVersion==='1.01'&&(!validCoatTool102(s)||s.left39&&!validCoatTool102(s.left39)))fail()
    if(s.left39&&(!valid39(s.left39)||!s.spares||s.spares[2]!==s.left39.weapon||s.spares.length!==5||s.spares.some(id=>id&&!book[id]?.w)))fail()
    if(s.kind==='goods'&&(!valid45(s)||s.parts||s.ammo||s.buff41||s.art33!=null))fail()
    if(s.kind==='weapon'&&!s.ammo&&!motion33(s))fail()
-   if(s.kind==='spell'&&(!B.items[s.spell]?.segments?.[s.part]||!Number.isInteger(s.count)||s.count<1||s.count>99))fail()
+   if(s.kind==='spell'){
+    if(!book[s.spell]?.spell||!Number.isInteger(s.part)||!B.items[s.spell]?.segments?.[s.part]||!Number.isInteger(s.count)||s.count<1||s.count>99)fail()
+    const tool=book[s.cast]?.w&&variants(book[s.cast])[0]
+    if(!tool||!tool[book[s.spell].t==='魔法'?'sorceryTool':'incantationTool']||!Number.isInteger(s.level)||s.level<0||s.level>=DB.reg.reinforceTypes[tool.reinforceTypeId].length)fail()
+    if(s.castHand101!=null&&!['R','L','both','auto'].includes(s.castHand101))fail()
+   }
    if(s.cost37!=null&&(!['skill','events'].includes(s.kind)||!Number.isInteger(s.cost37)||!Number.isFinite(B.costs[s.cost37])||!s.parts?.some(([z])=>z[0]===s.cost37)||!(s.kind==='events'?Object.values(B.dlcEvents).some(rows=>rows.some(z=>z[0]===s.cost37)):B.skills[s.art33]?.[2].some(z=>z[0]===s.cost37))))fail()
    if(s.buff41&&(s.kind!=='skill'||!B.buffs41[s.art33]||art41(s)!==s.art33||s.low33))fail()
    if(s.ammo&&!Object.hasOwn(B.ammo29,s.ammo))fail()
@@ -548,7 +619,7 @@ function startup35(){
  try{
   const raw=localStorage.getItem(key)
   if(raw==null)return
-  const doc={...B.meta,state:{'desk.b':JSON.stringify(b),[key]:raw}}
+  const doc={...B.meta,state:{'desk.b':JSON.stringify(b),[key]:JSON.stringify(normalizeSaved102('combat2',JSON.parse(raw)))}}
   validate32(doc)
   localStorage.setItem(key,doc.state[key])
  }catch{
